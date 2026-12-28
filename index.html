@@ -1,94 +1,94 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Giáo án bơi thành tích</title>
-<meta name="claude:search" content="Trang giáo án bơi thành tích cao bằng tiếng Việt cho một người tập. Mở đầu bằng vận động viên đứng trước chữ khổng lồ đổ đầy nước, rồi tới hồ bơi nhìn từ trên với bốn người bơi chuyển động. Người dùng nhập hồ sơ và ngày thi, trang tính ngược giáo án từng tuần, từng buổi; có nhật ký, tiến độ, thư viện drill, phong cách huấn luyện viên và blog khoa học. Tên khác: swim training plan, swim coach app, lịch tập bơi.">
-<meta name="description" content="Giáo án bơi thành tích cao cho một người: từng tuần, từng buổi, từng tốc độ.">
+<html lang="en"><head><meta charset="utf-8"><title>Performance Swimming</title>
+<meta name="claude:search" content="A race swimming plan for one adult swimmer. Restrained black and white design led by photography: an athlete at the pool at night, then the four strokes, the structure of a race and the shape of a season. Enter a profile and a race day and it builds the plan backward, week by week and session by session, with a log, progress, drill library, coaching styles and science articles. Also called: swim training plan, swim coach app, swim workout schedule.">
+<meta name="description" content="A race swimming plan for one person: every week, every session, every pace.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@200..700&display=swap" rel="stylesheet">
-<link href="style.css" rel="stylesheet"></head><body data-v="gioi-thieu">
+<link href="style.css" rel="stylesheet"></head><body data-v="home">
 
-<div id="bar"><button id="mo" aria-haspopup="dialog" aria-label="Mở menu"><i></i><span>Menu</span></button><a class="brand" href="#gioi-thieu">Bơi thành tích</a><a class="new" href="#ho-so">Hồ sơ</a></div>
-<dialog id="menu" aria-label="Menu"><button id="dong">Đóng</button><nav><a href="#gioi-thieu"><b>Giới thiệu</b></a><a href="#hom-nay"><b>Hôm nay</b></a><a href="#giao-an"><b>Giáo án</b></a><a href="#tien-do"><b>Tiến độ</b></a><a href="#ho-so"><b>Hồ sơ</b></a><a href="#drill"><b>Drill</b></a><a href="#hlv"><b>Huấn luyện viên</b></a><a href="#blog"><b>Blog</b></a></nav></dialog>
-<nav id="tabs" aria-label="Mục chính"><a href="#hom-nay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5 0 2.5-1.8 5-1.800S9.5 17 12 17s2.5-1.8 5-1.8 2.5 1.8 5 1.800M2 21.500c2.5 0 2.5-1.8 5-1.800s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.800M4 12.500l6-4.5 5 4.500M10 8 7.5 4.5"/><circle cx="18.5" cy="9" r="2.2"/></svg>Hôm nay</a><a href="#giao-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M9.3 20V8M14.6 20V4M20 20v-9"/></svg>Giáo án</a><a href="#tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 3 8-9M15 5h6v6"/></svg>Tiến độ</a><a href="#ho-so"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.3 4-6.5 8-6.500s7.2 2.2 8 6.5"/></svg>Hồ sơ</a></nav>
+<div id="bar"><button id="mo" aria-haspopup="dialog" aria-label="Open menu"><i></i><span>Menu</span></button><a class="brand" href="#home">Performance Swimming</a><a class="new" href="#profile">Profile</a></div>
+<dialog id="menu" aria-label="Menu"><button id="dong">Close</button><nav><a href="#home"><b>Home</b></a><a href="#today"><b>Today</b></a><a href="#plan"><b>Plan</b></a><a href="#progress"><b>Progress</b></a><a href="#profile"><b>Profile</b></a><a href="#drill"><b>Drills</b></a><a href="#coaches"><b>Coaches</b></a><a href="#blog"><b>Science</b></a></nav></dialog>
+<nav id="tabs" aria-label="Main sections"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5 0 2.5-1.8 5-1.800S9.5 17 12 17s2.5-1.8 5-1.8 2.5 1.8 5 1.800M2 21.500c2.5 0 2.5-1.8 5-1.800s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.800M4 12.500l6-4.5 5 4.500M10 8 7.5 4.5"/><circle cx="18.5" cy="9" r="2.2"/></svg>Today</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M9.3 20V8M14.6 20V4M20 20v-9"/></svg>Plan</a><a href="#progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 3 8-9M15 5h6v6"/></svg>Progress</a><a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.3 4-6.5 8-6.500s7.2 2.2 8 6.5"/></svg>Profile</a></nav>
 
 <header><img id="sea" src="mat-nuoc.webp" alt=""><canvas data-nuoc="sea" aria-hidden="true"></canvas>
-<div id="h-plan"><p id="goal"></p><p id="sub"></p><dl id="key"></dl><div id="season" role="group" aria-label="Khối lượng từng tuần"></div><div id="phases"></div></div>
-<div id="h-sess"><div id="days" role="group" aria-label="Chọn ngày"></div><div id="shead"></div></div>
+<div id="h-plan"><p id="goal"></p><p id="sub"></p><dl id="key"></dl><div id="season" role="group" aria-label="Weekly volume"></div><div id="phases"></div></div>
+<div id="h-sess"><div id="days" role="group" aria-label="Choose a day"></div><div id="shead"></div></div>
 </header>
 
 <main>
-<section id="v-gioi-thieu">
+<section id="v-home">
 <div id="hero"><div class="stage" aria-hidden="true"><img id="nen" src="xuat-phat.webp" alt="" fetchpriority="high"><canvas data-nuoc="nen" data-mask="mat-na.webp" data-chan=".625"></canvas><img id="nguoi" src="nguoi.webp" alt="" fetchpriority="high"></div>
-<h1 id="h1">Bơi</h1>
-<a id="quick" href="#hom-nay"><span><small id="q-k"></small><b id="q-t"></b><small id="q-s"></small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a></div>
-<div id="be"><canvas id="lan" aria-hidden="true"></canvas><h2 class="an">Drill theo kiểu bơi</h2><nav id="kieu" aria-label="Drill theo kiểu bơi"></nav></div>
-<div class="band soft" id="nay"><div><h2 id="n-h"></h2><p class="lede" id="n-p"></p><a class="cta" id="n-a" href="#hom-nay"></a></div><div id="mau"></div></div>
-<div id="race"><div class="band"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Cự ly"></div></div><canvas id="lane" role="img" aria-label="Đường bơi của lượt đua, đoạn vàng là xuất phát, quay vòng và về đích"></canvas><div class="band chu"><p><i class="v"></i>Xuất phát, quay vòng, về đích</p><p><i></i>Bơi trên mặt nước</p><p class="s">Tính cho bể 50 m: 15 m đầu, 20 m quanh mỗi lần quay vòng, 5 m cuối. Nguồn: <a href="https://jssm.org/19-2-397.p_d_f">Marinho và cộng sự 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">Đại học Pretoria</a>.</p></div></div>
-<a id="song" href="#giao-an"><div class="band"><h2 id="s-h"></h2><p id="s-p"></p></div><div id="s-v"></div></a>
+<h1 id="h1">Swimming</h1>
+<a id="quick" href="#today"><span><small id="q-k"></small><b id="q-t"></b><small id="q-s"></small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a></div>
+<div id="be"><h2 class="an">Drills by stroke</h2><nav id="kieu" aria-label="Drills by stroke"></nav></div>
+<div class="band soft" id="nay"><div><h2 id="n-h"></h2><p class="lede" id="n-p"></p><a class="cta" id="n-a" href="#today"></a></div><div id="mau"></div></div>
+<div id="race"><div class="band"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Distance"></div></div><canvas id="lane" role="img" aria-label="The race lap by lap, with the start, turns and finish in yellow"></canvas><div class="band chu"><p><i class="v"></i>Start, turns, finish</p><p><i></i>Swimming on the surface</p><p class="s">For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: <a href="https://jssm.org/19-2-397.p_d_f">Marinho et al. 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">University of Pretoria</a>.</p></div></div>
+<a id="song" href="#plan"><div class="band"><h2 id="s-h"></h2><p id="s-p"></p></div><div id="s-v"></div></a>
 <div id="khoa"><div class="tam" id="moi"></div></div>
-<div id="thay"><img src="bam-gio.webp" alt="Bàn tay cầm đồng hồ bấm giờ bên bể bơi" width="1080" height="1440" loading="lazy"><div class="band"><h2>Tập theo ai?</h2><div class="men" id="men"></div><p class="s">Các huấn luyện viên không tham gia trang này.</p></div></div>
-<div id="moc"><img src="duoi-nuoc.webp" alt="" width="1600" height="1600" loading="lazy"><div class="band"><h2 id="moct"></h2><a class="cta" id="moca" href="#ho-so"></a></div></div>
+<div id="thay"><img src="bam-gio.webp" alt="A hand holding a stopwatch by the pool" width="1080" height="1440" loading="lazy"><div class="band"><h2>Whose style?</h2><div class="men" id="men"></div><p class="s">The coaches are not involved with this site.</p></div></div>
+<div id="moc"><img src="duoi-nuoc.webp" alt="" width="1600" height="1600" loading="lazy"><div class="band"><h2 id="moct"></h2><a class="cta" id="moca" href="#profile"></a></div></div>
 </section>
 
-<section id="v-buoi" hidden><div class="band"><div id="sess"></div><div class="empty" id="bad2" hidden></div><p id="bkn" class="note" hidden></p></div></section>
+<section id="v-session" hidden><div class="band"><div id="sess"></div><div class="empty" id="bad2" hidden></div><p id="bkn" class="note" hidden></p></div></section>
 
-<section id="v-giao-an" hidden><div class="band"><div class="empty" id="bad" hidden></div>
-<div id="week"><div class="wh"><h2 id="wt"></h2><div class="row"><button id="prev" aria-label="Tuần trước"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button id="next" aria-label="Tuần sau"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+<section id="v-plan" hidden><div class="band"><div class="empty" id="bad" hidden></div>
+<div id="week"><div class="wh"><h2 id="wt"></h2><div class="row"><button id="prev" aria-label="Previous week"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button id="next" aria-label="Next week"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
 <p id="facts" class="lede"></p><div id="why" class="note" hidden></div>
-<div class="pl"><div id="wl"></div><div><h3>Cường độ trong tuần</h3><div id="zb"></div><details id="mine"><summary id="msum"></summary><div id="fac"></div></details>
-<div class="row acts"><button id="copyw">Chép cả tuần</button><button id="ics">Tải lịch (.ics)</button><span id="msg" class="s" role="status"></span></div></div></div></div></div></section>
+<div class="pl"><div id="wl"></div><div><h3>Intensity this week</h3><div id="zb"></div><details id="mine"><summary id="msum"></summary><div id="fac"></div></details>
+<div class="row acts"><button id="copyw">Copy week</button><button id="ics">Download calendar (.ics)</button><span id="msg" class="s" role="status"></span></div></div></div></div></div></section>
 
-<section id="v-ho-so" hidden><div class="cap"><canvas class="nb" aria-hidden="true"></canvas><h2>Hồ sơ</h2></div><div class="band">
+<section id="v-profile" hidden><div class="cap"><h2>Profile</h2></div><div class="band">
 <form class="p" id="f">
-<fieldset><legend>Người tập</legend><div class="g"><label>Tuổi<input id="f-age" type="number" min="18" max="99" inputmode="numeric"></label></div><div id="stg" class="note"></div></fieldset>
-<fieldset><legend>Mục tiêu</legend><div class="g">
-<label>Kiểu bơi<select id="f-stroke"></select></label>
-<label>Cự ly thi<select id="f-event"></select></label>
-<label>Thành tích hiện tại<input id="f-pb" inputmode="text" placeholder="1:08.5"></label>
-<label>Mục tiêu<input id="f-target" placeholder="1:05"></label>
-<label>Ngày thi<input id="f-raceDate" type="date"></label>
-<label>Bắt đầu tập từ ngày<input id="f-start" type="date"></label></div><p id="wks" class="s dim" style="margin-top:10px"></p><div id="ver" class="note"></div></fieldset>
-<fieldset><legend>Thể lực hiện tại</legend><div class="g">
-<label>Đang bơi mỗi tuần (km) <small>Trung bình 4 tuần gần nhất</small><input id="f-kmNow" type="number" min="0" max="120" step="0.5" inputmode="decimal"></label>
-<label>200 m tự do hết sức<input id="f-t200" placeholder="2:32"></label>
-<label>400 m tự do hết sức<input id="f-t400" placeholder="5:22"></label>
-<label>Trình độ<select id="f-level"><option value="">Chọn</option><option value="1">Bơi thường xuyên, chưa thi đấu</option><option value="2">Đã thi phong trào, masters</option><option value="3">Vận động viên đội tuyển</option></select></label>
-<label>50 m cùng kiểu bơi <small>Để biết bạn thiên về tốc độ hay sức bền</small><input id="f-pb50" placeholder="30.2"></label>
+<fieldset><legend>Swimmer</legend><div class="g"><label>Age<input id="f-age" type="number" min="18" max="99" inputmode="numeric"></label></div><div id="stg" class="note"></div></fieldset>
+<fieldset><legend>Goal</legend><div class="g">
+<label>Stroke<select id="f-stroke"></select></label>
+<label>Event<select id="f-event"></select></label>
+<label>Current time<input id="f-pb" inputmode="text" placeholder="1:08.5"></label>
+<label>Goal time<input id="f-target" placeholder="1:05"></label>
+<label>Race day<input id="f-raceDate" type="date"></label>
+<label>Training starts<input id="f-start" type="date"></label></div><p id="wks" class="s dim" style="margin-top:10px"></p><div id="ver" class="note"></div></fieldset>
+<fieldset><legend>Current fitness</legend><div class="g">
+<label>Current weekly volume (km) <small>Average of the last 4 weeks</small><input id="f-kmNow" type="number" min="0" max="120" step="0.5" inputmode="decimal"></label>
+<label>200 m freestyle, all out<input id="f-t200" placeholder="2:32"></label>
+<label>400 m freestyle, all out<input id="f-t400" placeholder="5:22"></label>
+<label>Level<select id="f-level"><option value="">Choose</option><option value="1">Swim regularly, never raced</option><option value="2">Raced at amateur or masters level</option><option value="3">Competitive team swimmer</option></select></label>
+<label>50 m in the same stroke <small>Shows whether you lean to speed or endurance</small><input id="f-pb50" placeholder="30.2"></label>
 </div>
-<p class="s dim" style="margin-top:10px">Chưa đo 200 và 400 m thì để trống cả hai. Trang sẽ ước tính từ thành tích và nhắc bạn đo.</p></fieldset>
-<fieldset><legend>Thông số cơ thể</legend><p class="s dim">Ô nào chưa biết thì để trống. Số liệu chỉ lưu riêng cho bạn, trang không đánh giá cân nặng.</p><div class="g">
-<label>Chiều cao (cm)<input id="f-height" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
-<label>Sải tay (cm) <small>Dang hai tay, đo giữa hai đầu ngón</small><input id="f-span" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
-<label>Cân nặng (kg) <small>Chỉ để tính tạ hít xà</small><input id="f-weight" type="number" min="30" max="200" step="0.5" inputmode="decimal"></label>
-<label>Hít xà tối đa (lần)<input id="f-pulls" type="number" min="0" max="60" inputmode="numeric"></label>
+<p class="s dim" style="margin-top:10px">If you have not tested 200 and 400 m, leave both empty. The plan estimates from your race time and reminds you to test.</p></fieldset>
+<fieldset><legend>Body measurements</legend><p class="s dim">Leave blank anything you do not know. Your numbers stay private, and your weight is never judged.</p><div class="g">
+<label>Height (cm)<input id="f-height" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
+<label>Arm span (cm) <small>Arms out wide, fingertip to fingertip</small><input id="f-span" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
+<label>Weight (kg) <small>Only used for pull-up loads</small><input id="f-weight" type="number" min="30" max="200" step="0.5" inputmode="decimal"></label>
+<label>Max pull-ups<input id="f-pulls" type="number" min="0" max="60" inputmode="numeric"></label>
 <label><span id="sclab"></span><input id="f-sc25" type="number" min="4" max="45" inputmode="numeric"></label></div></fieldset>
-<fieldset><legend>Lịch và trọng tâm</legend><p class="lab">Ngày bơi được (tối đa 6)</p><div class="chips" id="c-days"></div>
-<div class="g" style="margin-top:26px"><label>Phút mỗi buổi<select id="f-minutes"><option>30</option><option>45</option><option>60</option><option>75</option><option>90</option><option>120</option></select></label>
-<label>Trọng tâm<select id="f-focus"><option value="bal">Cân bằng</option><option value="tech">Sửa kỹ thuật</option><option value="speed">Tốc độ và sức mạnh</option><option value="endur">Sức bền</option></select></label>
-<label>Phong cách huấn luyện viên<select id="f-coach"></select></label>
-<label>Bể<select id="f-pool"><option value="25">25 m</option><option value="50">50 m</option></select></label>
-<label>Tập cạn mỗi tuần<select id="f-gymDays"><option value="0">Không tập</option><option value="1">1 buổi</option><option value="2">2 buổi</option><option value="3">3 buổi</option></select></label>
-<label>Nơi tập cạn<select id="f-gym"><option value="gym">Phòng gym</option><option value="home">Tại nhà</option></select></label></div></fieldset>
-<fieldset id="faultbox"><legend>Lỗi cần sửa</legend><p class="s dim">Chọn 1 đến 3 lỗi. Drill sẽ xoay vòng quanh các lỗi này. Quay video dưới nước là cách nhận ra lỗi chắc nhất.</p><div class="chips" id="c-faults"></div></fieldset>
-<fieldset><legend>Dụng cụ và chấn thương</legend><div class="chips" id="c-gear"></div><label class="chk" style="margin-top:16px"><input type="checkbox" id="f-pain">Vai đang đau hoặc vừa hồi phục</label>
-<p id="painnote" class="note" hidden>Giáo án đã bỏ bàn quạt, kháng lực và đẩy ngực, đồng thời giảm 20% khối lượng. Đây không phải phác đồ điều trị: đau kéo dài hoặc đau về đêm thì cần gặp bác sĩ hay chuyên viên vật lý trị liệu trước khi tập tiếp.</p></fieldset>
+<fieldset><legend>Schedule and focus</legend><p class="lab">Days you can swim (up to 6)</p><div class="chips" id="c-days"></div>
+<div class="g" style="margin-top:26px"><label>Minutes per session<select id="f-minutes"><option>30</option><option>45</option><option>60</option><option>75</option><option>90</option><option>120</option></select></label>
+<label>Focus<select id="f-focus"><option value="bal">Balanced</option><option value="tech">Technique</option><option value="speed">Speed and power</option><option value="endur">Endurance</option></select></label>
+<label>Coaching style<select id="f-coach"></select></label>
+<label>Pool<select id="f-pool"><option value="25">25 m</option><option value="50">50 m</option></select></label>
+<label>Dryland per week<select id="f-gymDays"><option value="0">None</option><option value="1">1 session</option><option value="2">2 sessions</option><option value="3">3 sessions</option></select></label>
+<label>Dryland location<select id="f-gym"><option value="gym">Gym</option><option value="home">Home</option></select></label></div></fieldset>
+<fieldset id="faultbox"><legend>Faults to fix</legend><p class="s dim">Choose 1 to 3. Your drills rotate around them. Underwater video is the surest way to spot a fault.</p><div class="chips" id="c-faults"></div></fieldset>
+<fieldset><legend>Gear and injuries</legend><div class="chips" id="c-gear"></div><label class="chk" style="margin-top:16px"><input type="checkbox" id="f-pain">Shoulder hurts or is just recovering</label>
+<p id="painnote" class="note" hidden>The plan now leaves out paddles, resistance and bench press, and volume is 20% lower. This is not a treatment plan. If pain lasts or wakes you at night, see a doctor or physical therapist before you train again.</p></fieldset>
 </form>
-<button class="go wide" id="see">Xem giáo án</button></div>
-<div class="band soft"><h2>Mốc tốc độ của bạn</h2><p id="cssn" class="lede"></p><div id="zt"></div></div>
-<div class="band"><h2>Sao lưu</h2><p class="lede">Dữ liệu chỉ nằm trong trình duyệt này và sẽ mất nếu bạn xóa dữ liệu trang. Giữ thêm một bản ở nơi khác, hoặc dùng bản đó để chuyển máy.</p><p id="bks" class="s dim"></p>
-<div class="row"><button id="xuat">Xuất dữ liệu (.json)</button><button id="chepdl">Chép dữ liệu</button><button id="nhap">Nhập từ tệp</button><input id="tep" type="file" accept=".json,.txt,application/json,text/plain" hidden></div>
-<details id="dannd"><summary>Nhập bằng cách dán</summary><label for="dan" class="s">Dán bản đã chép vào đây</label><textarea id="dan" rows="4"></textarea><button id="nhapdan">Nhập bản này</button></details><p id="bkm" class="s" role="status"></p></div></section>
+<button class="go wide" id="see">See the plan</button></div>
+<div class="band soft"><h2>Your paces</h2><p id="cssn" class="lede"></p><div id="zt"></div></div>
+<div class="band"><h2>Backup</h2><p class="lede">Your data lives only in this browser and is lost if you clear site data. Keep a copy somewhere else, or use it to move to another device.</p><p id="bks" class="s dim"></p>
+<div class="row"><button id="xuat">Export data (.json)</button><button id="chepdl">Copy data</button><button id="nhap">Import from file</button><input id="tep" type="file" accept=".json,.txt,application/json,text/plain" hidden></div>
+<details id="dannd"><summary>Import by pasting</summary><label for="dan" class="s">Paste your copy here</label><textarea id="dan" rows="4"></textarea><button id="nhapdan">Import this copy</button></details><p id="bkm" class="s" role="status"></p></div></section>
 
-<section id="v-tien-do" hidden><div class="cap"><canvas class="nb" aria-hidden="true"></canvas><h2>Tiến độ</h2><div id="stat"></div></div><div class="band">
-<div class="two"><div><h3 class="big">Thành tích <span id="rt"></span></h3><svg id="chart" role="img" aria-label="Thành tích theo thời gian, đường dự phóng và mục tiêu"></svg><p id="rsum"></p></div><aside><h3>Thêm kết quả</h3><p class="s" style="margin-top:8px">Nhập cả kết quả cũ. Từ 3 kết quả trải trên 8 tuần, giáo án sẽ đổi theo đà tiến bộ.</p><label for="r-date">Ngày bơi</label><input id="r-date" type="date"><label for="r-time">Thời gian</label><input id="r-time" placeholder="1:07.9"><button class="go" id="saver" style="margin-top:14px">Lưu thành tích</button><p id="rerr" class="s" role="status" style="margin-top:10px"></p><div id="rlist"></div></aside></div></div>
-<div class="band soft"><div class="two"><div><h3 class="big">Đã bơi so với kế hoạch</h3><div id="prog"></div></div><aside><h3>Đo lại CSS</h3><p class="s" style="margin-top:8px">Nhập kết quả buổi kiểm tra. Mọi mốc tốc độ sẽ tính lại.</p><label for="n-200">200 m tự do</label><input id="n-200" placeholder="2:30"><label for="n-400">400 m tự do</label><input id="n-400" placeholder="5:16"><button class="go" id="savet" style="margin-top:14px">Lưu kết quả</button><p id="terr" class="s" role="status" style="margin-top:10px"></p><div id="hist"></div></aside></div></div>
-<div class="band"><h3 class="big">Nhật ký các buổi đã xong</h3><div id="nk"></div></div></section>
+<section id="v-progress" hidden><div class="cap"><h2>Progress</h2><div id="stat"></div></div><div class="band">
+<div class="two"><div><h3 class="big">Race times, <span id="rt"></span></h3><svg id="chart" role="img" aria-label="Race times over time, with projection and goal"></svg><p id="rsum"></p></div><aside><h3>Add a result</h3><p class="s" style="margin-top:8px">Add old results too. With 3 or more over 8 weeks, the plan adapts to your trend.</p><label for="r-date">Date</label><input id="r-date" type="date"><label for="r-time">Time</label><input id="r-time" placeholder="1:07.9"><button class="go" id="saver" style="margin-top:14px">Save time</button><p id="rerr" class="s" role="status" style="margin-top:10px"></p><div id="rlist"></div></aside></div></div>
+<div class="band soft"><div class="two"><div><h3 class="big">Swum against plan</h3><div id="prog"></div></div><aside><h3>Retest CSS</h3><p class="s" style="margin-top:8px">Enter your test results. All paces are recalculated.</p><label for="n-200">200 m freestyle</label><input id="n-200" placeholder="2:30"><label for="n-400">400 m freestyle</label><input id="n-400" placeholder="5:16"><button class="go" id="savet" style="margin-top:14px">Save results</button><p id="terr" class="s" role="status" style="margin-top:10px"></p><div id="hist"></div></aside></div></div>
+<div class="band"><h3 class="big">Completed sessions</h3><div id="nk"></div></div></section>
 
-<section id="v-drill" hidden><div class="cap"><canvas class="nb" aria-hidden="true"></canvas><h2>Drill</h2><div class="chips" id="c-lib"></div></div><div class="band"><div id="lib"></div></div></section>
-<section id="v-hlv" hidden><div class="cap"><canvas class="nb" aria-hidden="true"></canvas><h2>Huấn luyện viên</h2></div><div class="band soft lu"><p>Bài phỏng theo tài liệu công khai và đã giảm lượng. Các huấn luyện viên không tham gia hay xác nhận trang này. Đây là kinh nghiệm với vận động viên đỉnh cao, không phải bằng chứng rằng cách đó tốt nhất cho bạn.</p></div><div id="coach"></div></section>
-<section id="v-blog" hidden><div id="blist"><div class="cap"><canvas class="nb" aria-hidden="true"></canvas><h2>Khoa học</h2></div><div class="band"><div class="tam" id="noi"></div><div class="posts" id="posts"></div></div></div><article id="post" hidden></article></section>
+<section id="v-drill" hidden><div class="cap"><h2>Drills</h2><div class="chips" id="c-lib"></div></div><div class="band"><div id="lib"></div></div></section>
+<section id="v-coaches" hidden><div class="cap"><h2>Coaches</h2></div><div class="band soft lu"><p>Sets are adapted from public sources with less volume. The coaches are not involved with this site and do not endorse it. This is experience with elite swimmers, not proof that it is best for you.</p></div><div id="coach"></div></section>
+<section id="v-blog" hidden><div id="blist"><div class="cap"><h2>Science</h2></div><div class="band"><div class="tam" id="noi"></div><div class="posts" id="posts"></div></div></div><article id="post" hidden></article></section>
 </main>
-<footer class="band"><p data-old="1"><b>Từ 60 tuổi, hoặc có bệnh tim mạch, huyết áp:</b> hỏi bác sĩ trước khi tập các bài nhanh.</p><p><b>An toàn:</b> không tập nín thở hoặc bơi dưới nước một mình. Dừng tập khi đau ngực, chóng mặt hay đau khớp nhói.</p><p>Trang này là công cụ hỗ trợ, không thay thế huấn luyện viên hoặc bác sĩ.</p></footer>
-<div id="undo" role="status" hidden><span id="utxt"></span><button id="ubtn">Hoàn tác</button></div>
+<footer class="band"><p data-old="1"><b>Over 60, or with heart or blood pressure problems:</b> ask a doctor before you do fast sets.</p><p><b>Safety:</b> never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain.</p><p>This site is an aid. It does not replace a coach or a doctor.</p></footer>
+<div id="undo" role="status" hidden><span id="utxt"></span><button id="ubtn">Undo</button></div>
 <script src="engine.js"></script><script src="ve.js"></script><script src="water.js"></script><script src="app.js"></script>
 </body></html>

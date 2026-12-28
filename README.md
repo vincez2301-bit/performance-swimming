@@ -1,12 +1,12 @@
-# Giáo án bơi
+# Performance Swimming
 
-Trang tạo giáo án bơi cho một người, HTML, CSS và JS thuần, không cần cài đặt hay build.
+A race training plan for one swimmer. Plain HTML, CSS and JS with no install and no build.
 
-- `engine.js`: bộ tính giáo án, không đụng giao diện.
-- `index.html`, `style.css`, `app.js`: giao diện. `water.js`: làm mặt nước trong ảnh gợn nhẹ (WebGL).
-- `ve.js`: hồ bơi nhìn từ trên, người bơi vẽ bằng canvas theo kỹ thuật từng kiểu.
-- Ảnh người, đồng hồ và mặt nước (`.webp`) do AI tạo, không phải người thật.
-- Chạy thử: `python3 -m http.server` rồi mở http://localhost:8000
-- Kiểm thử bộ tính: `node --test`
+- `engine.js`: the plan engine, no interface code.
+- `index.html`, `style.css`, `app.js`: the interface. `water.js`: gentle ripples in the photos (WebGL).
+- `ve.js`: the race diagram, drawn on canvas.
+- The photos (`.webp`) are AI-generated and show no real people.
+- Run locally: `python3 -m http.server`, then open http://localhost:8000
+- Test the engine: `node --test`
 
-Hồ sơ và nhật ký chỉ nằm trong `localStorage` của trình duyệt. Đừng đưa tệp sao lưu `.json` vào repo.
+Profile and log stay in the browser's `localStorage`. Do not commit `.json` backup files to this repo.

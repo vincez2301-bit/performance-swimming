@@ -1,6 +1,6 @@
-/* Mặt nước trong ảnh gợn rất nhẹ. Mỗi <canvas data-nuoc="id ảnh"> phủ đúng lên ảnh đó;
-   data-mask là ảnh mặt nạ (trắng là nước), data-chan là độ cao đường chân trời nếu ảnh có phối cảnh.
-   Không có WebGL hoặc người xem tắt chuyển động thì chỉ còn ảnh tĩnh. */
+/* The water in the photos ripples very gently. Each <canvas data-nuoc="image id"> covers that image;
+   data-mask is the mask image (white is water), data-chan is the horizon height for images with perspective.
+   Without WebGL, or with reduced motion, only the still image remains. */
 {
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const FS = `precision highp float;uniform sampler2D B,M;uniform float T,H,K;varying vec2 u;
