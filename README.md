@@ -21,3 +21,10 @@ Profile and log stay in the browser's `localStorage`. Do not commit `.json` back
 - `page.js`: inside a page, tabs switch panels and rows of cards slide sideways, so each page fits one screen. `data-p` is the tab on computers, `data-m` the tab on phones, `*` is always shown. Long lists scroll inside their card.
 - `lab.js`: training science calculations (session load, intensity split, CSS trend, stroke rate and length, 7 days against the 3 weeks before). Pure functions, tested in `test/lab.test.js`.
 - `labui.js`: draws those numbers in Progress. Sources are linked in the "i" notes. The acute to chronic load ratio is left out on purpose.
+
+## Fitting the plan to the swimmer
+
+- `tune.js`: the dialog that sets pace and send-off, for one session or from now on. The numbers go into the profile (`so`, `fk`, `rk`, `rr`, `fitAt`) or the log (`logs[date].fx`).
+- After a session the swimmer says how the send-offs went (`logs[date].fit`). Kept twice in a row takes 5 s off, missed some adds 5 s, missed most adds 10 s. These steps are this site's own convention.
+- Main sets rotate week by week (`more` in `engine.js`); `logs[date].alt` steps to the next one.
+- `dfig.js`: the moving drill diagrams, drawn in code.

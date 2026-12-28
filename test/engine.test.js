@@ -25,10 +25,11 @@ test('section 8 reference numbers: unchanged part', () => {
 
 /* Old numbers: 12550, 11720, 13850, 7640, 14600, 12770, 14500, 7590, 11670, 11770, 7510, 4490.
    Changed because weeks 1 and 2 are held to a 10% rise from the current 10 km; weeks 1, 3, 5 and 7 no longer swap the
-   only speed session for a second threshold one; technique sits between hard sessions. */
+   only speed session for a second threshold one; technique sits between hard sessions.
+   Changed again when the main sets began to rotate week by week, so the same minutes hold other sets. */
 test('volume and session order after the section 9 fixes', () => {
   const q = S.plan(mau());
-  assert.deepEqual(q.weeks.map(w => w.dist), [10420, 11340, 12420, 7640, 12770, 12870, 12870, 7590, 11670, 11770, 7510, 4490]);
+  assert.deepEqual(q.weeks.map(w => w.dist), [10990, 11650, 12500, 7640, 13400, 13600, 12770, 8100, 12500, 11370, 7510, 4490]);
   assert.deepEqual(q.weeks[0].sessions.map(s => s.type), ['SPD', 'TECH', 'THR', 'RP']);
   assert.equal(back2back(q), 0);
   assert.ok(q.weeks.every(w => w.sessions.some(s => s.type === 'SPD')));
@@ -104,4 +105,27 @@ test('distance matrix hits every length; one day can be changed on its own', () 
   const a = S.plan(mau()), d = a.weeks[0].sessions[1].date, b = S.plan(mau(), { [d]: { km: 5 } });
   assert.ok(Math.abs(b.weeks[0].sessions[1].dist - 5000) <= 60);
   assert.deepEqual(b.weeks.slice(1).map(w => w.dist), a.weeks.slice(1).map(w => w.dist));
+});
+
+test('the swimmer sets the send-off, and the plan follows how it went', () => {
+  const p = { ...mau(), so: '1:45' }, x = (l = {}, q = p) => S.plan(q, l).weeks[0].sessions.find(s => s.type === 'THR'), f = s => s.blocks.find(b => /^Main set/.test(b.k)).items[0];
+  const std = S.plan(mau(), {}).weeks[0].sessions.find(s => s.type === 'THR'), a = x();
+  assert.ok(f(a).int > f(std).int && f(a).tgt === f(std).tgt); assert.ok(a.secs < std.secs * 1.15);
+  const d0 = S.plan(p, {}).weeks[0].sessions.find(s => s.date < a.date).date;
+  assert.equal(x({ [d0]: { fit: 3, fc: 'css' } }).ad, 10); assert.equal(x({ [d0]: { fit: 2, fc: 'css' } }).ad, 5); assert.equal(x({ [d0]: { fit: 2, fc: 'rp' } }).ad, 0);
+  assert.equal(x({ '2020-01-01': { fit: 1, fc: 'css' }, '2020-01-02': { fit: 1, fc: 'css' } }).ad, -5);
+  /* one session only: the week before and after stay the same */
+  const one = S.plan(mau(), { [a.date]: { fx: { c: 'css', k: 1.1, r: 20 } } }), base = S.plan(mau(), {});
+  assert.deepEqual(one.weeks[1].sessions, base.weeks[1].sessions); assert.ok(f(one.weeks[0].sessions.find(s => s.date === a.date)).tgt > f(std).tgt);
+});
+
+test('main sets rotate and can be swapped', () => {
+  const q = S.plan(mau(), {}), names = new Set(q.weeks.slice(0, 9).flatMap(w => w.sessions).flatMap(s => s.blocks.filter(b => /^Main set/.test(b.k)).map(b => b.k)));
+  assert.ok(names.size >= 9, String([...names]));
+  const s = q.weeks[0].sessions.find(s => s.type === 'THR'), m = r => r.blocks.find(b => /^Main set/.test(b.k));
+  assert.ok(m(s).alts > 1); assert.notEqual(m(S.plan(mau(), { [s.date]: { alt: 1 } }).weeks[0].sessions.find(x => x.date === s.date)).k, m(s).k);
+});
+
+test('every drill has a moving diagram', () => {
+  assert.deepEqual(Object.keys(S.DRILLS).sort(), require('../dfig.js').ids.sort());
 });

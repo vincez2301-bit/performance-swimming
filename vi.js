@@ -545,6 +545,72 @@ Distance to your goal ¦ Còn cách mục tiêu
 Enter your current time and goal time. ¦ Nhập thành tích hiện tại và thành tích mục tiêu.
 Log now ¦ Ghi ngay
 The lanes show the last 25 m. ¦ Hình vẽ thể hiện 25 m cuối.
+Adjust pace ¦ Chỉnh vừa sức
+Another set ¦ Đổi bài khác
+Idea: ~ ¦ Ý tưởng: $1
+Idea: Threshold Training for Development ¦ Ý tưởng: Threshold Training for Development
+U.S. Masters Swimming, 2000-yard workouts ¦ U.S. Masters Swimming, các buổi 2000 yard
+U.S. Masters Swimming, long distance workouts ¦ U.S. Masters Swimming, các buổi bơi dài
+Threshold Training for Development ¦ Threshold Training for Development
+# s more rest, from your last sessions. ¦ Nghỉ thêm $1 giây, dựa trên các buổi gần đây.
+# s less rest, from your last sessions. ¦ Nghỉ bớt $1 giây, dựa trên các buổi gần đây.
+Adjusted for this session. ¦ Đã chỉnh riêng cho buổi này.
+Send-offs ¦ Giờ xuất phát
+Kept them all ¦ Theo kịp hết
+Missed some ¦ Hụt vài lượt
+Missed most ¦ Hụt phần lớn
+Did you keep the send-offs? ¦ Bạn có theo kịp giờ xuất phát không?
+Make it fit you ¦ Chỉnh cho vừa sức
+Swim each # m in ¦ Bơi mỗi $1 m trong
+Leave every ¦ Xuất phát mỗi
+Less ¦ Giảm
+More ¦ Tăng
+About # s rest ¦ Nghỉ khoảng $1 giây
+About # s for the easy 25 m and rest ¦ Khoảng $1 giây để bơi nhẹ 25 m và nghỉ
+Standard plan: #, leave every # ¦ Giáo án chuẩn: $1, xuất phát mỗi $2
+From now on ¦ Áp dụng từ nay về sau
+Only this session ¦ Chỉ buổi này
+Standard paces ¦ Về mức chuẩn
+After each swim, say if you kept the send-offs. The plan then gives you more or less rest. ¦ Sau mỗi buổi, bạn cho biết có theo kịp giờ xuất phát không. Giáo án sẽ cho nghỉ thêm hoặc bớt.
+Back to the standard paces. ¦ Đã về mức chuẩn.
+Every session from here on uses this. ¦ Các buổi từ đây về sau đều theo mức này.
+Only this session changed. ¦ Chỉ buổi này thay đổi.
+100 m send-off you can hold ¦ 100 m tự do, xuất phát được mỗi
+For about 8 reps in a row ¦ Giữ được khoảng 8 lượt liền
+Use 1:00 to 5:00 ¦ Nhập từ 1:00 đến 5:00
+send-off ¦ giờ xuất phát
+5 seconds less on the send-off ¦ Bớt 5 giây giờ xuất phát
+5 seconds more on the send-off ¦ Thêm 5 giây giờ xuất phát
+Finish the rep, then rest 15 s ¦ Bơi hết lượt rồi nghỉ 15 giây
+Your send-off ¦ Giờ xuất phát của bạn
+You leave every # on 100 m now. ¦ Hiện bạn xuất phát mỗi $1 ở các lượt 100 m.
+Two sessions kept in a row take 5 s off. ¦ Theo kịp hai buổi liền thì rút 5 giây.
+Missing some reps adds 5 s, missing most adds 10 s. ¦ Hụt vài lượt thì nới 5 giây, hụt phần lớn thì nới 10 giây.
+descending pyramid ¦ bậc thang giảm dần
+threshold blocks, 100s and 200s ¦ khối ngưỡng 100 và 200 m
+long, short, long ¦ dài, ngắn, dài
+best average 100s ¦ các lượt 100 m nhanh và đều nhất
+ladder up and down ¦ bậc thang lên rồi xuống
+negative split 200s ¦ 200 m, nửa sau nhanh hơn
+pull and swim, alternating ¦ xen kẽ bài tay và bơi
+race pace with easy swimming between ¦ tốc độ thi đấu, xen bơi nhẹ
+fast and easy 50s ¦ 50 m nửa nhanh, nửa nhẹ
+descending 25s ¦ 25 m nhanh dần
+swim golf ¦ bơi golf, ít quạt tay và ít giây
+Freestyle, a little faster than the one before ¦ Tự do, nhanh hơn lượt trước một chút
+Freestyle, controlled start ¦ Tự do, vào bài có kiểm soát
+Freestyle, find the pace ¦ Tự do, tìm đúng tốc độ
+Freestyle, hold the same pace ¦ Tự do, giữ nguyên tốc độ
+Freestyle, the fastest pace you can repeat on every rep ¦ Tự do, tốc độ nhanh nhất mà lượt nào cũng giữ được
+The first and last rep should be within 2 s of each other. ¦ Lượt đầu và lượt cuối chênh nhau không quá 2 s.
+Freestyle, one steady pace ¦ Tự do, một tốc độ đều
+Freestyle, second 100 m faster than the first ¦ Tự do, 100 m sau nhanh hơn 100 m đầu
+25 m @ all out, 25 m very easy ¦ 25 m $1 hết sức, 25 m bơi thật nhẹ
+25 m @ fast, 25 m very easy ¦ 25 m $1 nhanh, 25 m bơi thật nhẹ
+@, in groups of 4: from 80% to max ¦ $1, mỗi nhóm 4 lượt: từ 80% đến hết sức
+@, in groups of 4: from 80% to 90% ¦ $1, mỗi nhóm 4 lượt: từ 80% đến 90% sức
+If your stroke breaks down, ease off. ¦ Nếu không giữ được kỹ thuật, hãy bơi nhẹ lại.
+@, fewer strokes and seconds each rep ¦ $1, mỗi lượt bớt quạt tay và bớt giây
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
