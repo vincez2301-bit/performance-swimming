@@ -143,14 +143,17 @@ $('posts').innerHTML=PO.filter((p,i)=>!TR.includes(i)).map(p=>`<a href="#blog-${
 const post=g=>{const i=PO.findIndex(p=>p.g===g),p=PO[i];$('blist').hidden=!!p;$('post').hidden=!p;if(!p)return;const x=p.x,nb=(k,t)=>PO[k]?`<a href="#blog-${PO[k].g}"><small>${t}</small>${PO[k].t}</a>`:'<span></span>';
 $('post').innerHTML=`<div class="ph"><a href="#blog">All articles</a><h2>${p.t}</h2>${p.f?`<div class="fg">${p.f}<small>${p.n}</small></div>`:''}</div><div class="post"><p class="lede">${x[1]}</p><h3>In your plan</h3><p>${x[2]}</p><h3>What is still uncertain</h3><p>${x[3]}</p>${x[4].length?`<h3>Sources</h3><ul class="src">${x[4].map(l=>`<li><a href="${l[1]}">${l[0]}</a></li>`).join('')}</ul>`:''}<div class="pn">${nb(i-1,'Previous')}${nb(i+1,'Next')}</div></div>`};
 /* race structure */
-let RD=100;const race=D=>{RD=D;const t=Math.max(0,D/50-1)*20,c=D-20-t;$('rh').innerHTML=`${D} m.<br>Only <em>${c} m</em> is swimming.`;$('rd').innerHTML=[50,100,200].map(d=>`<button id="rd-${d}" data-d="${d}" aria-pressed="${d===D}">${d} m</button>`).join('');};race(100);Ve.race($('lane'),()=>RD);$('rd').onclick=e=>{const b=e.target.closest('button');if(b){race(+b.dataset.d);$('rd-'+b.dataset.d).focus({preventScroll:true})}};
+let RD=100;const race=D=>{RD=D;const t=Math.max(0,D/50-1)*20,c=D-20-t;$('rh').innerHTML=`${D} m.<br>Only <em>${c} m</em> is swimming.`;$('rd').innerHTML=[50,100,200].map(d=>`<button id="rd-${d}" data-d="${d}" aria-pressed="${d===D}">${d} m</button>`).join('');};race(100);
+/* scrolling swims the race: the red marker and the counter follow the page */
+const RP=()=>{const r=$('tr').getBoundingClientRect(),st=$('tr').firstElementChild.offsetHeight;return Math.max(0,Math.min(1,((76-r.top)/Math.max(1,r.height-st)-.04)/.9))*RD},count=()=>{const d=RP(),q=d%50,[b,s]=$('rn').children;b.textContent=Math.floor(d+.001);s.textContent=d>=RD-5?'Finish':d<15?'Start':q<15||q>45?'Turn':'Swim'};
+addEventListener('scroll',count,{passive:true});addEventListener('resize',count);Ve.race($('lane'),()=>RD,RP);$('rd').onclick=e=>{const b=e.target.closest('button');if(b){race(+b.dataset.d);count();$('rd-'+b.dataset.d).focus({preventScroll:true})}};
 $('men').innerHTML=Object.entries(S.COACHES).map(([k,c])=>`<a href="#coaches" data-c="${k}"><b>${c.name}</b></a>`).join('');$('men').onclick=e=>{const a=e.target.closest('a');if(a)setTimeout(()=>$('co-'+a.dataset.c)?.closest('article').scrollIntoView({block:'center'}),60)};
 $('mo').onclick=()=>$('menu').showModal();$('dong').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target.closest('a'))$('menu').close()};
-/* four lanes, four strokes */
-const KB=['free','back','breast','fly'];$('kieu').innerHTML=KB.map(k=>`<a href="#drill" data-k="${k}"><b>${{free:'Free',back:'Back',breast:'Breast',fly:'Fly'}[k]}</b></a>`).join('');
+/* four strokes */
+const AR=document.querySelector('.ar').outerHTML;
+const KB=[['free','Freestyle','duoi-nuoc','object-position:80% 42%;--z:1.15;transform-origin:85% 40%'],['back','Backstroke','duoi-nuoc','object-position:22% 0;--z:2.3;transform-origin:26% 0'],['breast','Breaststroke','mat-nuoc','object-position:58% 50%;--z:1.35;transform-origin:52% 50%'],['fly','Butterfly','mat-nuoc','object-position:88% 50%;--z:1.3;transform-origin:88% 90%']];
+$('kieu').innerHTML=KB.map(([k,n,f,s])=>`<a class="ca" href="#drill" data-k="${k}"><img src="${f}.webp" alt="" loading="lazy" style="${s}"><span><small>${pl(Object.values(S.DRILLS).filter(d=>d[0]===k).length,'drill')}</small><b>${n}</b></span>${AR}</a>`).join('');
 $('kieu').onclick=e=>{const a=e.target.closest('a');if(a){ui.lib=a.dataset.k;lib()}};
-/* giant type fitted to the width */
-const fit=()=>{const h=$('h1'),H=$('hero');if(!H.clientWidth)return;h.style.fontSize='100px';const w=h.offsetWidth;h.style.fontSize=Math.min(H.clientWidth*.93/w*100,H.clientHeight*.5)+'px'};new ResizeObserver(fit).observe($('hero'));document.fonts?.ready.then(fit);
 /* weekly volume drawn as waves */
 const song=()=>{const has=Q.weeks.length>1,V=has?Q.weeks.map(w=>w.dist):[10.4,11.3,12.4,7.6,12.8,12.9,12.9,7.6,11.7,11.8,7.5,4.5],P=has?Q.weeks.map(w=>w.ph):['base','base','base','base','build','build','build','build','spec','spec','taper','taper'],n=V.length,m=Math.max(...V),W=1200,H=520,X=i=>(i+.5)*W/n,Y=v=>H-v/m*(H-20);
 const g=[];P.forEach(p=>{const l=g[g.length-1];l&&l[0]===p?l[1]++:g.push([p,1])});
@@ -164,13 +167,12 @@ const x=all.find(a=>a.date===t)||all.find(a=>a.date>t);return{...x,today:x.date=
 const home=()=>{song();const x=near(),has=x.k!=='none'&&x.k!=='over',when=has?FULL[x.d]+' '+dm(x.date):'',mins=s=>`${s.dist.toLocaleString('en')} m, about ${Math.round(s.secs/60)} minutes`,name=x.k==='swim'?x.s.title:x.k==='gym'?'Dryland':x.k==='race'?`Race: ${Q.p.event} m ${S.STROKES[Q.p.stroke].toLowerCase()}`:'',info=x.k==='swim'?mins(x.s)+(x.g?', plus dryland':''):x.k==='gym'?pl(x.g.items.length,'exercise'):x.k==='race'?'Goal '+S.fmt(Q.m.tg,1):'';
 const T=has?[x.today?(x.done?'Today, done':'Today'):'Rest today. Next: '+when,name,info]:x.k==='over'?['Cycle done','Enter a new race day','To build the next cycle']:['Start','Build your plan',''],to=has?'#today':'#profile';
 if(has&&!x.today&&now()<Q.p.start)T[0]='First session: '+when;
-$('q-k').textContent=T[0]==='Start'?'':T[0];$('q-t').textContent=T[1];$('q-s').textContent=has?x.k==='swim'?x.s.dist.toLocaleString('en')+' m':info:'';$('quick').href=$('n-a').href=to;
+$('quick').textContent=T[1];$('q-s').textContent=has?T[0]+(x.k==='swim'?', '+x.s.dist.toLocaleString('en')+' m':''):x.k==='over'?T[0]:'';$('quick').href=$('n-a').href=to;
 $('n-h').textContent=has?name:x.k==='over'?'This cycle is done':'The plan starts with your numbers';
 $('n-p').textContent=has?`${x.today?'Today':when}. ${info}.`:x.k==='over'?'Review your results in Progress, take a few days off, then enter a new race day.':'Enter your age, current time, goal, race day and weekly km. Your daily sessions show up here.';
 const big=x.k==='swim'?Math.max(...x.s.blocks.map(meters)):1,top=b=>b.items.reduce((a,i)=>i.z>a?i.z:a,'Z1');
 $('mau').innerHTML=x.k==='swim'?x.s.blocks.map(b=>`<div class="ln"><b>${E(b.k)}</b><span class="num">${meters(b).toLocaleString('en')} m</span><i class="${top(b)}" style="--w:${Math.round(meters(b)/big*100)}%"></i></div>`).join(''):x.k==='gym'?x.g.items.map(i=>`<div class="ln"><b>${E(i.name)}</b><span class="num">${E(i.dose)}</span></div>`).join(''):'';
-const p=cur(),tg=S.parse(p.target)>0?p.target:'',left0=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('hero').classList.toggle('has',!!tg);$('nay').hidden=!has;
-fit();
+const p=cur(),tg=S.parse(p.target)>0?p.target:'',left0=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('nay').hidden=!has;
 $('n-a').textContent=has?(x.today?'Open the session':x.k==='race'?'View race day':'Open this session'):'Open profile';
 const left=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('moct').textContent=has?(left?`${pl(left,'day')} to go`:'Today is race day'):'When is your race?';$('moca').textContent=has?'See the full plan':'Open profile';$('moca').href=has?'#plan':'#profile'};
 const goToday=()=>{const x=near();if(x.w==null)return;ui.w=x.w;ui.d=x.d;week()};
@@ -178,7 +180,7 @@ const goToday=()=>{const x=near();if(x.w==null)return;ui.w=x.w;ui.d=x.d;week()};
 /* events */
 const V=['home','session','plan','profile','progress','drill','coaches','blog'],NV=$('bar'),solid=()=>NV.classList.toggle('solid',scrollY>innerHeight*.6);
 const route=first=>{const h=location.hash.slice(1),blog=/^blog/.test(h),today=h==='today';ui.v=blog?'blog':today?'session':V.includes(h)?h:'home';document.body.dataset.v=ui.v;V.forEach(v=>$('v-'+v).hidden=v!==ui.v);if(blog)post(h.slice(5));if(today&&Q.weeks.length)goToday();
-const at='#'+(today?h:ui.v==='session'?'plan':ui.v);document.querySelectorAll('#tabs a,#menu nav a,#bar .new').forEach(a=>a.hash===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(first!==1)scrollTo({top:0,behavior:'instant'});if(ui.v==='progress')perf();solid()};addEventListener('scroll',solid,{passive:true});
+const at='#'+(today?h:ui.v==='session'?'plan':ui.v);document.querySelectorAll('#tabs a,#menu nav a,#bar .new').forEach(a=>a.hash===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(first!==1)scrollTo({top:0,behavior:'instant'});count();if(ui.v==='progress')perf();solid()};addEventListener('scroll',solid,{passive:true});
 addEventListener('hashchange',route);$('see').onclick=()=>{if(Q.m.err.length){const k=Object.keys(showErr('',true))[0]||(!cur().pb?'pb':!cur().target?'target':'');if(k)$('f-'+k).focus();else $('c-days').scrollIntoView({block:'center'});return}location.hash='plan'};
 $('season').onclick=e=>{const b=e.target.closest('button');if(b){ui.w=+b.dataset.w;ui.d=null;week();}};
 $('wl').onclick=e=>{const b=e.target.closest('button');if(b){ui.d=+b.dataset.d;week();location.hash='session'}};

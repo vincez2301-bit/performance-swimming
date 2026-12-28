@@ -4,7 +4,8 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 
 - `engine.js`: the plan engine, no interface code.
 - `index.html`, `style.css`, `app.js`: the interface. `water.js`: gentle ripples in the photos (WebGL).
-- `ve.js`: the race diagram, drawn on canvas.
+- `film.js`: the opening film, four shots built from the photos and rendered live (WebGL), with a pause button.
+- `ve.js`: the race diagram, drawn on canvas and driven by scrolling.
 - The photos (`.webp`) are AI-generated and show no real people.
 - Run locally: `python3 -m http.server`, then open http://localhost:8000
 - Test the engine: `node --test`

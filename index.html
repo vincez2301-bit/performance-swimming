@@ -18,12 +18,13 @@
 
 <main>
 <section id="v-home">
-<div id="hero"><div class="stage" aria-hidden="true"><img id="nen" src="xuat-phat.webp" alt="" fetchpriority="high"><canvas data-nuoc="nen" data-mask="mat-na.webp" data-chan=".625"></canvas><img id="nguoi" src="nguoi.webp" alt="" fetchpriority="high"></div>
-<h1 id="h1">Swimming</h1>
-<a id="quick" href="#today"><span><small id="q-k"></small><b id="q-t"></b><small id="q-s"></small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a></div>
-<div id="be"><h2 class="an">Drills by stroke</h2><nav id="kieu" aria-label="Drills by stroke"></nav></div>
+<div id="hero"><div class="stage" aria-hidden="true"><img src="xuat-phat.webp" alt="" fetchpriority="high"></div><canvas id="film" aria-hidden="true"></canvas>
+<div class="ht"><h1 id="h1">Swimming</h1><div><a id="quick" class="glass" href="#today"></a><p id="q-s"></p></div></div>
+<button id="pp" class="glass" aria-label="Pause film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 6v12M15 6v12"/><path class="b" d="M8 5.5v13l11-6.5z"/></svg></button></div>
+<nav class="band" id="ba" aria-label="Your training"><a class="ca" href="#today"><img src="xuat-phat.webp" alt="" loading="lazy" style="object-position:62% 0;--z:1.35;transform-origin:62% 12%"><span><b>Today</b></span><i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a><a class="ca" href="#plan"><img src="xuat-phat.webp" alt="" loading="lazy" style="object-position:0 50%;--z:2.5;transform-origin:4% 84%"><span><b>Plan</b></span><i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a><a class="ca" href="#progress"><img src="xuat-phat.webp" alt="" loading="lazy" style="object-position:100% 50%;--z:3.1;transform-origin:100% 78%"><span><b>Progress</b></span><i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a></nav>
 <div class="band soft" id="nay"><div><h2 id="n-h"></h2><p class="lede" id="n-p"></p><a class="cta" id="n-a" href="#today"></a></div><div id="mau"></div></div>
-<div id="race"><div class="band"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Distance"></div></div><canvas id="lane" role="img" aria-label="The race lap by lap, with the start, turns and finish in yellow"></canvas><div class="band chu"><p><i class="v"></i>Start, turns, finish</p><p><i></i>Swimming on the surface</p><p class="s">For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: <a href="https://jssm.org/19-2-397.p_d_f">Marinho et al. 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">University of Pretoria</a>.</p></div></div>
+<div class="band" id="be"><h2>Four strokes, one plan</h2><nav id="kieu" aria-label="Drills by stroke"></nav></div>
+<div id="race"><div id="tr"><div class="st"><div class="band"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Distance"></div></div><p id="rn" class="fg" aria-hidden="true"><b></b><span></span></p><canvas id="lane" role="img" aria-label="The race lap by lap, with the start, turns and finish as thick bars"></canvas></div></div><div class="band chu"><p><i class="v"></i>Start, turns, finish</p><p><i></i>Swimming on the surface</p><p class="s">For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: <a href="https://jssm.org/19-2-397.p_d_f">Marinho et al. 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">University of Pretoria</a>.</p></div></div>
 <a id="song" href="#plan"><div class="band"><h2 id="s-h"></h2><p id="s-p"></p></div><div id="s-v"></div></a>
 <div id="khoa"><div class="tam" id="moi"></div></div>
 <div id="thay"><img src="bam-gio.webp" alt="A hand holding a stopwatch by the pool" width="1080" height="1440" loading="lazy"><div class="band"><h2>Whose style?</h2><div class="men" id="men"></div><p class="s">The coaches are not involved with this site.</p></div></div>
@@ -90,5 +91,5 @@
 </main>
 <footer class="band"><p data-old="1"><b>Over 60, or with heart or blood pressure problems:</b> ask a doctor before you do fast sets.</p><p><b>Safety:</b> never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain.</p><p>This site is an aid. It does not replace a coach or a doctor.</p></footer>
 <div id="undo" role="status" hidden><span id="utxt"></span><button id="ubtn">Undo</button></div>
-<script src="engine.js"></script><script src="ve.js"></script><script src="water.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="ve.js"></script><script src="film.js"></script><script src="water.js"></script><script src="app.js"></script>
 </body></html>

@@ -37,6 +37,6 @@ Per-image prompts:
 1. Check the current race suit rules.
 2. Generate one image per stroke, four in total. Inspect hands, feet, finger count, technique and suit. Redo only failed images, at most four extra tries.
 3. Send the four images to the owner for approval. **Nothing goes on the site before approval.**
-4. After approval: match the water tone, place one photo in each of the four columns, keep the thin dividers.
+4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page.
 5. Use the same photos at the top of the Drills page for the chosen stroke.
 6. Check at 360 px, desktop, dark mode and reduced motion, then update the artifact.
