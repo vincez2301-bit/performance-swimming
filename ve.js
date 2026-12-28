@@ -35,13 +35,13 @@ const rnd = i => { const x = sin(i * 127.1) * 43758.5; return x - Math.floor(x);
 const wake = (c, t, k) => { c.strokeStyle = '#ffffff'; c.lineCap = 'round';
   for (let i = 0; i < 4; i++) { const u = (t * .5 + i / 4) % 1; c.globalAlpha = .34 * (1 - u) * min(1, u * 5); c.lineWidth = 1.4; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * (12 + u * 10), -66 + u * 60); c.quadraticCurveTo(s * (30 + u * 26), -40 + u * 90, s * (34 + u * 34), 6 + u * 130); c.stroke(); } }
   c.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const u = (t * (.5 + rnd(i) * .3) + rnd(i + 9)) % 1; c.globalAlpha = .85 * (1 - u) * k; c.beginPath(); c.arc((rnd(i + 40) - .5) * (16 + 46 * u), 82 + u * 74, (1 - u * .5) * (1.2 + 3 * rnd(i + 70)), 0, TAU); c.fill(); } c.globalAlpha = 1; };
-const swimmer = (c, st, x, y, k, rot, t, sh = 1) => { const p = POSE[st](t), at = (dx, dy, f) => { c.save(); c.translate(x + dx, y + dy); c.rotate(rot); c.scale(k, k); f(); c.restore(); };
-  if (sh) at(26 * k * sh, 34 * k * sh, () => { c.globalAlpha = .26; body(c, p, '#02475c'); }); at(0, 0, () => wake(c, t, st === 'breast' ? .55 : 1)); at(0, 0, () => body(c, p));
+const swimmer = (c, st, x, y, k, rot, t) => { const p = POSE[st](t), at = (dx, dy, f) => { c.save(); c.translate(x + dx, y + dy); c.rotate(rot); c.scale(k, k); f(); c.restore(); };
+  at(0, 0, () => wake(c, t, st === 'breast' ? .55 : 1)); at(0, 0, () => { body(c, p, '#04303f'); c.fillStyle = '#ff5a3c'; c.beginPath(); c.ellipse(0, -58 - (p.up || 0) * 2, 8.4, 10.6, 0, 0, TAU); c.fill(); });
   /* nước bắn chỗ tay vào nước */
   at(0, 0, () => { c.fillStyle = '#fff'; for (const [s, a] of [[-1, p.L], [1, p.R]]) if (a.h[1] < -74 && st !== 'breast') for (let i = 0; i < 9; i++) { c.globalAlpha = .7 * rnd(i + 5); c.beginPath(); c.arc(a.h[0] * s + (rnd(i) - .5) * 20, a.h[1] - 5 + (rnd(i + 20) - .5) * 13, 1 + 1.8 * rnd(i + 3), 0, TAU); c.fill(); } c.globalAlpha = 1; }); };
 /* dây phao: các phao tròn cạnh có sáng tối, hai đầu đỏ */
 const rope = (c, x1, y1, x2, y2, w, off = 0, red = 0) => { const L = Math.hypot(x2 - x1, y2 - y1), n = L / w, a = Math.atan2(y2 - y1, x2 - x1); c.save(); c.translate(x1, y1); c.rotate(a);
-  c.fillStyle = '#02475c3d'; c.fillRect(0, w * 1.5, L, w * .8);
+  c.fillStyle = '#02475c00';
   for (let i = -1; i < n; i++) { const X = (i + off % 1) * w, j = i - Math.floor(off), r = red ? (X < red || X > L - red) : ((j % 10 + 10) % 10 < 5); c.fillStyle = r ? '#f0452b' : '#ffffff'; c.beginPath(); c.roundRect(X + .6, -w * .5, w - 1.2, w, w * .28); c.fill(); c.fillStyle = r ? '#a82312' : '#b4d9e2'; c.fillRect(X + .9, w * .16, w - 1.8, w * .26); } c.restore(); };
 /* vòng lặp chỉ chạy khi canvas nằm trong màn hình */
 const run = (cv, draw) => { const c = cv.getContext('2d'); let W = 0, H = 0, raf = 0, seen = false, last = 0; const T0 = performance.now(), paint = t => { if (!W) return; const q = cv.width / W; c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H); draw(c, W, H, (t - T0) / 1000); };
@@ -53,7 +53,7 @@ const lanes = (cv, ids) => { let hot = -1; const y0 = [.46, .6, .5, .62], redraw
     c.fillStyle = '#04566d'; c.globalAlpha = .5; for (let i = 0; i < cols; i++) { const x = w * (i + .5), b = max(8, w * .07); c.fillRect(x - b / 2, 0, b, H); } c.globalAlpha = 1;
     ids.forEach((id, i) => { const x = w * (i % cols + .5), Y = h * Math.floor(i / cols); c.save(); c.beginPath(); c.rect(0, Y, W, h); c.clip(); swimmer(c, id, x + sin(t * .7 + i) * 3, Y + h * (v ? .42 : y0[i] - .06) + sin(t * .45 + i * 2) * h * .035, k, 0, t * SP[id] * (hot === i ? 1.5 : 1) + i * .23); c.restore(); });
     const fl = max(9, min(14, W / 90)); for (let i = 1; i < cols; i++) rope(c, w * i, 0, w * i, H, fl, t * 1.6); if (rows > 1) { c.fillStyle = '#ffffff'; c.fillRect(0, h - 1, W, 2); } }); return i => { hot = i; redraw(); }; };
-const one = (cv, get) => run(cv, (c, W, H, t) => { const k = min(H / 165, W / 330), u = W < 700 ? .66 : .72; swimmer(c, get(), W * u + sin(t * .5) * W * .015, H * .5, k, PI / 2, t * SP[get()], .8); });
+const one = (cv, get) => run(cv, (c, W, H, t) => { const k = min(H / 165, W / 330), u = W < 700 ? .66 : .72; swimmer(c, get(), W * u + sin(t * .5) * W * .015, H * .5, k, PI / 2, t * SP[get()]); });
 /* lượt đua: mỗi 50 m một làn; vàng là đoạn xuất phát, quay vòng, về đích */
 const race = (cv, get) => run(cv, (c, W, H, t) => { const D = get(), n = D / 50, m = max(14, W * .03), A = m, B = W - m, len = B - A, lh = H / n, T = D / 50 * 5.2 + 1.6, d = min(D, (t % T) / 5.2 * 50), px = s => { const l = min(n - 1, Math.floor(s / 50)), q = s - l * 50; return [l % 2 ? B - q / 50 * len : A + q / 50 * len, lh * (l + .5)]; };
   const fast = s => s < 15 || s > D - 5 || (() => { const q = s % 50, l = Math.floor(s / 50); return (l > 0 && q < 15) || (l < n - 1 && q > 45); })();
@@ -61,6 +61,6 @@ const race = (cv, get) => run(cv, (c, W, H, t) => { const D = get(), n = D / 50,
   const wd = min(lh * .5, 64), P = [[0, 15, 1]]; for (let l = 0; l < n; l++) { P.push([l * 50 + 15, l * 50 + 45, 0]); if (l < n - 1) P.push([l * 50 + 45, l * 50 + 65, 1]); } P.push([D - 5, D, 1]);
   for (const [a, b, g] of P) seg(a, b, g ? '#ffd23f' : '#ffffff38', wd);
   for (let i = 0; i <= n; i++) { const y = i === 0 ? 5 : i === n ? H - 9 : lh * i; rope(c, A, y, B, y, max(6, min(10, W / 130)), 0, len * .1); }
-  const [x, y] = px(min(d, D - .01)), left = Math.floor(min(d, D - .01) / 50) % 2; swimmer(c, 'free', x, y, min(lh / 105, W / 620, 1.15), left ? -PI / 2 : PI / 2, d >= D ? .25 : t * (fast(d) ? 1.1 : .8), .4); });
+  const [x, y] = px(min(d, D - .01)), left = Math.floor(min(d, D - .01) / 50) % 2; swimmer(c, 'free', x, y, min(lh / 105, W / 620, 1.15), left ? -PI / 2 : PI / 2, d >= D ? .25 : t * (fast(d) ? 1.1 : .8)); });
 return { lanes, one, race };
 })();
