@@ -92,42 +92,16 @@ const COACHES = {
     warn: 'McEvoy đã có nhiều năm nền hiếu khí trước khi giảm lượng. Chỉ hợp với 50 m, và không hợp khi bạn mới tập.',
     src: [['YourSwimLog, cách McEvoy tập', 'https://www.yourswimlog.com/?p=44270'], ['Swim Smooth, phân tích', 'https://blog.swimsmooth.com/p/cameron-mcevoy-the-worlds-fastest']] }
 };
-const coachOf = p => { const c = COACHES[p.coach]; return c && p.age >= 15 && !(p.coach === 'lane' && p.age < 18) && c.ev.includes(p.event) && !(p.coach === 'lane' && p.level === 1) ? p.coach : ''; };
+const coachOf = p => { const c = COACHES[p.coach]; return c && c.ev.includes(p.event) && !(p.coach === 'lane' && p.level === 1) ? p.coach : ''; };
 
 /* ---------- nhóm tuổi ----------
-   Mốc tuổi theo khung phát triển dài hạn của Swim England và Swimming Canada, gộp cho cả nam và nữ.
    days, mins, gym: mức trần. rest: hệ số nghỉ. rp: hệ số lượng bơi ở tốc độ đua. */
 const STAGES = [
-  { id: 'k1', min: 6, max: 8, name: 'Làm quen và vui chơi', days: 3, mins: 45, gym: 2, kid: 1, rest: 1, rp: 0, ex: { age: 7, days: [1, 5], minutes: 45, gymDays: 1, level: 1, weeks: 8 }, idea: 'Trò chơi, nổi, lướt và làm quen bốn kiểu bơi. Không bấm giờ, không giáo án sức bền.' },
-  { id: 'k2', min: 9, max: 11, name: 'Kỹ năng bơi', days: 5, mins: 75, gym: 2, kid: 1, rest: 1, rp: 0, ex: { age: 10, days: [0, 2, 4], minutes: 60, gymDays: 1, level: 1, weeks: 12 }, idea: 'Đủ bốn kiểu, quay vòng và bơi nhẹ nhiều đoạn ngắn. Tốc độ chỉ là các đoạn 15 m.' },
-  { id: 'k3', min: 12, max: 14, name: 'Xây nền tảng', days: 6, mins: 90, gym: 2, rest: 1.1, rp: .6, ex: { age: 13, days: [0, 2, 3, 5], minutes: 75, gymDays: 2, level: 2, weeks: 12 }, idea: 'Sức bền nền và kỹ thuật đi trước. Ít bài tốc độ đua, không dùng dụng cụ kháng lực, tập cạn nhẹ có người hướng dẫn.' },
-  { id: 'k4', min: 15, max: 17, name: 'Tập để thi đấu', days: 6, mins: 120, gym: 3, rest: 1, rp: .85, ex: { age: 16, days: [0, 1, 3, 4, 5], minutes: 90, gymDays: 2, level: 2, weeks: 12 }, idea: 'Bắt đầu chuyên theo cự ly. Tạ tăng dần tới mức vừa, chưa dùng tạ gần tối đa.' },
-  { id: 'a1', min: 18, max: 39, name: 'Người lớn', days: 6, mins: 120, gym: 3, rest: 1, rp: 1, ex: { age: 28, days: [0, 1, 3, 5], minutes: 75, gymDays: 2, level: 2, weeks: 12 }, idea: 'Giáo án đầy đủ theo cự ly, mục tiêu và đà tiến bộ.' },
-  { id: 'a2', min: 40, max: 59, name: 'Masters', days: 6, mins: 120, gym: 3, rest: 1.15, rp: .9, ex: { age: 48, days: [0, 2, 5], minutes: 60, gymDays: 2, level: 2, weeks: 12 }, idea: 'Giữ cường độ và sức mạnh, nghỉ dài hơn giữa các lượt nhanh, mỗi tuần nhiều nhất ba buổi nặng.' },
-  { id: 'a3', min: 60, max: 99, name: 'Masters 60+', days: 5, mins: 90, gym: 2, rest: 1.4, rp: .75, ex: { age: 66, days: [0, 2, 4], minutes: 60, gymDays: 2, level: 1, weeks: 12 }, idea: 'Nhiều nhất hai buổi nặng mỗi tuần, tuần nhẹ thường xuyên hơn, thêm bài thăng bằng và bỏ bật nhảy.' }
+  { id: 'a1', min: 18, max: 39, name: 'Người lớn', days: 6, mins: 120, gym: 3, rest: 1, rp: 1, idea: 'Giáo án đầy đủ theo cự ly, mục tiêu và đà tiến bộ.' },
+  { id: 'a2', min: 40, max: 59, name: 'Masters', days: 6, mins: 120, gym: 3, rest: 1.15, rp: .9, idea: 'Giữ cường độ và sức mạnh, nghỉ dài hơn giữa các lượt nhanh, mỗi tuần nhiều nhất ba buổi nặng.' },
+  { id: 'a3', min: 60, max: 99, name: 'Masters 60+', days: 5, mins: 90, gym: 2, rest: 1.4, rp: .75, idea: 'Nhiều nhất hai buổi nặng mỗi tuần, tuần nhẹ thường xuyên hơn, thêm bài thăng bằng và bỏ bật nhảy.' }
 ];
 const stageOf = age => STAGES.find(x => age >= x.min && age <= x.max) || null;
-/* Kỹ năng của trẻ: id, tên buổi, tiêu chí làm được, kiểu bơi, drill, bài chính */
-const SKILLS = {
-  k1: [
-    ['float', 'Nổi, thở và lướt', 'Nổi ngửa và nổi sấp 5 giây, tự đứng dậy', 'free', ['stream'], 'Sao biển rồi tên lửa: nổi 3 giây, khép tay và lướt', 10],
-    ['kick', 'Đôi chân tạo bọt', 'Đập chân có phao 15 m, gối không gập nhiều', 'free', [], 'Đập chân với phao, làm bọt nhỏ và đều', 15],
-    ['back', 'Bơi ngửa ngắm trần', 'Bơi ngửa 15 m, bụng nổi', 'back', ['backkick'], 'Đập chân ngửa, tay dọc thân, mắt nhìn trần', 15],
-    ['breath', 'Thở nghiêng', 'Bơi tự do 15 m, thở nghiêng không ngóc đầu', 'free', ['side'], 'Đập chân nghiêng, một tai trong nước, thở rồi úp mặt', 15],
-    ['frog', 'Chân ếch', 'Đạp ếch 15 m, hai chân cùng nhịp', 'breast', ['brback'], 'Đạp ếch có phao: co, mở, khép rồi lướt', 15],
-    ['dolphin', 'Cá heo nhỏ', 'Lượn sóng 10 m, hai chân khép', 'fly', ['bodyfly'], 'Lượn sóng như cá heo, thở bất cứ khi nào cần', 10],
-    ['wall', 'Chạm thành và đạp đi', 'Chạm, co gối, đạp thành và lướt', 'free', ['stream'], 'Bơi vào thành, chạm, co gối, đạp ra như tên lửa', 10]],
-  k2: [
-    ['free1', 'Tự do: sải dài, tay thu gọn', 'Bơi tự do 50 m, tay vào nước thẳng vai', 'free', ['catchup', 'finger'], 'Tự do, sải dài và nhẹ', 50],
-    ['back1', 'Ngửa: đầu yên, hông cao', 'Bơi ngửa 50 m, đầu không lắc', 'back', ['backkick', 'twelve'], 'Bơi ngửa, vai lăn quanh đầu', 50],
-    ['breast1', 'Ếch: đạp rồi lướt', 'Bơi ếch 50 m, có đoạn lướt sau mỗi lần đạp', 'breast', ['brback', 'glide'], 'Bơi ếch, đếm một nhịp khi lướt', 50],
-    ['free2', 'Tự do: thở và xoay thân', 'Thở được cả hai bên trong 50 m', 'free', ['side', 'six'], 'Tự do, đổi bên thở mỗi 25 m', 50],
-    ['fly1', 'Bướm: nhịp lượn', 'Bơi bướm 15 m đúng nhịp hai chân một tay', 'fly', ['bodyfly', 'onefly'], '15 m bướm đẹp, còn lại tự do nhẹ', 25],
-    ['turn1', 'Quay vòng và lướt', 'Quay vòng nhào và chạm hai tay đúng luật', 'free', ['turn', 'stream'], 'Tự do, chú ý mỗi lần quay và lướt', 50],
-    ['pace1', 'Đều nhịp', 'Bơi 4 × 50 m với số lần quạt gần bằng nhau', 'free', ['fist', 'catchup'], 'Đếm số lần quạt, giữ bằng nhau ở mọi lượt', 50],
-    ['im1', 'Nối bốn kiểu', 'Bơi 100 m hỗn hợp đúng thứ tự', 'free', ['onefly', 'glide'], '25 m bướm, ngửa, ếch, tự do theo thứ tự hỗn hợp', 100]]
-};
-const GAMES = ['Đèn xanh đèn đỏ: bơi khi nghe "xanh", nổi khi nghe "đỏ"', 'Tiếp sức chuyền phao theo đội', 'Bắt chước con vật: cua, cá heo, ếch, mực', 'Kéo tàu: một bạn đập chân, một bạn giữ phao', 'Chở bóng: đẩy bóng bằng mũi hoặc trán về đích', 'Đoán kiểu bơi: một bạn bơi, cả nhóm gọi tên'];
 
 /* ---------- thời gian ---------- */
 const parse = s => {
@@ -150,8 +124,7 @@ const monday = s => { const d = day(s); return iso(day(s, -((d.getDay() + 6) % 7
 const TOFREE = { free: 1, back: 1.12, breast: 1.25, fly: 1.07 };
 function metrics(p) {
   const pb = parse(p.pb), tg = parse(p.target), a = parse(p.t200), b = parse(p.t400), err = [], G = stageOf(p.age);
-  if (!G) return { pb, tg, css: 120, est: true, gain: 0, err: [p.age < 6 ? 'Trang này dành cho người từ 6 tuổi đã bơi được 25 m. Trẻ nhỏ hơn nên học ở lớp bơi có giáo viên.' : 'Nhập tuổi từ 6 đến 99.'] };
-  if (G.kid) { const v = b > 2 * a ? (b - a) / 2 : pb > 0 ? pb / TOFREE[p.stroke] * (1500 / p.event) ** 1.07 / 15 : 0; return { pb, tg, err, est: true, gain: 0, css: v >= 65 && v <= 240 ? v : G.id === 'k1' ? 190 : 135 }; }
+  if (!G) return { pb, tg, css: 120, est: true, gain: 0, err: ['Nhập tuổi từ 18 đến 99.'] };
   if (!(pb > 0)) err.push('Nhập thành tích hiện tại, ví dụ 1:08.5.');
   if (!(tg > 0)) err.push('Nhập mục tiêu, ví dụ 1:05.');
   if (pb > 0 && p.event / pb > 2.4) err.push('Thành tích hiện tại nhanh hơn cả kỷ lục thế giới. Kiểm tra lại số.');
@@ -180,8 +153,10 @@ const racePace = (t, D, d) => (t + 1.5) / D * d;
 const group = e => e <= 100 ? 'sprint' : e <= 400 ? 'mid' : 'dist';
 
 /* ---------- chu kỳ ---------- */
-const PH = { fun: 'Kỹ năng và vui chơi', base: 'Nền tảng', build: 'Phát triển', spec: 'Đặc thù', taper: 'Giảm tải' };
-function season(W, every = 4) {
+const PH = { base: 'Nền tảng', build: 'Phát triển', spec: 'Đặc thù', taper: 'Giảm tải' };
+/* Thi thứ Hai đến thứ Tư: tuần thi quá ngắn, nên đỉnh giảm tải nằm ở tuần liền trước. */
+function season(W, every = 4, stub = false) {
+  if (stub && W > 1) return season(W - 1, every).concat({ i: W - 1, ph: 'taper', deload: false, vol: .42 });
   const tp = W >= 8 ? 2 : 1, rest = W - tp, b = Math.max(1, Math.round(rest * .4)), c = Math.max(1, Math.round(rest * .35)), out = [];
   for (let i = 0; i < W; i++) {
     const ph = i >= rest ? 'taper' : i < b ? 'base' : i < b + c ? 'build' : 'spec';
@@ -195,27 +170,54 @@ function season(W, every = 4) {
 }
 const TYPES = {
   SPD: ['Tốc độ và sức mạnh', 'hard'], RP: ['Tốc độ đua', 'hard'], THR: ['Ngưỡng CSS', 'mid'],
-  AER: ['Sức bền nền', 'easy'], TECH: ['Kỹ thuật', 'easy'], TEST: ['Kiểm tra', 'hard'], ACT: ['Kích hoạt trước thi', 'easy'], KID: ['Kỹ năng', 'easy'], SHOW: ['Buổi trình diễn', 'easy']
+  AER: ['Sức bền nền', 'easy'], TECH: ['Kỹ thuật', 'easy'], TEST: ['Kiểm tra', 'hard'], ACT: ['Kích hoạt trước thi', 'easy']
 };
 const MIX = {
   sprint: [['RP'], ['SPD', 'RP'], ['SPD', 'TECH', 'RP'], ['SPD', 'THR', 'RP', 'TECH'], ['SPD', 'TECH', 'RP', 'THR', 'SPD'], ['SPD', 'THR', 'RP', 'TECH', 'SPD', 'AER']],
   mid: [['RP'], ['THR', 'RP'], ['THR', 'TECH', 'RP'], ['THR', 'SPD', 'TECH', 'RP'], ['THR', 'SPD', 'TECH', 'RP', 'AER'], ['THR', 'SPD', 'TECH', 'RP', 'AER', 'THR']],
   dist: [['THR'], ['THR', 'AER'], ['THR', 'RP', 'AER'], ['THR', 'TECH', 'RP', 'AER'], ['THR', 'TECH', 'RP', 'SPD', 'AER'], ['THR', 'TECH', 'RP', 'SPD', 'THR', 'AER']]
 };
+/* Thiếu sức bền: thêm buổi ngưỡng, nhưng cự ly 50 và 100 m không bao giờ mất buổi tốc độ duy nhất. */
+const keepSpd = (m, p) => group(p.event) === 'sprint' && m.filter(x => x === 'SPD').length < 2;
+const addThr = (m, p, swap) => { if (m.includes('SPD') && !keepSpd(m, p)) swap(['SPD'], 'THR'); else if (!m.includes('THR')) swap(['TECH', 'AER'], 'THR'); };
 function mix(p, wk, A) {
-  const G = stageOf(p.age), n = Math.min(6, p.days.length), m = MIX[p.age < 15 && group(p.event) === 'sprint' ? 'mid' : group(p.event)][n - 1].slice();
-  const swap = (from, to) => { for (const f of from) { const i = m.lastIndexOf(f); if (i >= 0 && m.length > 2) { m[i] = to; return; } } };
+  const G = stageOf(p.age), n = Math.min(6, p.days.length), m = MIX[group(p.event)][n - 1].slice();
+  const easy = x => x === 'AER' || x === 'TECH';
+  /* từ 4 buổi trở lên luôn chừa ít nhất một buổi nhẹ */
+  const swap = (from, to) => { for (const f of from) { const i = m.lastIndexOf(f); if (i >= 0 && m.length > 2 && !(m.length > 3 && easy(f) && !easy(to) && m.filter(easy).length < 2)) { m[i] = to; return; } } };
   if (p.focus === 'tech' && !(m.filter(x => x === 'TECH').length > 1)) swap(['AER', 'THR', 'SPD'], 'TECH');
   if (p.focus === 'speed') swap(['AER', 'TECH', 'THR'], 'SPD');
   if (p.focus === 'endur') swap(['TECH', 'SPD'], 'AER');
-  if (p.focus === 'bal' && A.lim && coachOf(p) !== 'lane' && (wk.ph === 'base' || wk.ph === 'build') && wk.i % 2 === 0) A.lim === 'endur' ? swap(m.includes('SPD') ? ['SPD'] : ['TECH'], 'THR') : swap(['AER', 'TECH', 'THR'], 'SPD');
+  if (p.focus === 'bal' && A.lim && coachOf(p) !== 'lane' && (wk.ph === 'base' || wk.ph === 'build') && wk.i % 2 === 0) A.lim === 'endur' ? addThr(m, p, swap) : swap(['AER', 'TECH', 'THR'], 'SPD');
   if (wk.ph === 'base' && n >= 5 && group(p.event) !== 'sprint') { const i = m.indexOf('RP'); if (i >= 0) m[i] = 'THR'; }
   if (coachOf(p) === 'lane') m.forEach((x, i) => { if (x === 'THR' || x === 'AER') m[i] = 'TECH'; });
   /* masters: giới hạn số buổi nặng, bớt buổi ngưỡng trước rồi tới tốc độ */
   const top = G.id === 'a3' ? 2 : G.id === 'a2' ? 3 : 9;
   for (const f of ['THR', 'SPD', 'THR', 'SPD', 'SPD']) if (m.filter(x => /THR|SPD|RP/.test(x)).length > top && m.includes(f)) m[m.lastIndexOf(f)] = m.includes('TECH') ? 'AER' : 'TECH';
   if (wk.deload) { const i = m.indexOf('THR') >= 0 ? m.lastIndexOf('THR') : top < 9 && m.includes('SPD') ? m.lastIndexOf('SPD') : top < 9 && m.includes('RP') ? m.lastIndexOf('RP') : m.length - 1; m[i] = 'TEST'; }
-  return m;
+  return order(m, p.days);
+}
+/* Xếp loại buổi theo khoảng cách giữa các ngày, tính cả vòng từ Chủ nhật sang thứ Hai: tránh hai buổi nặng liền nhau.
+   Không tránh được thì để tốc độ trước, ngưỡng sau. Điểm phạt là quy ước của trang. */
+const HARD = /THR|SPD|RP|TEST/, NEAR = { 'SPD>THR': 6, 'SPD>RP': 8, 'RP>THR': 8, 'SPD>TEST': 9, 'THR>SPD': 9, 'RP>SPD': 9 };
+const memo = {};
+function order(m, days) {
+  const n = m.length, key = m + '|' + days; if (n < 2) return m; if (memo[key]) return memo[key].slice();
+  let best = null, low = Infinity;
+  const cost = a => {
+    let c = 0;
+    a.forEach((x, i) => {
+      const y = a[(i + 1) % n], g = (days[(i + 1) % n] - days[i] + 7) % 7 || 7;
+      if (HARD.test(x) && HARD.test(y)) c += g === 1 ? (x === y ? 14 : NEAR[x + '>' + y] || 10) : g === 2 ? (x === y ? 1.5 : 1) : 0;
+      else if (x === y && g === 1) c += 1;
+    });
+    return c;
+  };
+  const rec = (a, left, moved) => {
+    if (!left.length) { const c = cost(a) + moved * .01; if (c < low - 1e-9) { low = c; best = a; } return; }
+    left.forEach((x, i) => { if (left.findIndex(y => y === x) === i) rec(a.concat(x), left.filter((_, k) => k !== i), moved + i); });
+  };
+  rec([], m, 0); memo[key] = best; return best.slice();
 }
 
 /* ---------- phân tích cơ thể và đà tiến bộ ----------
@@ -234,25 +236,24 @@ function trend(p) {
   return { n, span, rate, total, kind, at: d => Math.exp(my + b * (dayNo(d) - mx)), last: R[n - 1].date };
 }
 function analyse(p, m) {
-  const G = stageOf(p.age), F = [], o = { stage: G, vol: 1, rp: G.rp || 1, up: true, drill: null, stroke: '', lim: '', jump: true, heavy: true, deload: 4, end: m.tg, factors: F, t: trend(p) };
+  const G = stageOf(p.age), F = [], o = { stage: G, vol: 1, rp: G.rp || 1, up: true, drill: null, stroke: '', lim: '', jump: true, deload: 4, end: m.tg, factors: F, t: trend(p) };
   const add = (k, title, fact, change) => F.push({ k, title, fact, change });
   const span = +p.span > 0 ? +p.span : +p.height, S = REACH[p.stroke], cm = v => v >= 110 && v <= 240;
   add('stage', G.name + ', ' + G.min + (G.max > 90 ? '+' : ' đến ' + G.max) + ' tuổi', 'Hồ sơ này ' + p.age + ' tuổi.', G.idea);
   if (G.id === 'a3') { o.deload = 3; o.jump = false; }
   const cut = []; if (p.days0 > G.days) cut.push(G.days + ' buổi bơi mỗi tuần'); if (p.min0 > G.mins) cut.push(G.mins + ' phút mỗi buổi'); if (p.gym0 > G.gym) cut.push(G.gym + ' buổi tập cạn');
   if (cut.length) add('cap', 'Đã giữ dưới mức trần của tuổi', 'Bạn chọn nhiều hơn mức trang đặt cho nhóm này.', 'Giáo án dừng ở ' + cut.join(', ') + '.');
-  if (G.kid) { o.t = { n: resultsOf(p).length }; o.up = false; }
   /* 1. kiểu người bơi */
   const t50 = parse(p.pb50);
-  if (!G.kid && p.event > 50 && t50 > 0) {
+  if (p.event > 50 && t50 > 0) {
     const k = Math.log(m.pb / t50) / Math.log(p.event / 50), d = k - DROP[p.event], ideal = t50 * (p.event / 50) ** DROP[p.event];
     if (k < 1 || k > 1.4 || 50 / t50 > 2.45) add('type', 'Nhanh hay bền', 'Thành tích 50 m không khớp với ' + p.event + ' m.', 'Chưa dùng số này. Kiểm tra lại thời gian.');
-    else if (d > .03) { o.lim = 'endur'; add('type', 'Thiên về tốc độ', '50 m của bạn gợi ý ' + p.event + ' m khoảng ' + fmt(ideal, 1) + ', nhanh hơn thành tích hiện tại.', p.focus === 'bal' ? 'Giai đoạn nền và phát triển, cách tuần thêm một buổi ngưỡng để giữ tốc độ lâu hơn.' : 'Trang giữ nguyên trọng tâm bạn đã chọn.'); }
+    else if (d > .03) { o.lim = 'endur'; add('type', 'Thiên về tốc độ', '50 m của bạn gợi ý ' + p.event + ' m khoảng ' + fmt(ideal, 1) + ', nhanh hơn thành tích hiện tại.', p.focus === 'bal' ? (group(p.event) === 'sprint' && p.days.length === 4 ? 'Tuần của bạn đã có một buổi ngưỡng, nên trang giữ cả buổi đó lẫn buổi tốc độ tối đa.' : p.days.length < 3 ? 'Tập từ 3 buổi mỗi tuần thì trang mới thêm được buổi ngưỡng.' : 'Giai đoạn nền và phát triển, cách tuần thêm một buổi ngưỡng để giữ tốc độ lâu hơn.') : 'Trang giữ nguyên trọng tâm bạn đã chọn.'); }
     else if (d < -.03) { o.lim = 'speed'; add('type', 'Thiên về sức bền', 'Bạn giữ tốc độ tốt; phần thiếu là tốc độ gốc ở 50 m.', p.focus === 'bal' ? 'Giai đoạn nền và phát triển, cách tuần thêm một buổi tốc độ tối đa.' : 'Trang giữ nguyên trọng tâm bạn đã chọn.'); }
     else add('type', 'Tốc độ và sức bền cân nhau', 'Tỷ lệ giữa 50 m và ' + p.event + ' m nằm gần mốc tham chiếu.', 'Giữ tỷ lệ buổi tập chuẩn.');
   }
   /* 2. sải tay so với chiều dài tay */
-  if (!G.kid && cm(span)) {
+  if (cm(span)) {
     const per = r => 20 / (r * span / 100) * S[2], lo = Math.round(per(S[1])), hi = Math.round(per(S[0])), c = +p.sc25, unit = S[2] === 2 ? 'tay' : 'chu kỳ';
     o.count = [lo, hi, unit];
     const ref = 'Với ' + (+p.span > 0 ? 'sải tay ' : 'chiều cao ') + span + ' cm, khoảng tham chiếu là ' + lo + ' đến ' + hi + ' ' + unit + ' mỗi 25 m.';
@@ -263,8 +264,8 @@ function analyse(p, m) {
     } else add('stroke', 'Mốc sải tay riêng', ref, 'Đếm số lần quạt trong 25 m ở tốc độ đua rồi nhập vào hồ sơ để trang chọn drill.');
   }
   /* 3. sức kéo */
-  const pu = p.pulls === '' || p.pulls == null ? NaN : +p.pulls, bw = +p.weight, lim = p.age < 18 || p.level === 1;
-  if (!G.kid && p.age >= 15 && pu >= 0 && pu <= 60) {
+  const pu = p.pulls === '' || p.pulls == null ? NaN : +p.pulls, bw = +p.weight, lim = p.level === 1;
+  if (pu >= 0 && pu <= 60) {
     if (pu < 4) { o.pull = () => ['Hít xà có dây trợ lực', '3 × 5–8', 'Chọn dây để còn dư 2 lần']; add('pull', 'Sức kéo cần xây nền', 'Bạn hít xà được ' + pu + ' lần.', 'Bài kéo dùng dây trợ lực hoặc hạ chậm, thay cho tạ nặng.'); }
     else if (pu < 10 || lim || !(bw >= 30 && bw <= 200)) { o.pull = ph => ph === 'taper' ? ['Hít xà', '2 × 3', 'Nhanh, không mỏi'] : ['Hít xà', '4 × ' + Math.max(2, Math.round(pu * .6)), 'Trọng lượng cơ thể, còn dư vài lần']; add('pull', 'Hít xà bằng trọng lượng cơ thể', 'Bạn hít xà được ' + pu + ' lần.', 'Mỗi hiệp khoảng 60% số lần tối đa, tăng khi bạn đo lại.'); }
     else {
@@ -273,16 +274,10 @@ function analyse(p, m) {
       add('pull', 'Sức kéo đủ để thêm tải', bw + ' kg và ' + pu + ' lần hít xà, ước tính kéo tối đa khoảng ' + Math.round(rm) + ' kg tính cả cơ thể.', 'Hít xà đeo tạ khoảng ' + vn(kg(.82), kg(.82) % 1 ? 1 : 0) + ' kg ở giai đoạn phát triển, ' + vn(kg(.87), kg(.87) % 1 ? 1 : 0) + ' kg ở giai đoạn đặc thù.');
     }
   }
-  /* 4. giai đoạn lớn nhanh */
-  const g = p.grow === '' || p.grow == null ? NaN : +p.grow;
-  if (p.age < 18 && g >= 0 && g <= 20) {
-    if (g > 7.2) { o.vol *= .85; o.jump = o.heavy = o.up = false; add('grow', 'Đang lớn rất nhanh', 'Cao thêm ' + vn(g) + ' cm trong 12 tháng.', 'Giảm 15% lượng bơi, bỏ bật nhảy và tạ nặng, không tự tăng khối lượng. Nên có huấn luyện viên và phụ huynh theo dõi.'); }
-    else add('grow', 'Tốc độ lớn vừa phải', 'Cao thêm ' + vn(g) + ' cm trong 12 tháng.', 'Chưa cần giảm tải. Đo lại chiều cao sau 3 tháng.');
-  }
-  /* 5. đà tiến bộ */
+  /* 4. đà tiến bộ */
   const T = o.t;
-  if (T.kind && !G.kid) {
-    const wk = vn(T.span / 7, 0) + ' tuần', w = vn(Math.abs(T.total)) + '%', race = iso(day(monday(p.start), p.weeks * 7 - 1)), mon = Math.max(0, (dayNo(race) - dayNo(T.last)) / 30);
+  if (T.kind) {
+    const wk = vn(T.span / 7, 0) + ' tuần', w = vn(Math.abs(T.total)) + '%', race = p.raceDate, mon = Math.max(0, (dayNo(race) - dayNo(T.last)) / 30);
     /* tiến bộ chậm dần nên chỉ tính 70% đà cũ */
     o.proj = Math.min(m.pb, T.at(T.last)) * (1 - Math.max(0, T.rate) * .7 * mon / 100);
     const cap = [5, 3, 1.5][p.level - 1] * Math.min(1.3, Math.sqrt(p.weeks / 12)), best = m.pb * (1 - Math.min(12, Math.max(cap, (m.pb - o.proj) / m.pb * 150)) / 100);
@@ -293,16 +288,24 @@ function analyse(p, m) {
     else if (T.kind === 'down') { o.vol *= .85; o.up = false; o.deload = 3; add('trend', 'Thành tích đang đi xuống', 'Chậm đi ' + w + ' trong ' + wk + '.', 'Giảm 15% khối lượng và nghỉ nhẹ mỗi ba tuần. Xem lại giấc ngủ, ăn uống; kéo dài hoặc kèm mệt mỏi thì nên gặp bác sĩ.'); }
     else add('trend', 'Chưa rõ xu hướng', 'Thay đổi ' + w + ' trong ' + wk + ', còn nằm trong dao động bình thường.', 'Giữ giáo án chuẩn và ghi thêm kết quả.');
     if (o.end !== m.tg) add('goal', 'Mục tiêu đi trước đà hiện tại', 'Đà này gợi ý khoảng ' + fmt(o.proj, 1) + ' vào ngày thi; mục tiêu là ' + fmt(m.tg, 1) + '.', 'Đích tập ở cuối chu kỳ đặt là ' + fmt(o.end, 1) + ', để bài tốc độ đua còn hoàn thành được.');
-  } else if (T.n && !G.kid) add('trend', 'Chưa đủ dữ liệu tiến bộ', 'Có ' + T.n + ' kết quả' + (T.span != null ? ' trong ' + Math.round(T.span / 7) + ' tuần' : '') + '.', 'Cần ít nhất 3 kết quả cùng cự ly, trải trên 8 tuần.');
+  } else if (T.n) add('trend', 'Chưa đủ dữ liệu tiến bộ', 'Có ' + T.n + ' kết quả' + (T.span != null ? ' trong ' + Math.round(T.span / 7) + ' tuần' : '') + '.', 'Cần ít nhất 3 kết quả cùng cự ly, trải trên 8 tuần.');
   return o;
 }
 
 /* ---------- dựng buổi bơi ---------- */
 const up5 = x => Math.ceil(x / 5) * 5;
 function builder(p, m, wk, prog, A) {
-  const css = m.css, st = p.stroke, S = STROKES[st].toLowerCase(), pain = p.pain, has = g => p.gear.includes(g) && !((p.age < 15 && /paddles|chute|band/.test(g)) || (p.age >= 60 && /chute|band/.test(g))), G = stageOf(p.age), slow = G.id === 'a2' && p.age >= 50 ? 1.25 : G.rest;
+  const css = m.css, st = p.stroke, S = STROKES[st].toLowerCase(), pain = p.pain, has = g => p.gear.includes(g) && !(p.age >= 60 && /chute|band/.test(g)), G = stageOf(p.age), slow = G.id === 'a2' && p.age >= 50 ? 1.25 : G.rest;
   const sf = TOFREE[st];
+  const LC = p.pool === '50', back = css * 1.3 * Math.sqrt(sf) / 4; // bể 50 m: 25 m nhẹ để vào thành
   const it = (n, d, txt, z, o = {}) => {
+    /* đoạn 25 và 75 m kết thúc giữa bể: bơi nhẹ nốt 25 m vào thành, tính vào giờ xuất phát */
+    if (LC && (d === 25 || d === 75)) {
+      const x = it(n, d + 25, 'Đầu lượt ' + d + ' m ' + txt.charAt(0).toLowerCase() + txt.slice(1) + '; 25 m cuối thật nhẹ vào thành', z, { ...o, per: 1, tgt: undefined, int: 1 });
+      const sw = o.tgt ?? (o.per ?? css * (o.f ?? { Z1: 1.22, Z2: 1.1, Z3: 1, Z4: .95, Z5: .88 }[z])) * d / 100;
+      x.tgt = o.show || o.tgt ? sw : null; x.td = d; x.mix = { [z]: d, Z1: 25 };
+      x.int = Math.max(o.int ?? up5(sw + (o.rest ?? 15)), up5(sw + back + 5)); x.secs = n * x.int; return x;
+    }
     const per = o.per ?? css * (o.f ?? { Z1: 1.22, Z2: 1.1, Z3: 1, Z4: .95, Z5: .88 }[z]);
     const sw = o.tgt ?? per * d / 100, int = o.int ?? (n > 1 || o.rest ? up5(sw + (o.rest ?? 15)) : null);
     return { n, d, txt, z, tgt: o.show || o.tgt ? sw : null, int, note: o.note || '', drill: o.drill || null, mix: o.mix || null, secs: n * (int ?? sw) };
@@ -330,7 +333,7 @@ function builder(p, m, wk, prog, A) {
     for (const id of list) {
       const D = DRILLS[id];
       if (id === 'vkick') items.push({ n: 6, d: 0, txt: D[1] + ': 20 giây đập, 20 giây nghỉ', z: 'Z2', tgt: null, int: 40, note: '', drill: id, secs: 240 });
-      else if (id === 'turn') items.push(it(each, 50, D[1] + ', chỉ nhanh ở đoạn quanh thành', 'Z2', { rest: 20, drill: id }));
+      else if (id === 'turn') items.push(it(LC ? each / 2 : each, LC ? 100 : 50, D[1] + ', chỉ nhanh ở đoạn quanh thành', 'Z2', { rest: 20, drill: id }));
       else items.push(it(each, 50, '25 m ' + D[1].charAt(0).toLowerCase() + D[1].slice(1) + ', 25 m bơi ' + (D[0] === 'all' ? S : STROKES[D[0]].toLowerCase()) + ' giữ cảm giác', 'Z1', { f: 1.3 * Math.sqrt(sf), rest: 15, drill: id }));
     }
     return { k: 'Kỹ thuật: ' + f[1].charAt(0).toLowerCase() + f[1].slice(1), items };
@@ -355,33 +358,33 @@ function builder(p, m, wk, prog, A) {
         const n = cnt(B, up5(t + 60 * slow), 6, wk.ph === 'base' ? 8 : wk.ph === 'build' ? 12 : 10, 2);
         return { k: 'Bài chính: tốc độ đua 50 m', items: [it(n, 25, STROKES[st] + ' đúng tốc độ đua', 'Z5', { tgt: t, rest: 60 * slow, note: 'Chậm hơn đích 0,5 giây ở hai lượt liền thì dừng bài.' })] };
       }
-      if (wk.ph === 'spec' && v % 2 && E <= 400 && p.age >= 15) {
-        const parts = 4, dd = E / 4, tt = pace * dd, rounds = cnt(B, 4 * (tt + 10) + 240, 1, 3), items = [];
-        for (let r = 0; r < rounds; r++) items.push(it(parts, dd, STROKES[st] + ', chia nhỏ cự ly ' + E + ' m', 'Z5', { tgt: tt, rest: 10, note: 'Cộng bốn đoạn lại rồi so với mục tiêu ' + fmt(A.end, 1) + '.' }), it(1, 100, 'Bơi rất nhẹ giữa hai vòng', 'Z1', { rest: 60 }));
+      if (wk.ph === 'spec' && wk.i % 2 && E <= 400) {
+        const parts = LC && E === 100 ? 2 : 4, dd = E / parts, tt = pace * dd, rounds = cnt(B, parts * (tt + 10) + 240, 1, 3), items = [];
+        for (let r = 0; r < rounds; r++) items.push(it(parts, dd, STROKES[st] + ', chia nhỏ cự ly ' + E + ' m', 'Z5', { tgt: tt, rest: 10, note: 'Cộng ' + (parts === 2 ? 'hai' : 'bốn') + ' đoạn lại rồi so với mục tiêu ' + fmt(A.end, 1) + '.' }), it(1, 100, 'Bơi rất nhẹ giữa hai vòng', 'Z1', { rest: 60 }));
         return { k: 'Bài chính: bơi chia nhỏ cự ly thi', items };
       }
       const k = { base: 2.5, build: 4, spec: 5, taper: 2 }[wk.ph] * (E <= 200 ? 1 : E === 400 ? .7 : .28) * [.75, 1, 1.15][p.level - 1] * A.rp;
-      const rest = (d === 100 ? 20 : d === 50 ? 20 : 20) * slow, one = up5(t + rest), n = cnt(B, one, 6, Math.max(6, Math.round(k * E / d)), 2);
+      const rest = (d === 100 ? 20 : d === 50 ? 20 : 20) * slow, one = LC && d === 25 ? up5(t + Math.max(rest, back + 5)) : up5(t + rest), n = cnt(B, one, 6, Math.max(6, Math.round(k * E / d)), 2);
       return { k: 'Bài chính: tốc độ đua ' + E + ' m', items: [it(n, d, STROKES[st] + ' đúng tốc độ đua', E >= 800 ? 'Z4' : 'Z5', { tgt: t, rest, note: 'Trượt đích một lượt: bỏ lượt kế để nghỉ rồi tiếp. Trượt lần thứ ba: dừng bài.' })] };
     },
     SPD(B, v) {
       const hardTxt = G.id === 'a3' ? 'nhanh, khoảng 90% sức' : 'gắng sức tối đa';
       const res = (has('chute') || has('band')) && !pain && wk.ph !== 'taper', items = [], r = 75 * slow;
       const a = cnt(B * .4, up5(12 + r), 4, 8, 2), b = cnt(B * .6, up5(css * .22 * sf + r + 15), 4, 10, 2);
-      items.push(it(a, 15, res ? STROKES[st] + ' kháng lực (' + (has('chute') ? 'dù cản' : 'dây chun') + '), gắng sức tối đa' : STROKES[st] + (p.age < 15 || p.age >= 60 ? ' từ tư thế đạp thành, ' + hardTxt : ' xuất phát hoặc đạp thành, gắng sức tối đa'), 'Z5', { per: 75, rest: r, note: res ? 'Giữ nguyên kỹ thuật. Dáng bơi vỡ thì giảm lực cản.' : 'Chỉ tính đoạn 15 m, bơi nhẹ về chỗ xuất phát.' }));
+      items.push(it(a, 15, res ? STROKES[st] + ' kháng lực (' + (has('chute') ? 'dù cản' : 'dây chun') + '), gắng sức tối đa' : STROKES[st] + (p.age >= 60 ? ' từ tư thế đạp thành, ' + hardTxt : ' xuất phát hoặc đạp thành, gắng sức tối đa'), 'Z5', { per: 75, rest: r, note: res ? 'Giữ nguyên kỹ thuật. Dáng bơi vỡ thì giảm lực cản.' : 'Chỉ tính đoạn 15 m, bơi nhẹ về chỗ xuất phát.' }));
       items.push(it(b, 25, STROKES[st] + (G.id === 'a3' ? ' nhanh, khoảng 90% sức' : ' tối đa') + (has('fins') && v % 3 === 2 ? ', nửa số lượt đeo chân vịt' : ''), 'Z5', { f: .85 * sf, rest: r + 15, note: 'Bấm giờ từng lượt. Chậm hơn lượt tốt nhất 5% thì dừng.' }));
       return { k: 'Bài chính: tốc độ tối đa', items };
     },
     TECH(B, v) {
       const c = css * (v % 2 ? 1.12 : 1.06) * sf, n = cnt(B, up5(c / 2 + 20), 4, 12, 2);
-      const ct = A.count ? ' Mốc của bạn: ' + A.count[0] + ' đến ' + A.count[1] + ' ' + A.count[2] + ' mỗi 25 m.' : '';
+      const ct = A.count ? ' Mốc của bạn: ' + A.count[0] + ' đến ' + A.count[1] + ' ' + A.count[2] + ' mỗi 25 m' + (LC ? ', đếm từ lúc đạp thành tới vạch giữa bể.' : '.') : '';
       if (A.stroke === 'long') return { k: 'Bài chính: nhịp tay', items: [it(n, 50, STROKES[st] + ', theo nhóm 4: mỗi lượt nhịp tay nhanh hơn một chút', 'Z2', { per: c, rest: 25, show: 1, note: 'Bắt nước sớm, bỏ đoạn lướt chết. Chỉ thêm tối đa 1 đến 2 lần quạt mỗi 25 m.' + ct })] };
       const less = A.stroke === 'short' || v % 2;
       return { k: 'Bài chính: hiệu quả sải tay', items: [it(n, 50, STROKES[st] + (less ? ', giảm một lần quạt tay mỗi hai lượt' : ', giữ số lần quạt tay, nhanh dần theo nhóm 4'), 'Z2', { per: c, rest: 20, show: 1, note: 'Ghi số giây cộng số lần quạt tay (SWOLF). Mục tiêu là hạ tổng này.' + ct })] };
     }
   };
   /* bài chính phỏng theo huấn luyện viên; trả về null thì dùng bài mặc định */
-  const cid = wk.ph === 'taper' || wk.deload ? '' : coachOf(p), cap = [.6, .8, 1][p.level - 1] * (G.id === 'k4' || G.id === 'a2' ? .8 : G.id === 'a3' ? .65 : 1), St = STROKES[st], one = (...a) => a.reduce((t, x) => t + x.secs, 0);
+  const cid = wk.ph === 'taper' || wk.deload ? '' : coachOf(p), cap = [.6, .8, 1][p.level - 1] * (G.id === 'a2' ? .8 : G.id === 'a3' ? .65 : 1), St = STROKES[st], one = (...a) => a.reduce((t, x) => t + x.secs, 0);
   const rep = (items, B, max) => { const n = Math.max(1, Math.min(max, Math.floor(B / one(...items)))); return Array.from({ length: n }, () => items).flat(); };
   const own = {
     bowman: {
@@ -396,7 +399,7 @@ function builder(p, m, wk, prog, A) {
       }
     },
     salo: {
-      RP(B) { return ['mệt trước, rồi giữ tốc độ đua', rep([it(4, 25, St + ' nhanh, nghỉ rất ngắn', 'Z4', { per: css * .92 * sf, rest: 10 }), it(1, 75, St + ' đúng tốc độ đua ' + p.event + ' m', 'Z5', { tgt: pace * 75 * (p.event === 100 ? 1.03 : 1), rest: 75 * slow, note: 'Giữ độ dài sải tay khi đã mệt.' })], B, Math.max(2, Math.round(7 * cap)))]; },
+      RP(B) { return ['mệt trước, rồi giữ tốc độ đua', rep([LC ? it(2, 50, St + ' nhanh, nghỉ rất ngắn', 'Z4', { per: css * .94 * sf, rest: 15 }) : it(4, 25, St + ' nhanh, nghỉ rất ngắn', 'Z4', { per: css * .92 * sf, rest: 10 }), it(1, 75, St + ' đúng tốc độ đua ' + p.event + ' m', 'Z5', { tgt: pace * 75 * (p.event === 100 ? 1.03 : 1), rest: 75 * slow, note: 'Giữ độ dài sải tay khi đã mệt.' })], B, Math.max(2, Math.round(7 * cap)))]; },
       AER(B) { return ['nhiều đoạn ngắn thay bơi dài', [it(cnt(B, up5(css * .52 + 10), 8, Math.round(36 * cap), 2), 50, st === 'free' ? 'Tự do, sải dài, nhịp gọn' : 'Lẻ tự do, chẵn ' + S, 'Z2', { per: css * 1.04 * Math.sqrt(sf), rest: 10, show: 1 })]]; }
     },
     marshall: {
@@ -414,7 +417,7 @@ function builder(p, m, wk, prog, A) {
     kick: B => { const f = 1.45 * (st === 'breast' ? 1.12 : 1), one = up5(css * .5 * f + 15), n = cnt(B, one, 2, 10, 2); return { k: 'Chân', items: [it(n, 50, (st === 'breast' ? 'Đạp ếch' : st === 'fly' ? 'Cá heo' : st === 'back' ? 'Chân ngửa' : 'Chân tự do') + ', 25 m mạnh, 25 m nhẹ', 'Z2', { f, rest: 15 })] }; },
     pull: B => { const one = up5(css * 1.1 + 15), n = cnt(B, one, 2, 12); return { k: 'Tay', items: [it(n, 100, 'Tự do' + (has('buoy') ? ' kẹp phao' : '') + (has('paddles') && !pain && wk.ph !== 'taper' ? ', lượt chẵn đeo bàn quạt nhỏ' : ', chú ý khuỷu cao'), 'Z2', { rest: 15, show: 1 })] }; },
     aero: B => { const one = up5(css * 2.2 + 15), n = cnt(B, one, 1, 12); return { k: 'Bơi nền', items: [it(n, 200, 'Tự do nhẹ và dài', 'Z2', { rest: 15, show: 1 })] }; },
-    skill: B => { const n = cnt(B, up5(css * .55 + 25), 2, 8, 2), id = wk.i % 2 || G.id === 'a3' ? 'turn' : 'uw'; return { k: 'Xuất phát, quay vòng, dưới nước', items: [it(n, 50, DRILLS[id][1] + ' ở đầu mỗi 25 m, còn lại nhẹ', 'Z1', { rest: 25, drill: id })] }; }
+    skill: B => { const n = cnt(B, up5(css * .55 + 25), 2, 8, 2), id = wk.i % 2 || G.id === 'a3' ? 'turn' : 'uw'; return { k: 'Xuất phát, quay vòng, dưới nước', items: [it(LC && id === 'turn' ? n / 2 : n, LC && id === 'turn' ? 100 : 50, DRILLS[id][1] + (LC ? (id === 'turn' ? ' ở thành 50 m' : ' ở đầu mỗi lượt') : ' ở đầu mỗi 25 m') + ', còn lại nhẹ', 'Z1', { rest: 25, drill: id })] }; }
   };
   const total = bl => bl.reduce((a, b) => a + sum(b), 0);
 
@@ -426,7 +429,7 @@ function builder(p, m, wk, prog, A) {
         { k: 'Đo CSS', items: [it(1, 400, G.id === 'a3' ? 'Tự do nhanh đều, khoảng 90% sức' : 'Tự do hết sức, đạp thành xuất phát', 'Z4', { per: css * .96, rest: 60, note: 'Ghi giờ. Chia đều sức, không bung ở 100 m đầu.' }), it(1, 200, 'Bơi rất nhẹ, nghỉ thêm tới khi hồi hẳn', 'Z1', { rest: 180 }), it(1, 200, G.id === 'a3' ? 'Tự do nhanh đều, khoảng 90% sức' : 'Tự do hết sức', 'Z5', { per: css * .9, note: 'Nhập hai kết quả vào mục Tiến độ để cập nhật mọi mốc tốc độ.' })] }, cool(0)];
     } else if (type === 'ACT') {
       const d = p.event <= 100 ? 25 : 50;
-      bl = [warm(0), { k: 'Kích hoạt', items: [it(4, d, STROKES[st] + ' đúng tốc độ đua, nghỉ dài', 'Z5', { tgt: racePace(A.end, p.event, d), rest: 60 }), it(2, 15, p.age < 15 || p.age >= 60 ? 'Đạp thành và nổi lên, dứt khoát' : 'Xuất phát và nổi lên, dứt khoát', 'Z5', { per: 75, rest: 90 })] }, cool(0)];
+      bl = [warm(0), { k: 'Kích hoạt', items: [it(4, d, STROKES[st] + ' đúng tốc độ đua, nghỉ dài', 'Z5', { tgt: racePace(A.end, p.event, d), rest: 60 }), it(2, 15, p.age >= 60 ? 'Đạp thành và nổi lên, dứt khoát' : 'Xuất phát và nổi lên, dứt khoát', 'Z5', { per: 75, rest: 90 })] }, cool(0)];
     } else {
       const w = warm(B), c = cool(B), left = B - sum(w) - sum(c);
       const dr = drills(left * (type === 'TECH' ? .5 : p.focus === 'tech' ? .3 : .2), si, type === 'TECH');
@@ -451,11 +454,8 @@ function builder(p, m, wk, prog, A) {
 /* ---------- tập cạn ---------- */
 function gym(p, wk, A) {
   const G = stageOf(p.age), row = L => L.map(x => ({ name: x[0], dose: x[1], note: x[2] }));
-  if (G.id === 'k1') return row([['Đi kiểu gấu', '4 × 10 m', 'Tay và chân chạm sàn, mông cao'], ['Nhảy ếch', '3 × 5', 'Tiếp đất êm, gối hướng theo mũi chân'], ['Đứng một chân', '3 × 20 giây mỗi bên', 'Thử nhắm mắt khi đã quen'], ['Siêu nhân', '3 × 10 giây', 'Nằm sấp, nâng nhẹ tay và chân'], ['Ném và bắt bóng', '5 phút', 'Đổi tay, đổi khoảng cách']]);
-  if (G.id === 'k2') return row([['Nhảy dây', '5 × 30 giây', 'Nghỉ 30 giây'], ['Squat tay không', '2 × 10', 'Gót chạm sàn, lưng thẳng'], ['Hít đất, chống gối nếu cần', '2 × 8', 'Người thành một đường thẳng'], ['Xoay vai ngoài với dây nhẹ', '2 × 12', 'Khuỷu sát thân'], ['Plank', '3 × 20 giây', 'Thở đều'], ['Ném bóng nhẹ vào tường', '3 × 6', 'Xoay hông rồi mới ném']]);
-  if (G.id === 'k3') { const w = p.gym === 'gym', t = wk.ph === 'taper', q = [t ? '1 × 8' : wk.ph === 'base' ? '2 × 12' : '2 × 10', w ? 'Tạ nhẹ, 50–70% 1RM ước tính, có người hướng dẫn' : 'Chậm khi hạ, dừng khi sai tư thế']; return row([['Xoay vai ngoài với dây', '2 × 12', 'Nhẹ, khuỷu sát thân'], ['Chữ Y-T-W nằm sấp', '2 × 8', 'Kéo bả vai xuống và ra sau'], [w ? 'Goblet squat' : 'Squat tay không', ...q], ...(p.pain ? [] : [['Hít đất', ...q]]), [w ? 'Chèo cáp ngồi' : 'Chèo với dây', ...q], ['Plank', '3 × 30 giây', 'Hông không võng'], ...(A.jump && !t ? [['Bật nhảy tại chỗ', '2 × 5', 'Tiếp đất êm, nghỉ đủ']] : [])]); }
   if (G.id === 'a3') { const w = p.gym === 'gym', t = wk.ph === 'taper', q = [t ? '1 × 8' : wk.ph === 'base' ? '2 × 10' : '3 × 8', 'Mức vừa, còn dư 3 lần, không nín thở']; return row([['Xoay vai ngoài với dây', '2 × 15', 'Nhẹ, không đau'], ['Kéo dây ngang tầm ngực', '2 × 12', 'Ép hai bả vai'], [w ? 'Leg press hoặc squat với ghế' : 'Ngồi xuống đứng lên từ ghế', ...q], [w ? 'Kéo xô' : 'Chèo với dây', ...q], ...(p.pain ? [] : [[w ? 'Đẩy ngực máy' : 'Chống đẩy vào tường', ...q]]), ['Đứng một chân cạnh tường', '3 × 20 giây mỗi bên', 'Tay sẵn sàng vịn'], ['Dead bug', '2 × 8 mỗi bên', 'Lưng dưới ép sàn']]); }
-  const g = p.gym === 'gym', young = p.age < 18, nov = p.level === 1 || !A.heavy, ph = wk.ph, sp = group(p.event) === 'sprint', lim = young || nov;
+  const g = p.gym === 'gym', nov = p.level === 1, ph = wk.ph, sp = group(p.event) === 'sprint', lim = nov;
   const dose = ph === 'base' ? ['3 × 10', '60–70% 1RM, dừng khi còn 3 lần'] : ph === 'build' ? (lim ? ['3 × 8', '70–75% 1RM, còn 2 đến 3 lần'] : ['3 × 6', '80–85% 1RM, còn 2 lần']) : ph === 'spec' ? (lim ? ['3 × 6', '75–80% 1RM, còn 2 lần'] : ['4 × 4', '85–90% 1RM, đẩy nhanh hết sức']) : ['2 × 3', 'Tạ vừa, thật nhanh, không mỏi'];
   const bw = ph === 'taper' ? ['2 × 5', 'Nhanh, không mỏi'] : ph === 'base' ? ['3 × 12', 'Chậm khi hạ, 3 giây'] : ['4 × 6–8', 'Biến thể khó hơn, bật nhanh khi lên'];
   const L = [];
@@ -478,8 +478,8 @@ function gymDays(p, types, k) {
   const has = Object.fromEntries(p.days.map((d, i) => [d, types[i]])), all = [];
   const rec = (s, a) => { if (a.length === k) return all.push(a); for (let d = s; d < 7; d++) rec(d + 1, a.concat(d)); };
   rec(0, []);
-  /* dưới 18 và từ 60 tuổi: luôn chừa ít nhất một ngày nghỉ hoàn toàn */
-  if (p.age < 18 || p.age >= 60) { const ok = all.filter(a => new Set([...p.days, ...a]).size <= 6); all.length = 0; all.push(...ok); }
+  /* từ 60 tuổi: luôn chừa ít nhất một ngày nghỉ hoàn toàn */
+  if (p.age >= 60) { const ok = all.filter(a => new Set([...p.days, ...a]).size <= 6); all.length = 0; all.push(...ok); }
   const score = a => {
     let s = 0;
     a.forEach((d, i) => {
@@ -492,38 +492,8 @@ function gymDays(p, types, k) {
   return all.sort((x, y) => score(y) - score(x))[0];
 }
 
-/* ---------- buổi bơi cho trẻ 6 đến 11 tuổi ---------- */
-function kidOrder(p, G) { const L = SKILLS[G.id], done = p.skills || []; return L.filter(x => !done.includes(x[0])).concat(L.filter(x => done.includes(x[0]))); }
-function kidSession(p, m, wk, no, f, show) {
-  const G = stageOf(p.age), L = kidOrder(p, G), T = L[no % L.length], one = G.id === 'k1', B = p.minutes * 60 * Math.min(1, f), css = m.css;
-  const it = (n, d, txt, rest, o = {}) => ({ n, d, txt, z: 'Z1', tgt: null, int: null, rest, note: o.note || '', drill: o.drill || null, mix: null, lab: '', secs: n * (css * (o.f || 1.25) * d / 100 + rest) });
-  const play = (min, txt, note) => ({ n: 1, d: 0, lab: min + ' phút', txt, z: 'Z1', tgt: null, int: null, rest: 0, note: note || '', drill: null, mix: null, secs: min * 60 });
-  const g = GAMES[(no * 5 + wk.i) % GAMES.length], g2 = GAMES[(no * 5 + wk.i + 3) % GAMES.length], bl = [];
-  if (show) {
-    bl.push({ k: 'Khởi động', items: [play(5, g)] }, { k: 'Trình diễn kỹ năng', items: L.slice(0, one ? 5 : 6).map(x => it(2, Math.min(x[6], 50), x[5], 40)) }, { k: 'Tiếp sức', items: [play(8, 'Tiếp sức theo đội, đổi kiểu bơi mỗi lượt', 'Khen kỹ năng đẹp, không xếp hạng từng bé.')] }, { k: 'Thả lỏng', items: [it(1, 25, 'Nổi và bơi thật nhẹ', 0)] });
-  } else {
-    const extra = T[3] === p.stroke ? faultsFor(p.stroke).filter(x => p.faults.includes(x[0])).flatMap(x => x[2]) : [], bad = one ? /vkick|uw|bthree|turn|pullout|dolfree/ : /vkick|uw|bthree|pullout/;
-    const dr = [...new Set([...extra, ...T[4]])].filter(x => !bad.test(x)).slice(0, one ? 1 : 2);
-    bl.push({ k: 'Khởi động', items: one ? [play(5, g, 'Ở chỗ nước trẻ đứng được.')] : [it(1, 100, 'Bơi nhẹ, kiểu bé thích', 20), it(4, 25, 'Mỗi lượt một kiểu bơi', 15)] });
-    bl.push({ k: 'Kỹ năng hôm nay: ' + T[1].charAt(0).toLowerCase() + T[1].slice(1), items: [...(one ? [it(6, T[6], T[5], 30, { f: 1.6, note: 'Dừng để khen và sửa một điểm duy nhất.' })] : []), ...dr.map(x => it(one ? 4 : 6, one ? 10 : 25, DRILLS[x][1], one ? 30 : 20, { drill: x, f: 1.6 }))] });
-    const sum = () => bl.flatMap(b => b.items).reduce((a, x) => a + x.secs, 0), tail = one ? 13 * 60 : 11 * 60;
-    if (one) { const x = it(1, 15, '', 35), n = Math.max(2, Math.min(10, Math.floor((B - sum() - tail) / x.secs))); bl.push({ k: 'Bơi ngắn', items: [it(n, 15, (T[3] === 'free' ? 'Tự do' : STROKES[T[3]]) + ', đẹp nhất có thể', 35)] }); }
-    else {
-      const d = T[6], x = it(1, d, '', 20), left = Math.max(240, B - sum() - tail), n = Math.max(3, Math.min(Math.round(600 / d), Math.floor(left * .6 / x.secs)));
-      bl.push({ k: 'Bài chính', items: [it(n, d, T[5], 20, { note: 'Sai kỹ thuật thì nghỉ thêm, không cần bơi cho đủ.' })] });
-      const y = it(1, 50, '', 15, { f: 1.5 }), k = Math.min(8, Math.floor((B - sum() - tail) / y.secs)); if (k >= 2) bl.push({ k: 'Chân', items: [it(k, 50, 'Đập chân, đổi kiểu mỗi lượt', 15, { f: 1.5 })] });
-      const z = it(1, 100, '', 20), q = Math.min(6, Math.floor((B - sum() - tail) / z.secs)); if (q >= 1) bl.push({ k: 'Bơi nền nhẹ', items: [it(q, 100, 'Tự do hoặc ngửa, thở thoải mái', 20)] });
-    }
-    bl.push({ k: 'Nhanh và vui', items: [it(4, one ? 10 : 15, one ? 'Đua cùng bạn hoặc bố mẹ' : 'Thật nhanh nhưng vẫn đẹp', one ? 40 : 45, { f: .9 })] });
-    bl.push({ k: 'Trò chơi', items: [play(one ? 7 : 5, g2)] }, { k: 'Thả lỏng', items: [it(1, one ? 25 : 100, 'Bơi thật nhẹ', 0)] });
-  }
-  const items = bl.flatMap(b => b.items), dist = items.reduce((a, x) => a + x.n * x.d, 0), type = show ? 'SHOW' : 'KID';
-  return { type, title: show ? TYPES.SHOW[0] : T[1], skill: T[0], load: 'easy', blocks: bl, dist, secs: items.reduce((a, x) => a + x.secs, 0), z: { Z1: dist } };
-}
-/* Trẻ nhỏ không có đỉnh phong độ hay giảm tải: tăng nhẹ, mỗi tuần thứ tư chơi nhiều hơn. */
-const kidSeason = W => Array.from({ length: W }, (_, i) => ({ i, ph: 'fun', deload: (i + 1) % 4 === 0 && i < W - 1, vol: (i + 1) % 4 === 0 && i < W - 1 ? .8 : Math.min(1, .88 + i * .03) }));
-
 /* ---------- toàn bộ kế hoạch ---------- */
+const MAXW = 24;
 function plan(p0, logs = {}) {
   const G = stageOf(p0.age), p = { ...p0, days: [...p0.days].sort((a, b) => a - b), days0: p0.days.length, min0: p0.minutes, gym0: p0.gymDays }, m = metrics(p);
   if (G) {
@@ -531,43 +501,63 @@ function plan(p0, logs = {}) {
     while (p.days.length > G.days) { const D = p.days, gap = i => Math.min((D[i] - D[(i + D.length - 1) % D.length] + 7) % 7 || 7, (D[(i + 1) % D.length] - D[i] + 7) % 7 || 7); let b = D.length - 1; for (let i = D.length - 1; i > 0; i--) if (gap(i) < gap(b)) b = i; D.splice(b, 1); }
     p.minutes = Math.min(p.minutes, G.mins); p.gymDays = Math.min(p.gymDays, G.gym);
   }
+  const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d || '');
+  if (!isDay(p.raceDate)) m.err.push('Nhập ngày thi.');
+  else if (!isDay(p.start)) m.err.push('Nhập ngày bắt đầu tập.');
+  else if (p.raceDate <= p.start) m.err.push('Ngày thi phải sau ngày bắt đầu tập.');
+  if (![1, 2, 3].includes(p.level)) m.err.push('Chọn trình độ.');
+  if (p.kmNow === '' || p.kmNow == null || !(+p.kmNow >= 0 && +p.kmNow <= 120)) m.err.push('Nhập số km đang bơi mỗi tuần, ghi 0 nếu mới tập lại.');
   if (!p.days.length) m.err.push('Chọn ít nhất một ngày bơi.');
   if (m.err.length) return { p, m, weeks: [] };
-  const A = analyse(p, m), start = monday(p.start), S = G.kid ? kidSeason(p.weeks) : season(p.weeks, A.deload), W = S.length, nHard = S.filter(x => x.ph !== 'taper').length;
-  const weeks = []; let prev = null, no = 0;
+  /* tính ngược từ ngày thi; xa hơn 24 tuần thì chỉ lấy 24 tuần cuối */
+  const end = monday(p.raceDate), rd = dayNo(p.raceDate) - dayNo(end);
+  p.weeks = (dayNo(end) - dayNo(monday(p.start))) / 7 + 1;
+  if (p.weeks > MAXW) { p.weeks = MAXW; p.start = iso(day(end, -7 * (MAXW - 1))); p.late = true; }
+  const A = analyse(p, m), start = monday(p.start), S = season(p.weeks, A.deload, rd < 3), W = S.length, nHard = S.filter(x => x.ph !== 'taper').length;
+  const dates = S.flatMap(w => p.days.map(d => iso(day(start, w.i * 7 + d)))).filter(d => d >= p.start && d < p.raceDate), act = dates[dates.length - 1];
+  /* khối lượng: tuần đầu không quá 110% mức đang bơi, sau đó mỗi tuần thêm tối đa 10% */
+  const now = +p.kmNow * 1000; let ref = Math.max(now, 800 * p.days.length), held = 0, tight = false;
+  const weeks = []; let prev = null;
   for (const wk of S) {
-    let adj = 1, why = '';
+    let adj = 1; const why = [];
     if (prev) {
       const L = prev.sessions.map(s => logs[s.date]).filter(Boolean), dn = L.filter(x => x.done), r = dn.filter(x => x.rpe).map(x => +x.rpe);
-      if (L.length) {
+      if (r.length >= 2) {
         const avg = r.reduce((a, b) => a + b, 0) / r.length;
-        if (r.length >= 2 && avg >= 8.5) { adj = .88; why = 'Tuần trước quá nặng (RPE trung bình ' + avg.toFixed(1).replace('.', ',') + '), nên khối lượng tuần này giảm 12%.'; }
-        else if (r.length >= 2 && avg <= 5 && dn.length === prev.sessions.length && wk.ph !== 'taper' && !wk.deload && A.up) { adj = 1.05; why = 'Tuần trước nhẹ và đủ buổi, nên khối lượng tuần này tăng 5%.'; }
+        if (avg >= 8.5) { adj = .88; why.push('Tuần trước quá nặng (RPE trung bình ' + vn(avg) + '), nên khối lượng tuần này giảm 12%.'); }
+        else if (avg <= 5 && dn.length === prev.sessions.length && wk.ph !== 'taper' && !wk.deload && A.up) { adj = 1.05; why.push('Tuần trước nhẹ và đủ buổi, nên khối lượng tuần này tăng 5%.'); }
       }
     }
-    const prog = Math.min(1, wk.i / Math.max(1, nHard - 1)), build = G.kid ? null : builder(p, m, wk, prog, A), types = G.kid ? p.days.map(() => 'KID') : mix(p, wk, A), last = wk.i === W - 1;
-    const f = Math.min(1.05, wk.vol * adj * Math.max(.65, A.vol * (p.pain ? .8 : 1))), sessions = [];
-    p.days.forEach((d, i) => {
-      if (G.kid) { sessions.push({ d, date: iso(day(start, wk.i * 7 + d)), ...kidSession(p, m, wk, no++, f, last && i === p.days.length - 1) }); return; }
-      if (last && d === 6) return;
-      const type = last && (d === 5 || (i === p.days.length - 1 && d === 4)) ? 'ACT' : types[i];
-      sessions.push({ d, date: iso(day(start, wk.i * 7 + d)), ...build(type, i, f) });
-    });
-    const k = last && !G.kid ? Math.min(1, p.gymDays) : wk.ph === 'taper' || wk.deload ? Math.min(2, p.gymDays) : p.gymDays;
-    const gd = last && k && !G.kid ? [p.days.includes(1) ? 1 : 0] : gymDays(p, types, k), GY = gd.map(d => ({ d, date: iso(day(start, wk.i * 7 + d)), items: gym(p, wk, A) }));
+    const prog = Math.min(1, wk.i / Math.max(1, nHard - 1)), build = builder(p, m, wk, prog, A), types = mix(p, wk, A);
+    const date = d => iso(day(start, wk.i * 7 + d)), use = p.days.map((d, i) => [d, i]).filter(([d]) => date(d) >= p.start && date(d) < p.raceDate);
+    const make = f => use.map(([d, i]) => ({ d, date: date(d), ...build(date(d) === act ? 'ACT' : types[i], i, f) })), km = L => L.reduce((a, s) => a + s.dist, 0);
+    let f = Math.min(1.05, wk.vol * adj * Math.max(.65, A.vol * (p.pain ? .8 : 1))), sessions = make(f);
+    const load = wk.ph !== 'taper' && !wk.deload, top = ref * (load ? 1.1 : wk.deload ? .75 : Math.min(1, wk.vol + .1)) * use.length / p.days.length;
+    let capped = false;
+    for (let k = 0; k < 12 && km(sessions) > top && f > .25; k++) { f = Math.max(.25, f * Math.max(.6, Math.min(.97, top / km(sessions)))); sessions = make(f); capped = true; }
+    if (capped && load) { held++; why.push(km(sessions) > top * 1.1 ? 'Đã rút ngắn các buổi, nhưng ' + use.length + ' buổi vẫn nhiều hơn mức bạn đang bơi. Nên bỏ bớt một buổi nếu thấy nặng.' : 'Khối lượng được giữ ở mức này để không tăng quá nhanh so với ' + vn(+p.kmNow, +p.kmNow % 1 ? 1 : 0) + ' km bạn đang bơi mỗi tuần.'); if (km(sessions) > top * 1.1) tight = true; }
+    if (load && use.length === p.days.length) ref = Math.max(ref, Math.min(km(sessions), top));
+    /* buổi đã bơi giữ nguyên như lúc đánh dấu xong, kể cả khi hồ sơ hay lịch đổi */
+    for (let d = 0; d < 7; d++) { const l = logs[date(d)]; if (l && l.done && l.snap) { sessions = sessions.filter(s => s.d !== d).concat({ ...l.snap, d, date: date(d) }); } }
+    sessions.sort((a, b) => a.d - b.d);
+    /* tuần thi: tối đa một buổi tập cạn, cách ngày thi ít nhất 3 ngày */
+    const left = dayNo(p.raceDate) - dayNo(date(0)), final = left < 10, k = final ? Math.min(1, p.gymDays) : wk.ph === 'taper' || wk.deload ? Math.min(2, p.gymDays) : p.gymDays;
+    const gd = (final && k ? [p.days.includes(1) && left > 3 ? 1 : 0] : gymDays(p, types, k)).filter(d => date(d) >= p.start && dayNo(p.raceDate) - dayNo(date(d)) >= 3), GY = gd.map(d => ({ d, date: date(d), items: gym(p, wk, A) }));
     const z = {}; sessions.forEach(s => Object.entries(s.z).forEach(([a, b]) => z[a] = (z[a] || 0) + b));
-    const o = { ...wk, sessions, gym: GY, z, dist: sessions.reduce((a, s) => a + s.dist, 0), secs: sessions.reduce((a, s) => a + s.secs, 0), adj, why, from: iso(day(start, wk.i * 7)), to: iso(day(start, wk.i * 7 + 6)), rp: racePace(m.pb + (A.end - m.pb) * prog, p.event, 50) };
+    const o = { ...wk, sessions, gym: GY, z, dist: km(sessions), secs: sessions.reduce((a, s) => a + s.secs, 0), adj, why: why.join(' '), from: date(0), to: date(6), rp: racePace(m.pb + (A.end - m.pb) * prog, p.event, 50) };
     weeks.push(o); prev = o;
   }
-  return { p, m, A, G, kid: !!G.kid, weeks, race: weeks[W - 1].to };
+  const peak = Math.max(...weeks.map(w => w.dist));
+  if (held) A.factors.splice(1, 0, { k: 'load', title: 'Tăng dần từ mức đang bơi', fact: 'Bạn đang bơi khoảng ' + vn(now / 1000) + ' km mỗi tuần.', change: 'Mỗi tuần chỉ thêm tối đa 10%, nên ' + held + ' tuần đầu ngắn hơn số phút bạn chọn.' + (tight ? ' Số buổi vẫn hơi nhiều, bớt một ngày bơi sẽ hợp hơn.' : '') });
+  else if (now > peak * 1.15) A.factors.splice(1, 0, { k: 'load', title: 'Lượng bơi thấp hơn hiện tại', fact: 'Bạn đang bơi khoảng ' + vn(now / 1000) + ' km mỗi tuần.', change: 'Số ngày và số phút đã chọn chỉ đủ cho khoảng ' + vn(peak / 1000) + ' km. Muốn giữ lượng cũ thì thêm ngày hoặc thêm phút.' });
+  return { p, m, A, G, weeks, race: p.raceDate, raceDay: rd };
 }
 /* Mức tham vọng: quy ước của trang, không phải dự báo. */
 function verdict(p, m) {
   const cap = [5, 3, 1.5][p.level - 1] * Math.min(1.3, Math.sqrt(p.weeks / 12)), g = m.gain;
-  if (stageOf(p.age)?.kid) return ['Kỹ năng trước, thời gian sau', 'Ở tuổi này giáo án đo tiến bộ bằng kỹ năng làm được. Thành tích và mục tiêu không bắt buộc.'];
   if (g <= 0) return ['giữ', 'Mục tiêu bằng thành tích hiện tại.'];
   return g <= cap ? ['Hợp lý', 'Cần nhanh hơn ' + g.toFixed(1).replace('.', ',') + '% trong ' + p.weeks + ' tuần.'] : g <= cap * 2 ? ['Tham vọng', 'Cần nhanh hơn ' + g.toFixed(1).replace('.', ',') + '%. Nên đặt một mốc trung gian khoảng ' + fmt(m.pb * (1 - cap / 100), 1) + '.'] : ['Khó trong một chu kỳ', 'Cần nhanh hơn ' + g.toFixed(1).replace('.', ',') + '%. Mốc khả thi hơn cho chu kỳ này là ' + fmt(m.pb * (1 - cap / 100), 1) + '.'];
 }
-return { STAGES, SKILLS, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
+return { MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
 })();
 if (typeof module !== 'undefined') module.exports = Swim;
