@@ -4,7 +4,7 @@ const now=()=>S.iso(new Date()),km=m=>(m/1000).toFixed(1)+' km',dm=s=>{const[,m,
 /* start this week if enough days are left, otherwise next Monday */
 const firstDay=()=>{const d=new Date().getDay(),t=now();return d>=1&&d<=4?t:S.monday(S.iso(S.day(t,7)))};
 const BODY=['height','span','weight','pulls','sc25','pb50'];
-const blank=()=>({stroke:'free',event:100,pb:'',target:'',raceDate:'',start:'',t200:'',t400:'',pb50:'',kmNow:'',sesNow:'',sesGoal:'',level:'',age:'',minutes:60,days:[],faults:[],gear:[],gym:'gym',gymDays:0,pain:false,focus:'bal',coach:'',pool:'25',tests:[],results:[],height:'',span:'',weight:'',pulls:'',sc25:'',strk:[],so:'',fk:'',rk:'',rr:'',fitAt:''});
+const blank=()=>({stroke:'free',event:100,pb:'',target:'',raceDate:'',start:'',t200:'',t400:'',pb50:'',kmNow:'',sesNow:'',sesGoal:'',level:'',age:'',minutes:60,days:[],faults:[],gear:[],gym:'gym',gymDays:0,pain:false,focus:'bal',coach:'',pool:'25',tests:[],results:[],height:'',span:'',weight:'',pulls:'',sc25:'',strk:[],so:'',sox:'',fk:'',rk:'',rr:'',fitAt:''});
 const GEAR=[['fins','Fins'],['buoy','Pull buoy'],['paddles','Paddles'],['chute','Parachute'],['band','Resistance band']];
 let st={p:blank(),logs:{},bk:'',days:{},cost:[],set:Track.SET()},ui={v:'home',w:null,d:null,lib:'free'},Q,PG,full=false;
 /* accept only well-formed data; shared by page load and file import */
@@ -99,7 +99,7 @@ let ut;const toast=(t,fn)=>{clearTimeout(ut);$('utxt').textContent=t;$('ubtn').h
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',e=>{const p=cur(),k=e.target.id.slice(2);
 if(e.target.name==='c-days'){const d=got('c-days').map(Number);if(d.length>6)e.target.checked=false;else p.days=d}else if(e.target.name==='c-gear')p.gear=got('c-gear');else if(e.target.name==='c-faults'){const d=got('c-faults');if(d.length>3)e.target.checked=false;else p.faults=d}
-else if(k==='pain')p.pain=e.target.checked;else{const v=e.target.value;if(k==='start'&&!v)return;const was=p.raceDate;p[k]=NUM.includes(k)?(v===''?'':+v):v;if(k==='so')p.fitAt=now();
+else if(k==='pain')p.pain=e.target.checked;else{const v=e.target.value;if(k==='start'&&!v)return;const was=p.raceDate;p[k]=NUM.includes(k)?(v===''?'':+v):v;if(k==='so')p.sox='',p.fitAt=now();
 if(k==='raceDate'&&DATE.test(v)&&v>now()&&(!p.start||(DATE.test(was)&&was<now()))){p.start=firstDay()<v?firstDay():now();$('f-start').value=p.start}}
 if(k==='stroke'){p.faults=[];p.pb50=p.sc25='';$('f-pb50').value=$('f-sc25').value='';evs(p);$('f-event').value=p.event;chips('c-faults',S.faultsFor(p.stroke).map(x=>[x[0],x[1]]),[])}
 if(k==='raceDate'||k==='start'){ui.w=null}ui.d=null;saveP(p);calc();showErr()});
@@ -225,8 +225,8 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(b){ui.d=+b.dataset.d
 $('prev').onclick=()=>{ui.w--;ui.d=null;week()};$('next').onclick=()=>{ui.w++;ui.d=null;week()};
 $('sess').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const d=Q.weeks[ui.w].sessions.find(x=>x.d===ui.d).date,k=b.dataset.km;saveL(d,{km:+k||undefined,ez:undefined});calc();$('sess').querySelector(`[data-km="${k}"]`)?.focus({preventScroll:true})});
 const today=()=>Q.weeks[ui.w].sessions.find(x=>x.d===ui.d),PL=Pool({S,E,save:(d,o)=>{const{d:_,date:__,...x}=sesOn(d)||{};saveL(d,{done:true,...(x.blocks?{snap:x}:{}),...o});calc();toast('Session saved.')}});
-const FIT=Tune({S,E,save:(s,F,all)=>{const p=cur(),was=['so','fk','rk','rr','fitAt'].map(k=>[k,p[k]]),wf=logs()[s.date]?.fx,put=()=>{saveP(p);calc()};
-if(F&&!all)saveL(s.date,{fx:F});else{saveL(s.date,{fx:undefined});if(!F)p.so=p.fk=p.rk=p.rr='';else if(F.c==='css'){p.fk=F.k===1?'':F.k;p.so=S.fmt(S.stdOff(Q.m.css,F.k)+Math.round(F.r/5)*5)}else{p.rk=F.k===1?'':F.k;p.rr=F.r||''}p.fitAt=s.date}
+const FIT=Tune({S,E,save:(s,F,all)=>{const p=cur(),was=['so','sox','fk','rk','rr','fitAt'].map(k=>[k,p[k]]),wf=logs()[s.date]?.fx,put=()=>{saveP(p);calc()};
+if(F&&!all)saveL(s.date,{fx:F});else{saveL(s.date,{fx:undefined});if(!F)p.so=p.fk=p.rk=p.rr=p.sox='';else if(F.c==='css'){p.fk=F.k===1?'':F.k;p.so=S.fmt(S.stdOff(Q.m.css,F.k)+Math.round(F.r/5)*5);p.sox=1}else{p.rk=F.k===1?'':F.k;p.rr=F.r||''}p.fitAt=s.date}
 put();fill();toast(!F?'Back to the standard paces.':all?'Every session from here on uses this.':'Only this session changed.',()=>{was.forEach(([k,v])=>p[k]=v);saveL(s.date,{fx:wf});put();fill()})}});
 $('sess').addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(!b)return;saveL(today().date,{alt:+b.dataset.alt||undefined});calc();$('sess').querySelector('[data-alt]')?.focus({preventScroll:true})});
 $('sess').addEventListener('click',e=>{if(e.target.closest('[data-fit]'))FIT.open(today(),e.target.closest('[data-fit]'))});

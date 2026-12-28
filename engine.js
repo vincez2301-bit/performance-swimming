@@ -557,7 +557,8 @@ function gymDays(p, types, k) {
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), K = x => +x > 0 ? lim(+x, .85, 1.35) : 1;
 const stdOff = (css, k = 1) => up5(css * k + 15);
 function fitting(p, m, logs) {
-  const so = parse(p.so), k = K(p.fk), css = { k, r: so > 0 ? lim(so - stdOff(m.css, k), -10, 75) : m.est && p.level === 1 ? 10 : 0 }, rp = { k: K(p.rk), r: lim(+p.rr || 0, -10, 75) };
+  /* a send-off typed in the profile only ever adds rest; less rest has to be chosen in the pace dialog (sox) */
+  const so = parse(p.so), ez = m.est && p.level === 1 ? 10 : 0, k = K(p.fk), css = { k, r: so > 0 ? lim(so - stdOff(m.css, k), p.sox ? -10 : ez, 75) : ez }, rp = { k: K(p.rk), r: lim(+p.rr || 0, -10, 75) };
   const L = Object.keys(logs).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && d >= (p.fitAt || '') && /^(css|rp)$/.test(logs[d].fc) && [1, 2, 3].includes(+logs[d].fit)).sort();
   return (date, one) => {
     const B = { css, rp }, ad = { css: 0, rp: 0 }, run = { css: 0, rp: 0 };

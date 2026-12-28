@@ -114,6 +114,8 @@ test('the swimmer sets the send-off, and the plan follows how it went', () => {
   const d0 = S.plan(p, {}).weeks[0].sessions.find(s => s.date < a.date).date;
   assert.equal(x({ [d0]: { fit: 3, fc: 'css' } }).ad, 10); assert.equal(x({ [d0]: { fit: 2, fc: 'css' } }).ad, 5); assert.equal(x({ [d0]: { fit: 2, fc: 'rp' } }).ad, 0);
   assert.equal(x({ '2020-01-01': { fit: 1, fc: 'css' }, '2020-01-02': { fit: 1, fc: 'css' } }).ad, -5);
+  /* typing a send-off never makes the plan harder; the dialog may */
+  assert.equal(f(x({}, { ...mau(), so: '1:00' })).int, f(std).int); assert.ok(f(x({}, { ...mau(), so: '1:00', sox: 1 })).int < f(std).int);
   /* one session only: the week before and after stay the same */
   const one = S.plan(mau(), { [a.date]: { fx: { c: 'css', k: 1.1, r: 20 } } }), base = S.plan(mau(), {});
   assert.deepEqual(one.weeks[1].sessions, base.weeks[1].sessions); assert.ok(f(one.weeks[0].sessions.find(s => s.date === a.date)).tgt > f(std).tgt);
