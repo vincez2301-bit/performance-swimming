@@ -323,6 +323,19 @@ Add a cost and the chart starts here. ¦ Thêm một khoản là biểu đồ b�
 Enter an amount. ¦ Nhập số tiền.
 Choose a date. ¦ Chọn ngày.
 Cost added. ¦ Đã thêm khoản chi.
+Main ¦ Chính
+Training ¦ Tập luyện
+Daily log ¦ Ghi hằng ngày
+Learn ¦ Tìm hiểu
+Collapse menu ¦ Thu gọn menu
+Expand menu ¦ Mở rộng menu
+Weeks shown ¦ Số tuần hiển thị
+6 weeks ¦ 6 tuần
+All weeks ¦ Tất cả
+Swum ¦ Đã bơi
+Planned ¦ Theo giáo án
+# km swum so far ¦ Đã bơi $1 km từ đầu chu kỳ
+Week #: # km of # km ¦ Tuần $1: $2 trên $3 km
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
@@ -1135,7 +1148,7 @@ const opt = { subtree: true, childList: true, characterData: true, attributes: t
 const seer = typeof MutationObserver === 'function' && new MutationObserver(L => { for (const m of L) if (m.type === 'childList') if (/^(H2|P|SPAN)$/.test(m.target.tagName) && m.target.isConnected) walk(m.target); else m.addedNodes.forEach(n => n.isConnected && walk(n)); else if (m.type === 'attributes') attrs(m.target); else m.target.isConnected && walk(m.target); seer.takeRecords(); });
 const mark = () => { document.documentElement.lang = lang; document.querySelectorAll('.lg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang)); };
 const set = l => { lang = l; try { localStorage.setItem('boi.l', l); } catch {} seer.disconnect(); if (l === 'vi') { walk(document.body); seer.observe(document.body, opt); } else back(document.body); mark(); };
-return { start() { document.querySelector('.lg').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) set(b.dataset.l); }; if (lang === 'vi') set('vi'); else mark(); }, t: s => lang === 'vi' ? say(s) : s, set, missing, tr: s => tr(num(s)) };
+return { start() { document.addEventListener('click', e => { const b = e.target.closest('.lg button'); if (b && b.dataset.l !== lang) set(b.dataset.l); }); if (lang === 'vi') set('vi'); else mark(); }, t: s => lang === 'vi' ? say(s) : s, set, missing, tr: s => tr(num(s)) };
 })();
 if (typeof document !== 'undefined') Lang.start();
 if (typeof module !== 'undefined') module.exports = Lang;

@@ -109,7 +109,14 @@ const cost = () => { const st = C.st(), all = st.cost, mo = month(day), ms = sum
   cols('k-ch', { rows: M.map(x => { const a = all.filter(c => c.d.slice(0, 7) === x); return { l: nm(x), x: MO[x.slice(5) - 1], v: a.length ? sum(a) : null }; }), ref: b ? { v: b, l: 'Budget ' + cash(b) } : null, unit: cash, cap: 'Add a cost and the chart starts here.' });
   $('k-l').innerHTML = mo.length ? [...mo].sort((a, b) => b.d < a.d ? -1 : 1).map(c => `<li><b>${T.CATS[c.c]}</b><span>${dm(c.d)}${c.n ? `, <span translate="no">${E(c.n)}</span>` : ''}</span><b class="num">${cash(c.a)}</b><button data-x="${c.id}" aria-label="Delete">×</button></li>`).join('') : '<li class="nil">Nothing spent this month.</li>'; };
 
-const all = { dash, sleep, food, cost }, draw = () => { strip(); const f = all[document.body.dataset.v]; f?.(); };
+/* planned and swum distance by week: solid is done, hatched is still to swim */
+let span6 = true;
+const vol = (id, n) => { const el = $(id), Q = C.Q(), L = C.st().logs, W = Q.weeks, k = x => (x / 1000).toFixed(1); if (!W.length) { el.innerHTML = '<p class="nil">Enter your times, goal and race day. The plan fills this space.</p>'; return 0; }
+  const R = W.map(w => ({ w, p: w.dist, d: w.sessions.reduce((a, s) => a + (L[s.date]?.done ? s.dist : 0), 0) })), t = now(), ci = Math.max(0, W.findIndex(w => t >= w.from && t <= w.to)), a = Math.max(0, Math.min(ci - 2, W.length - n)), V = R.slice(a, a + n), step = [1, 2, 2.5, 5, 10, 20, 50].find(s => s * 4 * 1000 >= Math.max(...V.map(r => Math.max(r.p, r.d)))) || 100, top = step * 4000, say = r => `Week ${r.w.i + 1}: ${k(r.d)} km of ${k(r.p)} km`, c0 = V.find(r => r.w.i === ci) || V[0];
+  el.innerHTML = `<div class="lgd"><span><i class="s1"></i>Swum</span><span><i class="s2"></i>Planned</span><b class="num rd" aria-live="polite">${say(c0)}</b></div><div class="vg">${[4, 3, 2, 1, 0].map(i => `<u style="bottom:${i * 25}%"><em>${i * step}</em></u>`).join('')}<div>${V.map((r, i) => `<button data-i="${i}" aria-label="${say(r)}" class="${r === c0 ? 'on' : ''}"><i class="s2" style="height:${Math.max(0, r.p - r.d) / top * 100}%"></i><i class="s1" style="height:${r.d / top * 100}%"></i></button>`).join('')}</div></div><div class="vx" aria-hidden="true">${V.map(r => `<span class="${r.w.i === ci ? 'on' : ''}">${r.w.i + 1}</span>`).join('')}</div><details><summary>Show as table</summary><table><tbody>${V.map(r => `<tr><th scope="row">Week ${r.w.i + 1}</th><td>${k(r.d)} / ${k(r.p)} km</td></tr>`).join('')}</tbody></table></details>`;
+  const set = e => { const b = e.target.closest?.('.vg [data-i]'); if (!b) return; el.querySelectorAll('.vg button').forEach(x => x.classList.toggle('on', x === b)); el.querySelector('.rd').textContent = say(V[b.dataset.i]); }; el.onpointerover = el.onclick = el.onfocusin = set; return R.reduce((x, r) => x + r.d, 0); };
+const vols = () => { const s = vol('d-vol', span6 ? 6 : 99); $('d-vt').textContent = C.Q().weeks.length ? `${(s / 1000).toFixed(1)} km swum so far` : ''; $('d-vr').hidden = C.Q().weeks.length <= 6; $('d-vr').innerHTML = [[1, '6 weeks'], [0, 'All weeks']].map(([v, t]) => `<button data-v="${v}" aria-pressed="${span6 === !!v}">${t}</button>`).join(''); };
+const all = { dash: () => { dash(); vols(); }, sleep, food, cost }, draw = () => { strip(); const f = all[document.body.dataset.v]; f?.(); };
 /* events */
 document.addEventListener('click', e => { const b = e.target.closest('[data-strip] button'); if (!b) return; const w = b.dataset.w, box = b.closest('[data-strip]'); day = w ? add(day, +w) : b.dataset.day; $('k-d').value = day; draw(); box.querySelector(w ? `[data-w="${w}"]` : `[data-day="${day}"]`)?.focus({ preventScroll: true }); });
 $('d-prog').addEventListener('click', e => { const a = e.target.closest('[data-ses]'); if (a) C.open(a.dataset.ses); });
@@ -128,6 +135,7 @@ $('k-a').onblur = e => { const a = T.money(e.target.value, C.st().set.cur); if (
 $('k-l').onclick = e => { const x = e.target.closest('button')?.dataset.x; if (!x) return; const st = C.st(), was = st.cost; st.cost = was.filter(c => c.id !== x); C.save(); draw(); C.toast('Deleted.', () => { C.st().cost = was; C.save(); draw(); }); };
 $('k-bud').onchange = e => { const s = C.st().set; s.budget = T.money(e.target.value, s.cur) || ''; C.save(); e.target.blur(); cost(); }; $('k-cur').onchange = e => { C.st().set.cur = e.target.value; C.save(); cost(); };
 $('k-cur').innerHTML = Object.keys(T.CUR).map(k => `<option translate="no">${k}</option>`).join('');
-return { draw, today() { day = now(); } };
+$('d-vr').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v) { span6 = v === '1'; vols(); $('d-vr').querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); } };
+return { draw, vol, today() { day = now(); } };
 };
 if (typeof module !== 'undefined') module.exports = Track;
