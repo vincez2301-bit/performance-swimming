@@ -9,3 +9,13 @@ test('every line of a plan has a Vietnamese version, with no long dashes', () =>
   for (const d of Object.values(S.DRILLS)) d.slice(1, 4).forEach(ck);
   assert.ok(n > 1000); assert.deepEqual([...bad], []);
 });
+test('a word keeps its own meaning by place', () => {
+  assert.equal(Lang.tr('On the surface'), 'Đoạn bơi');
+  assert.notEqual(Lang.tr('Swim'), null);
+  // the same English line may not be listed twice with two meanings
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../vi.js'), 'utf8'), seen = new Map(), two = [];
+  for (const l of src.split('\n')) { const i = l.indexOf(' ¦ '); if (i < 1) continue; const a = l.slice(0, i), b = l.slice(i + 3); if (seen.has(a) && seen.get(a) !== b) two.push(a); seen.set(a, b); }
+  assert.deepEqual(two, []);
+  // retired wording: "target" is one word everywhere
+  assert.deepEqual([...seen.values()].filter(v => /đích/i.test(v) && !/về đích/i.test(v)), []);
+});

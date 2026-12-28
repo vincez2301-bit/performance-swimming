@@ -163,7 +163,7 @@ $('post').innerHTML=`<div class="ph"><a href="#blog">All articles</a><h2>${p.t}<
 /* race structure */
 let RD=100;const race=D=>{RD=D;const t=Math.max(0,D/50-1)*20,c=D-20-t;$('rh').innerHTML=`${D} m.<br>Only <em>${c} m</em> is swimming.`;$('rd').innerHTML=[50,100,200].map(d=>`<button id="rd-${d}" data-d="${d}" aria-pressed="${d===D}">${d} m</button>`).join('');};race(100);
 /* the race swims itself once it is on screen */
-let r0=0,rq=0;const calm=matchMedia('(prefers-reduced-motion:reduce)'),RP=()=>calm.matches?RD:r0?Math.min(1,(performance.now()-r0)/(2500+RD*45))*RD:0,count=()=>{const d=RP(),q=d%50,[b,s]=$('rn').children;b.textContent=Math.floor(d+.001);s.textContent=d>=RD-5?'Finish':d<15?'Start':q<15||q>45?'Turn':'Swim'},go=()=>{cancelAnimationFrame(rq);r0=performance.now();(function f(){count();if(RP()<RD)rq=requestAnimationFrame(f)})()};
+let r0=0,rq=0;const calm=matchMedia('(prefers-reduced-motion:reduce)'),RP=()=>calm.matches?RD:r0?Math.min(1,(performance.now()-r0)/(2500+RD*45))*RD:0,count=()=>{const d=RP(),q=d%50,[b,s]=$('rn').children;b.textContent=Math.floor(d+.001);s.textContent=d>=RD-5?'Finish':d<15?'Start':q<15||q>45?'Turn':'On the surface'},go=()=>{cancelAnimationFrame(rq);r0=performance.now();(function f(){count();if(RP()<RD)rq=requestAnimationFrame(f)})()};
 new IntersectionObserver(e=>{if(e[0].isIntersecting)go();else{cancelAnimationFrame(rq);r0=0}},{threshold:.4}).observe($('tr'));Ve.race($('lane'),()=>RD,RP);$('rd').onclick=e=>{const b=e.target.closest('button');if(b){race(+b.dataset.d);go();$('rd-'+b.dataset.d).focus({preventScroll:true})}};
 $('mo').onclick=()=>$('menu').showModal();
 /* side menu: a slim rail of icons; the full menu opens over the page when asked and closes by itself */
