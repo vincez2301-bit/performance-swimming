@@ -30,7 +30,7 @@ Prompt: exact side view underwater, adult male elite swimmer in a perfect stream
 
 ## Sixth photo: a modern coach's stopwatch
 
-The current `bam-gio.webp` is wrong: a chrome pocket watch with a crown, a ring and clock hands. Swim coaches use a digital one. The new photo replaces it in the opening film and in the coaches section of the home page.
+The old `bam-gio.webp` was wrong and has been removed: a chrome pocket watch with a crown, a ring and clock hands. Swim coaches use a digital one. The new photo becomes the fourth shot of the opening film and the picture of the coaches section, which uses `arena.webp` until then.
 
 What it must show:
 
@@ -43,7 +43,7 @@ Checked against current models: [FINIS 3X300M](https://www.swimoutlet.com/produc
 
 Prompt: real photo, close-up of an adult swim coach's right hand holding a modern digital sports stopwatch at an indoor competition pool at night, matte black molded plastic and rubber case with rounded shoulders, deep red push buttons on the top edge, thumb on the start button, black neck cord, large rectangular gray LCD screen with three rows of black seven-segment digits reading 0:28.41, 0:30.16 and 0:58.57, small water drops on the case, plain dark sleeve, lane rope and dark teal water out of focus, soft warm side light, restrained color, light film grain, no logo, no brand name, no analog dial, 3:4.
 
-Digits often come out wrong. If everything but the digits is right, do not spend another try: keep the image and draw the digits on the screen in code. In the film this also lets the time run. The red hand that `film.js` now sweeps around the old dial must be removed.
+Digits often come out wrong. If everything but the digits is right, do not spend another try: keep the image and draw the digits on the screen in code. In the film this also lets the time run.
 
 ## Race suits: what the rules say
 
@@ -69,6 +69,6 @@ Per-image prompts:
 1. Check the current race suit rules.
 2. Generate one image per stroke plus the underwater kick and the stopwatch, six in total. Inspect hands, feet, finger count, technique, suit and stopwatch. Redo only failed images, at most four extra tries.
 3. Send the six images to the owner for approval. **Nothing goes on the site before approval.**
-4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page. Swap in the new stopwatch in the coaches section and the film, and replace the red hand with running digits.
+4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page. Put the new stopwatch in the coaches section and add it to the film as a fourth shot with running digits.
 5. Use the same photos at the top of the Drills page for the chosen stroke.
 6. Check at 360 px, desktop, dark mode and reduced motion, then update the artifact.

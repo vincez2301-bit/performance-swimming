@@ -4,7 +4,7 @@
 <meta name="description" content="A race swimming plan for one person: every week, every session, every pace.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet"></head><body data-v="home">
 
 <div id="bar"><button id="mo" aria-haspopup="dialog" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home">Performance Swimming</a><div class="lg" role="group" aria-label="Language"><button data-l="en" lang="en" translate="no" aria-label="English" aria-pressed="true">EN</button><button data-l="vi" lang="vi" translate="no" aria-label="Tiếng Việt" aria-pressed="false">VI</button></div></div>
@@ -27,7 +27,7 @@
 <div id="race"><div id="tr"><div class="st"><div class="band"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Distance"></div></div><p id="rn" class="fg" aria-hidden="true"><b></b><span></span></p><canvas id="lane" role="img" aria-label="The race lap by lap, with the start, turns and finish as thick bars"></canvas></div></div><div class="band chu"><p><i class="v"></i>Start, turns, finish</p><p><i></i>Swimming on the surface</p><p class="s">For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: <a href="https://jssm.org/19-2-397.p_d_f">Marinho et al. 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">University of Pretoria</a>.</p></div></div>
 <a id="song" href="#plan"><div class="band"><h2 id="s-h"></h2><p id="s-p"></p></div><div id="s-v"></div></a>
 <div id="khoa"><div class="tam" id="moi"></div></div>
-<div id="thay"><img src="bam-gio.webp" alt="A hand holding a stopwatch by the pool" width="1080" height="1440" loading="lazy"><div class="band"><h2>Whose style?</h2><div class="men" id="men"></div><p class="s">The coaches are not involved with this site.</p></div></div>
+<div id="thay"><img src="arena.webp" alt="" width="2048" height="1170" loading="lazy"><div class="band"><h2>Whose style?</h2><div class="men" id="men"></div><p class="s">The coaches are not involved with this site.</p></div></div>
 <div id="moc"><img src="anh-sang.webp" alt="" width="1600" height="1600" loading="lazy"><div class="band"><h2 id="moct"></h2><a class="cta" id="moca" href="#profile"></a></div></div>
 </section>
 
@@ -109,7 +109,7 @@
 <div class="row"><button id="xuat">Export data (.json)</button><button id="chepdl">Copy data</button><button id="nhap">Import from file</button><input id="tep" type="file" accept=".json,.txt,application/json,text/plain" hidden></div>
 <details id="dannd"><summary>Import by pasting</summary><label for="dan" class="s">Paste your copy here</label><textarea id="dan" rows="4"></textarea><button id="nhapdan">Import this copy</button></details><p id="bkm" class="s" role="status"></p></div></section>
 
-<section id="v-progress" hidden><div class="cap"><h1>Progress</h1><div id="stat"></div></div><div class="band">
+<section id="v-progress" hidden><div class="cap"><h1>Progress</h1><div id="stat"></div></div><div class="band"><div id="gap"></div>
 <div class="two"><div><h3 class="big">Race times, <span id="rt"></span></h3><svg id="chart" role="img" aria-label="Race times over time, with projection and goal"></svg><p id="rsum"></p></div><aside><h3>Add a result</h3><p class="s" style="margin-top:8px">Add old results too. With 3 or more over 8 weeks, the plan adapts to your trend.</p><label for="r-date">Date</label><input id="r-date" type="date"><label for="r-time">Time</label><input id="r-time" placeholder="1:07.9"><button class="go" id="saver" style="margin-top:14px">Save time</button><p id="rerr" class="s" role="status" style="margin-top:10px"></p><div id="rlist"></div></aside></div></div>
 <div class="band soft"><div class="two"><div><h3 class="big">Swum against plan</h3><div id="prog"></div></div><aside><h3>Retest CSS</h3><p class="s" style="margin-top:8px">Enter your test results. All paces are recalculated.</p><label for="n-200">200 m freestyle</label><input id="n-200" placeholder="2:30"><label for="n-400">400 m freestyle</label><input id="n-400" placeholder="5:16"><button class="go" id="savet" style="margin-top:14px">Save results</button><p id="terr" class="s" role="status" style="margin-top:10px"></p><div id="hist"></div></aside></div></div>
 <div class="band"><h3 class="big">Completed sessions</h3><div id="nk"></div></div></section>
@@ -119,6 +119,7 @@
 <section id="v-blog" hidden><div id="blist"><div class="cap"><h1>Science</h1></div><div class="band"><div class="tam" id="noi"></div><div class="posts" id="posts"></div></div></div><article id="post" hidden></article></section>
 </main>
 <footer class="band"><p data-old="1"><b>Over 60, or with heart or blood pressure problems:</b> ask a doctor before you do fast sets.</p><p><b>Safety:</b> never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain.</p><p>This site is an aid. It does not replace a coach or a doctor.</p></footer>
+<dialog id="pool" aria-label="Poolside view"></dialog>
 <div id="undo" role="status" hidden><span id="utxt"></span><button id="ubtn">Undo</button></div>
-<script src="engine.js"></script><script src="ve.js"></script><script src="film.js"></script><script src="vi.js"></script><script src="dash.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="ve.js"></script><script src="film.js"></script><script src="vi.js"></script><script src="dash.js"></script><script src="pool.js"></script><script src="app.js"></script>
 </body></html>

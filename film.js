@@ -29,12 +29,7 @@ vec2 q=u;q+=(vec2(w(u*vec2(5.,16.)+vec2(0.,t*1.4)),w(u*vec2(6.,18.)+vec2(7.,t*1.
 vec2 g=u-vec2(.56,-.22);float an=atan(g.x,g.y);o*=.82+.5*n(vec2(an*22.+t*.45,t*.4))*smoothstep(.95,.1,u.y);
 vec2 c=(v-vec2(.52,.56))*vec2(R,1.);float r=length(c),a=atan(c.y,c.x),fade=smoothstep(.1,.45,r);
 o+=dots(vec2(a*15.,log(r+.02)*5.-t*3.4),.13)*fade*.24;o+=dots(vec2(a*31.+4.,log(r+.02)*8.-t*4.6),.12)*fade*.16;
-look(o*.86,.66);}` },
-{ im: ['bam-gio.webp'], d: 3, fs: `void main(){float k=t/3.5;vec2 u=cover(.75,vec2(R>1.?.36:.44,R>1.?.42:.47),(R>1.?1.32:1.12)+.1*k)+vec2(sin(t*1.1),cos(t*.8))*.0015;
-vec2 q=u;float bg=smoothstep(.2,.32,distance(u*vec2(1.,1.33),vec2(.5,.62)));q+=(w(u*vec2(5.,14.))-.8)*.012*bg*step(u.x,.62);vec3 o=texture2D(A,q).rgb;
-vec2 p=(u-vec2(.4352,.3861))*vec2(1080.,1440.);float an=.9+t*1.5;vec2 e=vec2(sin(an),-cos(an));float al=dot(p,e),ac=abs(dot(p,vec2(e.y,-e.x)));vec2 ps=p-vec2(2.,3.);
-float sh=smoothstep(3.,.5,abs(dot(ps,vec2(e.y,-e.x))))*step(-20.,dot(ps,e))*step(dot(ps,e),88.),m=smoothstep(1.9,.7,ac)*smoothstep(-22.,-20.,al)*smoothstep(90.,88.,al);m=max(m,smoothstep(6.,4.6,length(p)));
-o=mix(o*(1.-.45*sh),vec3(.86,.1,.12),m);look(o*1.08,.8);}` }];
+look(o*.86,.66);}` }];
 const FADE = .55; let gl, cur = 0, st = 0, prev = -1, pt = 0, on = !still.matches, clock = 0, last = 0, raf = 0, seen = true, k = 1, ms = 0;
 const tex = new Map(), load = f => { if (!tex.has(f)) tex.set(f, (async () => { const im = new Image(); im.src = f; await im.decode(); const c = document.createElement('canvas'), W = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), innerWidth < 900 ? 1600 : 2048, im.naturalWidth); c.width = W; c.height = W * im.naturalHeight / im.naturalWidth; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
   const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);

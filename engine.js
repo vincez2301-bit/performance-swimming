@@ -562,7 +562,7 @@ function plan(p0, logs = {}) {
     /* completed sessions stay as they were when marked done, even if the profile or schedule changes */
     for (let d = 0; d < 7; d++) { const l = logs[date(d)]; if (l && l.done && l.snap) { sessions = sessions.filter(s => s.d !== d).concat({ ...l.snap, d, date: date(d) }); } }
     /* a different length picked for one day; it does not change the weeks after it */
-    sessions = sessions.map(s => { const l = logs[s.date], i = p.days.indexOf(s.d); return l && +l.km > 0 && !(l.done && l.snap) && i >= 0 && !/TEST|ACT/.test(s.type) ? { d: s.d, date: s.date, ...fit(build, s.type, i, +l.km * 1000, maxS, unit), plan: s.dist } : s; });
+    sessions = sessions.map(s => { const l = logs[s.date], i = p.days.indexOf(s.d); if (!l || !(+l.km > 0 || +l.ez > 0) || l.done && l.snap || i < 0 || /TEST|ACT/.test(s.type)) return s; const ez = +l.ez || 0; return { d: s.d, date: s.date, ...fit(build, ez === 2 && TYPES[s.type][1] !== 'easy' ? 'TECH' : s.type, i, +l.km > 0 ? +l.km * 1000 : s.dist * (ez === 2 ? .7 : .85), maxS, unit), plan: s.dist, was: s.title }; });
     sessions.sort((a, b) => a.d - b.d);
     /* race week: at most one dryland session, at least 3 days before the race */
     const left = dayNo(p.raceDate) - dayNo(date(0)), final = left < 10, k = final ? Math.min(1, p.gymDays) : wk.ph === 'taper' || wk.deload ? Math.min(2, p.gymDays) : p.gymDays;
@@ -587,6 +587,8 @@ function verdict(p, m) {
   if (g <= 0) return ['Hold', 'Your goal equals your current time.'];
   return g <= cap ? ['Realistic', 'You need to go ' + g.toFixed(1) + '% faster in ' + pl(p.weeks, 'week') + '.'] : g <= cap * 2 ? ['Ambitious', 'You need to go ' + g.toFixed(1) + '% faster. Set a stepping stone at about ' + fmt(m.pb * (1 - cap / 100), 1) + '.'] : ['Hard in one cycle', 'You need to go ' + g.toFixed(1) + '% faster. A more realistic mark for this cycle is ' + fmt(m.pb * (1 - cap / 100), 1) + '.'];
 }
-return { MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
+/* before a session: go, trim (fewer reps), easy (technique instead) or stop. A site rule of thumb, not a tested formula. */
+const ready = ({ sleep, sh, feel }) => { const has = x => x !== '' && x != null; if (has(sh) && +sh >= 7) return 'stop'; if (has(sh) && +sh >= 4) return 'easy'; if (!feel && !has(sleep)) return ''; const n = (+feel === 3) + (has(sleep) && +sleep < 6); return n > 1 ? 'easy' : n ? 'trim' : 'go'; };
+return { ready, MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
 })();
 if (typeof module !== 'undefined') module.exports = Swim;

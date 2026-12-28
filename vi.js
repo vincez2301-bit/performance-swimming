@@ -336,6 +336,62 @@ Swum ¦ Đã bơi
 Planned ¦ Theo giáo án
 # km swum so far ¦ Đã bơi $1 km từ đầu chu kỳ
 Week #: # km of # km ¦ Tuần $1: $2 trên $3 km
+Poolside view ¦ Chế độ bên hồ
+Close poolside view ¦ Đóng chế độ bên hồ
+Start at the pool ¦ Bắt đầu tại hồ bơi
+Set # of # ¦ Bài $1 trên $2
+Sound on ¦ Âm thanh: bật
+Sound off ¦ Âm thanh: tắt
+rep ¦ lượt
+Back ¦ Trước
+Go ¦ Xuất phát
+End ¦ Kết thúc
+Ready when you are ¦ Sẵn sàng thì bấm
+Rest, then go again ¦ Nghỉ rồi bơi tiếp
+Next rep ¦ Lượt tiếp
+to the next set ¦ nữa sang bài sau
+to the next start ¦ nữa xuất phát
+Resting ¦ Đang nghỉ
+Tap when you touch the wall ¦ Chạm thành thì bấm
+At the wall ¦ Chạm thành
+Session done ¦ Đã tập xong
+leave every ¦ xuất phát mỗi
+Reps on target ¦ Lượt đạt đích
+Distance swum ¦ Quãng đường
+The pace held. Keep this target next time. ¦ Bạn giữ được tốc độ. Lần sau cứ theo đích này.
+Close. Next time, start the first reps a little easier. ¦ Gần đạt. Lần sau, bơi mấy lượt đầu nhẹ hơn một chút.
+The target was too fast today. Hold your technique first, then the pace. ¦ Hôm nay đích hơi nhanh so với sức. Giữ kỹ thuật trước, rồi mới tới tốc độ.
+How hard was it? 1 is very easy, 10 is all out. ¦ Buổi này nặng cỡ nào? 1 là rất nhẹ, 10 là hết sức.
+Back to sets ¦ Quay lại bài
+Save session ¦ Lưu buổi tập
+Session saved. ¦ Đã lưu buổi tập.
+Ready to swim? ¦ Hôm nay bạn thế nào?
+Three quick answers, then swim the right session. ¦ Trả lời ba câu để chọn đúng buổi cho hôm nay.
+Swim it as planned ¦ Bơi theo giáo án
+Sleep, shoulder and body all look fine. ¦ Giấc ngủ, vai và cơ thể đều ổn.
+Same pace, fewer reps ¦ Giữ tốc độ, bớt số lượt
+One warning sign. Keep the target pace and cut about 15%. ¦ Có một dấu hiệu mệt. Giữ tốc độ đích, bớt khoảng 15% quãng đường.
+Make it an easy technique day ¦ Đổi sang buổi kỹ thuật nhẹ
+Your shoulder comes first. Shorter, easy, no paddles. ¦ Ưu tiên cho vai: bơi ngắn, nhẹ, không dùng bàn quạt.
+Little sleep and a heavy body. Hard sets will not give much today. ¦ Ngủ ít và người nặng. Hôm nay tập nặng cũng không được bao nhiêu.
+Do not swim today ¦ Hôm nay đừng bơi
+Shoulder pain this strong needs rest. If it lasts or wakes you at night, see a doctor. ¦ Vai đau mức này thì cần nghỉ. Nếu đau kéo dài hoặc làm bạn thức giấc, hãy đi khám.
+Body ¦ Cơ thể
+Fresh ¦ Khỏe
+Normal ¦ Bình thường
+Heavy ¦ Nặng nề
+Back to the plan ¦ Trở lại giáo án
+Cut 15% today ¦ Bớt 15% hôm nay
+Switch to easy ¦ Đổi sang buổi nhẹ
+This session is fixed. Decide after the warm-up. ¦ Buổi này giữ nguyên. Khởi động xong rồi hãy quyết định.
+# m to find ¦ Còn cách $1 m
+That is how far you would be from the wall when the goal time comes up. It is # s for every 25 m. ¦ Khi đồng hồ chạm thời gian mục tiêu, bạn còn cách thành hồ chừng đó. Tức là mỗi 25 m cần nhanh hơn $1 giây.
+Goal at the wall, you # m behind ¦ Mục tiêu đã chạm thành, bạn còn cách $1 m
+You now ¦ Bạn hiện tại
+The lanes show the last # m. ¦ Hình vẽ $1 m cuối.
+from the start ¦ kể từ xuất phát
+Goal splits ¦ Thời gian từng chặng theo mục tiêu
+Even pace, with 1.5 s gained from the start. A site rule, not a measured split. ¦ Tính theo tốc độ đều, xuất phát lợi 1,5 giây. Đây là quy ước của trang, không phải số đo thật.
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
@@ -1116,7 +1172,7 @@ Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là đi
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
 /* decimal comma for quantities; swim times keep the point, as on a stopwatch */
-const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
+const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
 const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
 const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 const exact = new Map(), rules = [];
