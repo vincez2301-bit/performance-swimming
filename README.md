@@ -3,6 +3,7 @@
 A race training plan for one swimmer. Plain HTML, CSS and JS with no install and no build.
 
 - `engine.js`: the plan engine, no interface code.
+  Sessions are built by minutes, or to a chosen length in km that grows at most 10% a week. The plan page shows every session type at 2 to 6 km.
 - `index.html`, `style.css`, `app.js`: the interface. `water.js`: gentle ripples in the photos (WebGL).
 - `film.js`: the opening film, four shots built from the photos and rendered live (WebGL), with a pause button.
 - `ve.js`: the race diagram, drawn on canvas and driven by scrolling.

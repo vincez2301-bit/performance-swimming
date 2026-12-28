@@ -120,6 +120,38 @@ Completed sessions ¦ Các buổi đã xong
 Sets are adapted from public sources with less volume. The coaches are not involved with this site and do not endorse it. This is experience with elite swimmers, not proof that it is best for you. ¦ Các bài được phỏng theo nguồn công khai và giảm khối lượng. Các huấn luyện viên không tham gia và không bảo trợ trang này. Đây là kinh nghiệm với vận động viên đỉnh cao, không phải bằng chứng rằng cách đó tốt nhất cho bạn.
 Over 60, or with heart or blood pressure problems: ¦ Trên 60 tuổi, hoặc có bệnh tim, huyết áp:
 ask a doctor before you do fast sets. ¦ hỏi bác sĩ trước khi tập các bài bơi nhanh.
+Pick your distance ¦ Chọn cự ly mỗi buổi
+Each box shows the main set and the total time at your pace. Tap one to see the full session. ¦ Mỗi ô ghi bài chính và tổng thời gian theo tốc độ của bạn. Chạm vào ô để xem cả buổi.
+goal ¦ mục tiêu
+you now ¦ hiện tại
+max ¦ tối đa
+~, # km ¦ $1, $2 km
+~, # km, # min ¦ $1, $2 km, $3 phút
+About # minutes at your pace. ¦ Khoảng $1 phút theo tốc độ của bạn.
+This is the longest version your style and time limit allow. ¦ Đây là bản dài nhất mà phong cách và giới hạn thời gian của bạn cho phép.
+# km is the longest version your style and time limit allow. ¦ $1 km là bản dài nhất mà phong cách và giới hạn thời gian của bạn cho phép.
+This is your goal ¦ Đang là mục tiêu
+Build up to # km ¦ Tăng dần lên $1 km
+Distance today ¦ Cự ly buổi này
+Plan: # km ¦ Giáo án: $1 km
+Longer than planned. Keep the next session easy and stop if your technique breaks down. ¦ Dài hơn giáo án. Buổi sau hãy bơi nhẹ, và dừng khi không còn giữ được kỹ thuật.
+Only this day changes. The rest of the plan stays the same. ¦ Chỉ buổi này thay đổi. Phần còn lại của giáo án giữ nguyên.
+Distance per session now (km) ¦ Mỗi buổi đang bơi (km)
+A normal session, not your longest ¦ Buổi bình thường, không phải buổi dài nhất
+Session length ¦ Độ dài mỗi buổi
+Set by minutes ¦ Tính theo số phút
+Your session length ¦ Độ dài buổi tập
+From # km to # km a session. ¦ Từ $1 km lên $2 km mỗi buổi.
+About # km a session. ¦ Khoảng $1 km mỗi buổi.
+Normal weeks stay at this length. Easy weeks and the taper are shorter. ¦ Tuần thường giữ độ dài này. Tuần nhẹ và giai đoạn giảm tải ngắn hơn.
+Each normal week adds at most 10%. ¦ Mỗi tuần thường tăng tối đa 10%.
+You reach # km in week #. ¦ Bạn đạt $1 km ở tuần $2.
+This cycle gets to about # km. ¦ Chu kỳ này lên được khoảng $1 km.
+For the full distance, start earlier or choose a smaller step. ¦ Muốn đủ cự ly, hãy bắt đầu sớm hơn hoặc chọn mức thấp hơn.
+The Lane and McEvoy style keeps sessions short. ¦ Phong cách Lane và McEvoy giữ buổi tập ngắn.
+For longer ones, choose another style. ¦ Muốn buổi dài hơn, hãy chọn phong cách khác.
+This week is # km, more than the # km you swim now. ¦ Tuần này $1 km, nhiều hơn mức $2 km bạn đang bơi.
+If it feels heavy, start with fewer days. ¦ Nếu thấy nặng, hãy bắt đầu với ít ngày hơn.
 Safety: ¦ An toàn:
 never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain. ¦ không bao giờ tập nín thở hoặc lặn một mình. Dừng ngay nếu đau ngực, chóng mặt hoặc đau nhói ở khớp.
 This site is an aid. It does not replace a coach or a doctor. ¦ Trang này chỉ là công cụ hỗ trợ, không thay được huấn luyện viên hay bác sĩ.
@@ -611,7 +643,7 @@ Time the fast 100s. ¦ Bấm giờ các lượt 100 nhanh.
 Stop when you fade by more than 3%. ¦ Dừng khi chậm đi quá 3%.
 If the second rep is slower, end the session. ¦ Nếu lượt thứ hai chậm hơn, kết thúc buổi tập.
 Keep your technique. ¦ Giữ đúng kỹ thuật.
-If your stroke breaks down, reduce the resistance. ¦ Nếu động tác bị vỡ, hãy giảm lực cản.
+If your stroke breaks down, reduce the resistance. ¦ Nếu không giữ được kỹ thuật, hãy giảm lực cản.
 
 ~ per side ¦ $1 mỗi bên
 Band external rotation ¦ Xoay ngoài vai với dây

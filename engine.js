@@ -417,7 +417,7 @@ function builder(p, m, wk, prog, A) {
   const extra = {
     kick: B => { const f = 1.45 * (st === 'breast' ? 1.12 : 1), one = up5(css * .5 * f + 15), n = cnt(B, one, 2, 10, 2); return { k: 'Kick', items: [it(n, 50, (st === 'breast' ? 'Breaststroke kick' : st === 'fly' ? 'Dolphin kick' : st === 'back' ? 'Backstroke kick' : 'Freestyle kick') + ', 25 m strong, 25 m easy', 'Z2', { f, rest: 15 })] }; },
     pull: B => { const one = up5(css * 1.1 + 15), n = cnt(B, one, 2, 12); return { k: 'Pull', items: [it(n, 100, 'Freestyle' + (has('buoy') ? ' with pull buoy' : '') + (has('paddles') && !pain && wk.ph !== 'taper' ? ', small paddles on even reps' : ', keep high elbows'), 'Z2', { rest: 15, show: 1 })] }; },
-    aero: B => { const one = up5(css * 2.2 + 15), n = cnt(B, one, 1, 12); return { k: 'Aerobic swim', items: [it(n, 200, 'Freestyle, easy and long', 'Z2', { rest: 15, show: 1 })] }; },
+    aero: B => { const one = up5(css * 2.2 + 15), n = cnt(B, one, 1, 12); return { k: 'Aerobic swim', items: [n > 8 ? it(Math.floor(Math.min(B, 6000) / up5(css * 4.4 + 20)), 400, 'Freestyle, easy and long', 'Z2', { rest: 20, show: 1 }) : it(n, 200, 'Freestyle, easy and long', 'Z2', { rest: 15, show: 1 })] }; },
     skill: B => { const n = cnt(B, up5(css * .55 + 25), 2, 8, 2), id = wk.i % 2 || G.id === 'a3' ? 'turn' : 'uw'; return { k: 'Starts, turns, underwaters', items: [it(LC && id === 'turn' ? n / 2 : n, LC && id === 'turn' ? 100 : 50, DRILLS[id][1] + (LC ? (id === 'turn' ? ' at the 50 m wall' : ' at the start of each rep') : ' at the start of each 25 m') + ', the rest easy', 'Z1', { rest: 25, drill: id })] }; }
   };
   const total = bl => bl.reduce((a, b) => a + sum(b), 0);
@@ -434,7 +434,7 @@ function builder(p, m, wk, prog, A) {
     } else {
       const w = warm(B), c = cool(B), left = B - sum(w) - sum(c);
       const dr = drills(left * (type === 'TECH' ? .5 : p.focus === 'tech' ? .3 : .2), si, type === 'TECH');
-      const L2 = left - sum(dr), MB = Math.min(L2 * ({ AER: .85, THR: .8, RP: .75, SPD: .7, TECH: .6 }[type]), 45 * 60);
+      const L2 = left - sum(dr), MB = Math.min(L2 * ({ AER: .85, THR: .8, RP: .75, SPD: .7, TECH: .6 }[type]), Math.max(45 * 60, p.byKm || B > p.minutes * 63.6 ? B * (type === 'AER' ? .62 : type === 'THR' ? .5 : 0) : 0));
       let co = own[cid]?.[type]?.(MB); if (co && one(...co[1]) > Math.max(L2, MB) * 1.02) co = null;
       const mn = co ? { k: 'Main set: ' + co[0], items: co[1], by: COACHES[cid].name } : main[type](MB, wk.i + si);
       bl = [w, dr, mn, c];
@@ -451,6 +451,20 @@ function builder(p, m, wk, prog, A) {
     return { type, title: TYPES[type][0], load: TYPES[type][1], blocks: bl, dist, secs: total(bl), z };
   };
 }
+
+/* A session of a chosen length in meters: search the time budget, then let the cool-down absorb the last meters. */
+function fit(build, type, si, meters, maxSecs, unit) {
+  if (type === 'TEST' || type === 'ACT') return build(type, si, 1);
+  let lo = 900, hi = maxSecs, best = null;
+  const gap = s => Math.abs(s.dist - meters);
+  for (let k = 0; k < 14; k++) { const t = k ? (lo + hi) / 2 : hi, s = build(type, si, t / unit); if (s.secs <= maxSecs * 1.03 && (!best || gap(s) < gap(best))) best = s; if (!k && s.dist <= meters) break; if (s.dist < meters) lo = t; else hi = t; }
+  best = best || build(type, si, lo / unit);
+  const c = best.blocks.at(-1).items[0], d = Math.max(100, Math.min(400, c.d + Math.round((meters - best.dist) / 50) * 50)), add = d - c.d;
+  if (add) { const sec = c.secs / c.d * d; best.secs += sec - c.secs; best.dist += add; best.z[c.z] += add; c.secs = sec; c.d = d; }
+  return best;
+}
+/* Session length in distance mode: from what you swim now, at most 10% more each normal week. */
+const STEPS = [2, 3, 4, 5, 6];
 
 /* ---------- dryland ---------- */
 function gym(p, wk, A) {
@@ -507,6 +521,8 @@ function plan(p0, logs = {}) {
   else if (!isDay(p.start)) m.err.push('Enter your start date.');
   else if (p.raceDate <= p.start) m.err.push('Race day must be after the start date.');
   if (![1, 2, 3].includes(p.level)) m.err.push('Choose your level.');
+  p.byKm = +p.sesGoal >= 1.5 && +p.sesGoal <= 7; const ses = +p.sesNow > 0 && +p.sesNow <= 10 ? +p.sesNow : 0;
+  if ((p.kmNow === '' || p.kmNow == null) && ses) p.kmNow = Math.round(ses * p.days.length * 10) / 10;
   if (p.kmNow === '' || p.kmNow == null || !(+p.kmNow >= 0 && +p.kmNow <= 120)) m.err.push('Enter how many km you swim a week, or 0 if you are just coming back.');
   if (!p.days.length) m.err.push('Choose at least one swim day.');
   if (m.err.length) return { p, m, weeks: [] };
@@ -517,7 +533,8 @@ function plan(p0, logs = {}) {
   const A = analyse(p, m), start = monday(p.start), S = season(p.weeks, A.deload, rd < 3), W = S.length, nHard = S.filter(x => x.ph !== 'taper').length;
   const dates = S.flatMap(w => p.days.map(d => iso(day(start, w.i * 7 + d)))).filter(d => d >= p.start && d < p.raceDate), act = dates[dates.length - 1];
   /* volume: week one at most 110% of current, then at most 10% more each week */
-  const now = +p.kmNow * 1000; let ref = Math.max(now, 800 * p.days.length), held = 0, tight = false;
+  const now = +p.kmNow * 1000; let ref = Math.max(now, 800 * p.days.length, p.byKm ? ses * 1000 * p.days.length : 0), held = 0, tight = false;
+  const unit = p.minutes * 60, maxS = (G.id === 'a3' ? 90 : 150) * 60, goal = +p.sesGoal * 1000, from = ses ? ses * 1000 : Math.max(800, now / p.days.length), builds = []; let len = Math.min(goal, from), hit = 0;
   const weeks = []; let prev = null;
   for (const wk of S) {
     let adj = 1; const why = [];
@@ -531,15 +548,21 @@ function plan(p0, logs = {}) {
     }
     const prog = Math.min(1, wk.i / Math.max(1, nHard - 1)), build = builder(p, m, wk, prog, A), types = mix(p, wk, A);
     const date = d => iso(day(start, wk.i * 7 + d)), use = p.days.map((d, i) => [d, i]).filter(([d]) => date(d) >= p.start && date(d) < p.raceDate);
-    const make = f => use.map(([d, i]) => ({ d, date: date(d), ...build(date(d) === act ? 'ACT' : types[i], i, f) })), km = L => L.reduce((a, s) => a + s.dist, 0);
-    let f = Math.min(1.05, wk.vol * adj * Math.max(.65, A.vol * (p.pain ? .8 : 1))), sessions = make(f);
-    const load = wk.ph !== 'taper' && !wk.deload, top = ref * (load ? 1.1 : wk.deload ? .75 : Math.min(1, wk.vol + .1)) * use.length / p.days.length;
+    const load = wk.ph !== 'taper' && !wk.deload; builds.push([build, types]);
+    if (p.byKm && load) len = Math.min(goal, len * 1.1);
+    const make = f => use.map(([d, i]) => { const t = date(d) === act ? 'ACT' : types[i]; return { d, date: date(d), ...(p.byKm ? fit(build, t, i, len * f, maxS, unit) : build(t, i, f)) }; }), km = L => L.reduce((a, s) => a + s.dist, 0);
+    let f = Math.min(1.05, (p.byKm && load ? 1 : wk.vol) * adj * Math.max(.65, A.vol * (p.pain ? .8 : 1))), sessions = make(f);
+    const top = p.byKm ? Infinity : ref * (load ? 1.1 : wk.deload ? .75 : Math.min(1, wk.vol + .1)) * use.length / p.days.length;
     let capped = false;
     for (let k = 0; k < 12 && km(sessions) > top && f > .25; k++) { f = Math.max(.25, f * Math.max(.6, Math.min(.97, top / km(sessions)))); sessions = make(f); capped = true; }
+    if (p.byKm && load && !hit && sessions.some(s => s.dist >= goal * .99)) hit = wk.i + 1;
+    if (p.byKm && !wk.i && km(sessions) > now * 1.15) why.push('This week is ' + vn(km(sessions) / 1000) + ' km, more than the ' + vn(+p.kmNow, +p.kmNow % 1 ? 1 : 0) + ' km you swim now. If it feels heavy, start with fewer days.');
     if (capped && load) { held++; why.push(km(sessions) > top * 1.1 ? 'Sessions are already shortened, but ' + pl(use.length, 'session') + ' is still more than you swim now. If it feels heavy, drop a session.' : 'Volume is held here so it does not rise too fast from the ' + vn(+p.kmNow, +p.kmNow % 1 ? 1 : 0) + ' km you swim each week now.'); if (km(sessions) > top * 1.1) tight = true; }
     if (load && use.length === p.days.length) ref = Math.max(ref, Math.min(km(sessions), top));
     /* completed sessions stay as they were when marked done, even if the profile or schedule changes */
     for (let d = 0; d < 7; d++) { const l = logs[date(d)]; if (l && l.done && l.snap) { sessions = sessions.filter(s => s.d !== d).concat({ ...l.snap, d, date: date(d) }); } }
+    /* a different length picked for one day; it does not change the weeks after it */
+    sessions = sessions.map(s => { const l = logs[s.date], i = p.days.indexOf(s.d); return l && +l.km > 0 && !(l.done && l.snap) && i >= 0 && !/TEST|ACT/.test(s.type) ? { d: s.d, date: s.date, ...fit(build, s.type, i, +l.km * 1000, maxS, unit), plan: s.dist } : s; });
     sessions.sort((a, b) => a.d - b.d);
     /* race week: at most one dryland session, at least 3 days before the race */
     const left = dayNo(p.raceDate) - dayNo(date(0)), final = left < 10, k = final ? Math.min(1, p.gymDays) : wk.ph === 'taper' || wk.deload ? Math.min(2, p.gymDays) : p.gymDays;
@@ -549,9 +572,14 @@ function plan(p0, logs = {}) {
     weeks.push(o); prev = o;
   }
   const peak = Math.max(...weeks.map(w => w.dist));
-  if (held) A.factors.splice(1, 0, { k: 'load', title: 'Building up from where you are', fact: 'You swim about ' + vn(now / 1000) + ' km a week.', change: 'Volume grows at most 10% a week, so ' + (held === 1 ? 'week one is' : 'the first ' + held + ' weeks are') + ' shorter than the minutes you chose.' + (tight ? ' It is still a lot of sessions. One swim day fewer would fit better.' : '') });
+  if (p.byKm) { const K = x => vn(x / 1000, Math.round(x / 100) % 10 ? 1 : 0) + ' km', best = Math.max(...weeks.flatMap(w => w.sessions.map(s => s.plan || s.dist))); A.factors.splice(1, 0, { k: 'load', title: 'Your session length', fact: from < goal * .97 ? 'From ' + K(from) + ' to ' + K(goal) + ' a session.' : 'About ' + K(goal) + ' a session.',
+    change: from >= goal * .97 ? 'Normal weeks stay at this length. Easy weeks and the taper are shorter.' : 'Each normal week adds at most 10%. ' + (hit ? 'You reach ' + K(goal) + ' in week ' + hit + '.' : 'This cycle gets to about ' + K(best) + '. ' + (coachOf(p) === 'lane' ? 'The Lane and McEvoy style keeps sessions short. For longer ones, choose another style.' : 'For the full distance, start earlier or choose a smaller step.')) }); }
+  else if (held) A.factors.splice(1, 0, { k: 'load', title: 'Building up from where you are', fact: 'You swim about ' + vn(now / 1000) + ' km a week.', change: 'Volume grows at most 10% a week, so ' + (held === 1 ? 'week one is' : 'the first ' + held + ' weeks are') + ' shorter than the minutes you chose.' + (tight ? ' It is still a lot of sessions. One swim day fewer would fit better.' : '') });
   else if (now > peak * 1.15) A.factors.splice(1, 0, { k: 'load', title: 'Less volume than you swim now', fact: 'You swim about ' + vn(now / 1000) + ' km a week.', change: 'The days and minutes you chose only allow about ' + vn(peak / 1000) + ' km. To keep your current volume, add days or minutes.' });
-  return { p, m, A, G, weeks, race: p.raceDate, raceDay: rd };
+  /* the same week at every length: one row per session type, one column per distance */
+  const matrix = i => { const [b, types] = builds[i], steps = [...new Set([...STEPS, ...(p.byKm ? [goal / 1000] : [])])].sort((x, y) => x - y).slice(0, 6);
+    return { steps, rows: ['SPD', 'RP', 'THR', 'TECH', 'AER'].map(t => ({ type: t, title: TYPES[t][0], cells: steps.map(k => { const s = fit(b, t, Math.max(0, types.indexOf(t)), k * 1000, maxS, unit); return { km: k, ok: s.dist >= k * 930, s }; }) })) }; };
+  return { p, m, A, G, weeks, matrix, maxMin: maxS / 60, hit, race: p.raceDate, raceDay: rd };
 }
 /* Ambition level: a site convention, not a forecast. */
 function verdict(p, m) {

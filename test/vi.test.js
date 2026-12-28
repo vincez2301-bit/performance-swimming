@@ -5,6 +5,7 @@ test('every line of a plan has a Vietnamese version, with no long dashes', () =>
   let n = 0;
   for (const stroke of Object.keys(S.STROKES)) for (const [event, pb, target] of [[50, '35', '33'], [100, '1:20', '1:15'], [200, '2:55', '2:45'], [400, '6:10', '5:50']]) for (const age of [30, 50, 65]) for (const coach of ['', ...Object.keys(S.COACHES)]) for (const pool of ['25', '50'])
     for (const w of S.plan({ ...base, stroke, event, pb, target, age, coach, pool }, {}).weeks) { ck(w.why); for (const s of w.sessions) { n++; ck(s.title); for (const b of s.blocks) { ck(b.k); for (const x of b.items) { ck(x.txt); ck(x.note); } } } for (const g of w.gym) for (const x of g.items) { ck(x.name); ck(x.note); } }
+  for (const sesGoal of ['2', '3.5', '5', '6']) for (const kmNow of ['', '6', '12']) for (const coach of ['', 'lane']) for (const pool of ['25', '50']) { const q = S.plan({ ...base, event: coach ? 50 : 100, pb: coach ? '35' : '1:20', target: coach ? '33' : '1:15', sesNow: 3, sesGoal, kmNow, coach, pool }, {}); q.weeks.forEach(w => ck(w.why)); q.A.factors.forEach(f => { ck(f.title); ck(f.fact); ck(f.change); }); for (const r of q.matrix(0).rows) for (const c of r.cells) for (const b of c.s.blocks) for (const x of b.items) { ck(x.txt); ck(x.note); } }
   for (const d of Object.values(S.DRILLS)) d.slice(1, 4).forEach(ck);
   assert.ok(n > 1000); assert.deepEqual([...bad], []);
 });

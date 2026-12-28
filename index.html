@@ -37,7 +37,8 @@
 <div id="week"><div class="wh"><h2 id="wt"></h2><div class="row"><button id="prev" aria-label="Previous week"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button id="next" aria-label="Next week"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
 <p id="facts" class="lede"></p><div id="why" class="note" hidden></div>
 <div class="pl"><div id="wl"></div><div><h3>Intensity this week</h3><div id="zb"></div><details id="mine"><summary id="msum"></summary><div id="fac"></div></details>
-<div class="row acts"><button id="copyw">Copy week</button><button id="ics">Download calendar (.ics)</button><span id="msg" class="s" role="status"></span></div></div></div></div></div></section>
+<div class="row acts"><button id="copyw">Copy week</button><button id="ics">Download calendar (.ics)</button><span id="msg" class="s" role="status"></span></div></div></div></div></div>
+<div class="band soft" id="mat"><h2>Pick your distance</h2><p class="lede">Each box shows the main set and the total time at your pace. Tap one to see the full session.</p><div id="mg"></div><div id="md" aria-live="polite"></div></div></section>
 
 <section id="v-profile" hidden><div class="cap"><h2>Profile</h2></div><div class="band">
 <form class="p" id="f">
@@ -51,6 +52,7 @@
 <label>Training starts<input id="f-start" type="date"></label></div><p id="wks" class="s dim" style="margin-top:10px"></p><div id="ver" class="note"></div></fieldset>
 <fieldset><legend>Current fitness</legend><div class="g">
 <label>Current weekly volume (km) <small>Average of the last 4 weeks</small><input id="f-kmNow" type="number" min="0" max="120" step="0.5" inputmode="decimal"></label>
+<label>Distance per session now (km) <small>A normal session, not your longest</small><input id="f-sesNow" type="number" min="0.5" max="10" step="0.1" inputmode="decimal" placeholder="3"></label>
 <label>200 m freestyle, all out<input id="f-t200" placeholder="2:32"></label>
 <label>400 m freestyle, all out<input id="f-t400" placeholder="5:22"></label>
 <label>Level<select id="f-level"><option value="">Choose</option><option value="1">Swim regularly, never raced</option><option value="2">Raced at amateur or masters level</option><option value="3">Competitive team swimmer</option></select></label>
@@ -64,7 +66,7 @@
 <label>Max pull-ups<input id="f-pulls" type="number" min="0" max="60" inputmode="numeric"></label>
 <label><span id="sclab"></span><input id="f-sc25" type="number" min="4" max="45" inputmode="numeric"></label></div></fieldset>
 <fieldset><legend>Schedule and focus</legend><p class="lab">Days you can swim (up to 6)</p><div class="chips" id="c-days"></div>
-<div class="g" style="margin-top:26px"><label>Minutes per session<select id="f-minutes"><option>30</option><option>45</option><option>60</option><option>75</option><option>90</option><option>120</option></select></label>
+<div class="g" style="margin-top:26px"><label>Session length<select id="f-sesGoal"><option value="">Set by minutes</option><option value="2">2 km</option><option value="2.5">2.5 km</option><option value="3">3 km</option><option value="3.5">3.5 km</option><option value="4">4 km</option><option value="4.5">4.5 km</option><option value="5">5 km</option><option value="5.5">5.5 km</option><option value="6">6 km</option></select></label><label id="minl">Minutes per session<select id="f-minutes"><option>30</option><option>45</option><option>60</option><option>75</option><option>90</option><option>120</option></select></label>
 <label>Focus<select id="f-focus"><option value="bal">Balanced</option><option value="tech">Technique</option><option value="speed">Speed and power</option><option value="endur">Endurance</option></select></label>
 <label>Coaching style<select id="f-coach"></select></label>
 <label>Pool<select id="f-pool"><option value="25">25 m</option><option value="50">50 m</option></select></label>

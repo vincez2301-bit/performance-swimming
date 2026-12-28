@@ -88,3 +88,20 @@ test('adults only, accepts several time formats', () => {
   for (const age of [18, 45, 55, 70]) assert.ok(S.plan(mau({ age })).weeks.length);
   assert.deepEqual(['1:08.5', '1:08,5', '1.08.5', '1p08'].map(S.parse), [68.5, 68.5, 68.5, 68]);
 });
+
+test('session length: 3 km grows to 5 km, at most 10% a week', () => {
+  const q = S.plan(mau({ kmNow: '', sesNow: 3, sesGoal: 5 }));
+  assert.deepEqual(q.m.err, []);
+  const main = q.weeks.filter(w => w.ph !== 'taper' && !w.deload).map(w => Math.max(...w.sessions.map(s => s.dist)));
+  assert.ok(main[0] <= 3350 && main[0] >= 3150);
+  main.reduce((a, b) => { assert.ok(b <= a * 1.12, a + ' ' + b); return b; });
+  assert.ok(main.at(-1) >= 4950 && main.at(-1) <= 5050);
+  for (const s of q.weeks.flatMap(w => w.sessions)) { const d = s.blocks.flatMap(b => b.items).reduce((a, x) => a + x.n * x.d, 0); assert.equal(s.dist, d); assert.ok(Math.abs(Object.values(s.z).reduce((a, b) => a + b, 0) - d) < 1); }
+});
+
+test('distance matrix hits every length; one day can be changed on its own', () => {
+  for (const o of [{}, { stroke: 'breast', event: 200, pb: '3:00', target: '2:50', pool: '50' }, { coach: 'marshall' }]) for (const r of S.plan(mau(o)).matrix(0).rows) for (const c of r.cells) assert.ok(c.ok && Math.abs(c.s.dist - c.km * 1000) <= 100, r.type + c.km + ' ' + c.s.dist);
+  const a = S.plan(mau()), d = a.weeks[0].sessions[1].date, b = S.plan(mau(), { [d]: { km: 5 } });
+  assert.ok(Math.abs(b.weeks[0].sessions[1].dist - 5000) <= 60);
+  assert.deepEqual(b.weeks.slice(1).map(w => w.dist), a.weeks.slice(1).map(w => w.dist));
+});
