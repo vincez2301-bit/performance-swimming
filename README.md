@@ -15,3 +15,9 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 - Test the engine: `node --test`
 
 Profile and log stay in the browser's `localStorage`. Do not commit `.json` backup files to this repo.
+
+## One screen per page
+
+- `page.js`: inside a page, tabs switch panels and rows of cards slide sideways, so each page fits one screen. `data-p` is the tab on computers, `data-m` the tab on phones, `*` is always shown. Long lists scroll inside their card.
+- `lab.js`: training science calculations (session load, intensity split, CSS trend, stroke rate and length, 7 days against the 3 weeks before). Pure functions, tested in `test/lab.test.js`.
+- `labui.js`: draws those numbers in Progress. Sources are linked in the "i" notes. The acute to chronic load ratio is left out on purpose.

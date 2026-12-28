@@ -294,7 +294,8 @@ Fish ¦ Cá
 Firm tofu ¦ Đậu phụ
 Milk ¦ Sữa tươi
 1 glass, 250 ml ¦ 1 ly, 250 ml
-Targets: carbohydrate by training time from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, protein at 1.4 to 2.0 g per kg from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. The minute limits between levels are this site's choice. With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Mức cần ăn: tinh bột đường theo thời gian tập từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, chất đạm 1,4 đến 2,0 g cho mỗi kg từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. Mốc số phút giữa các mức do trang này tự đặt. Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
+Targets: carbohydrate by training time from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, protein at 1.4 to 2.0 g per kg from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. The minute limits between levels are this site's choice. ¦ Mức cần ăn: tinh bột đường theo thời gian tập từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, chất đạm 1,4 đến 2,0 g cho mỗi kg từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. Mốc số phút giữa các mức do trang này tự đặt.
+With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
 Add a cost ¦ Thêm khoản chi
 Category ¦ Loại chi
 Amount ¦ Số tiền
@@ -392,6 +393,154 @@ The lanes show the last # m. ¦ Hình vẽ $1 m cuối.
 from the start ¦ kể từ xuất phát
 Goal splits ¦ Thời gian từng chặng theo mục tiêu
 Even pace, with 1.5 s gained from the start. A site rule, not a measured split. ¦ Tính theo tốc độ đều, xuất phát lợi 1,5 giây. Đây là quy ước của trang, không phải số đo thật.
+More about this ¦ Xem thêm
+Open full menu ¦ Mở menu đầy đủ
+Close full menu ¦ Thu gọn menu
+# days to race day ¦ $1 ngày nữa đến ngày thi
+# day to race day ¦ $1 ngày nữa đến ngày thi
+Not tested 200 and 400 m? Leave both empty. ¦ Chưa đo 200 và 400 m thì để trống.
+Leave blank what you do not know. ¦ Số nào không rõ thì để trống.
+Choose 1 to 3. ¦ Chọn 1 đến 3 lỗi.
+Your data lives only in this browser. Keep a copy. ¦ Dữ liệu chỉ nằm trong trình duyệt này. Hãy giữ một bản sao.
+Fingertip to fingertip ¦ Đo từ đầu ngón tay này sang đầu ngón tay kia
+The coaches are not involved with this site and do not endorse it. ¦ Các huấn luyện viên không tham gia và không bảo trợ trang này.
+Sets are adapted from public sources with less volume. This is experience with elite swimmers, not proof that it is best for you. ¦ Các bài được phỏng theo nguồn công khai và giảm khối lượng. Đây là kinh nghiệm với vận động viên đỉnh cao, không phải bằng chứng rằng cách đó tốt nhất cho bạn.
+The projection is reduced because progress usually slows. It is not a promise. ¦ Dự báo đã tính dè dặt vì tiến bộ thường chậm dần. Con số này không phải lời hứa.
+# minutes in the water ¦ $1 phút dưới nước
+#% faster a month. ¦ Mỗi tháng nhanh hơn $1%.
+Projection: #. ¦ Dự báo: $1.
+#% faster a month. Projection: #. ¦ Mỗi tháng nhanh hơn $1%. Dự báo: $2.
+You are not getting faster at the moment. Projection: #. ¦ Hiện thành tích chưa tiến bộ. Dự báo: $1.
+Up to # sessions a week, # minutes each. ¦ Tối đa $1 buổi mỗi tuần, mỗi buổi $2 phút.
+#-week plan ¦ Giáo án $1 tuần
+Test 200 and 400 m in week one. ¦ Hãy đo 200 và 400 m trong tuần đầu.
+Shoulder first: no paddles. ¦ Ưu tiên cho vai, không dùng bàn quạt.
+# s faster every 25 m ¦ Nhanh hơn $1 giây mỗi 25 m
+That is how far you would be from the wall when the goal time comes up. ¦ Đây là quãng bạn còn cách thành hồ khi hết thời gian mục tiêu.
+Season ¦ Mùa giải
+Week ¦ Tuần
+Sections ¦ Các mục
+Cards ¦ Các thẻ
+Sets ¦ Bài tập
+Session ¦ Buổi tập
+Ready? ¦ Sẵn sàng?
+Log ¦ Nhật ký
+14 nights ¦ 14 đêm
+Averages ¦ Trung bình
+Add food ¦ Thêm món
+7 days ¦ 7 ngày
+Month ¦ Tháng
+History ¦ Lịch sử
+List ¦ Danh sách
+Summary ¦ Tóm tắt
+Results ¦ Kết quả
+Load ¦ Tải tập
+Intensity ¦ Cường độ
+Fitness ¦ Thể lực
+Schedule ¦ Lịch tập
+Paces ¦ Tốc độ
+Faults ¦ Lỗi
+Continue ¦ Tiếp
+Next step ¦ Việc nên làm
+To the goal ¦ Đến mục tiêu
+Race trend ¦ Xu hướng thi
+% a month ¦ % mỗi tháng
+Load this week ¦ Tải tuần này
+Easy swimming ¦ Bơi nhẹ
+Length per cycle ¦ Quãng mỗi chu kỳ tay
+Swims in 28 days ¦ Buổi bơi, 28 ngày
+4-week average # ¦ trung bình 4 tuần $1
+4-week average ¦ trung bình 4 tuần
+index # ¦ chỉ số $1
+faster ¦ nhanh hơn
+slower ¦ chậm hơn
+Faster ¦ Nhanh hơn
+Slower ¦ Chậm hơn
+no clear change ¦ chưa thay đổi rõ
+No clear change ¦ Chưa rõ
+Pyramidal ¦ Hình tháp
+Polarized ¦ Phân cực
+Threshold ¦ Ngưỡng
+Keep going with the plan ¦ Tiếp tục theo giáo án
+Fill in your profile ¦ Điền hồ sơ
+Rate the effort of each swim ¦ Chấm mức gắng sức sau mỗi buổi
+Swim a 200 and 400 m test ¦ Bơi đo 200 và 400 m
+Count your strokes over 25 m ¦ Đếm số quạt tay trong 25 m
+Add your past race times ¦ Nhập các thành tích cũ
+Weekly load ¦ Tải tập mỗi tuần
+Week of ~: # ¦ Tuần từ $1: $2
+Week of ~: no entry ¦ Tuần từ $1: chưa ghi
+monotony ¦ độ đơn điệu
+strain ¦ độ căng
+Intensity split ¦ Phân bổ cường độ
+Easy ¦ Nhẹ
+Hard ¦ Nặng
+You ¦ Bạn
+Finish a session to see your own split. ¦ Tập xong một buổi là thấy phân bổ của bạn.
+Share of meters over 28 days. ¦ Tính theo số mét trong 28 ngày.
+Load is effort times minutes, ¦ Tải tập bằng mức gắng sức nhân số phút,
+checked in swimmers in 2009 ¦ đã được kiểm chứng trên người bơi năm 2009
+Monotony is the average daily load divided by its spread. High load with little variety is ¦ Độ đơn điệu là tải trung bình mỗi ngày chia cho độ lệch chuẩn. Tải cao mà ít thay đổi
+linked to overtraining ¦ có liên hệ với tập quá sức
+. There is no agreed limit for swimmers. ¦ . Chưa có ngưỡng thống nhất cho người bơi.
+The acute to chronic ratio is left out on purpose: ¦ Trang cố ý không dùng tỷ lệ tải cấp tính trên mạn tính:
+its link to injury was never properly tested ¦ mối liên hệ với chấn thương chưa được kiểm chứng đúng cách
+Elite swimmers ¦ Vận động viên đỉnh cao
+split intensity by event ¦ phân bổ cường độ theo cự ly thi
+. No split is proven best for everyone. ¦ . Chưa có cách phân bổ nào được chứng minh là tốt nhất cho mọi người.
+A 200 and 400 m test has an error of ¦ Bài đo 200 và 400 m có sai số
+up to 0.04 m/s ¦ tới 0,04 m/s
+. Smaller changes may be chance. ¦ . Thay đổi nhỏ hơn mức này có thể chỉ là ngẫu nhiên.
+Speed is stroke rate times length. In Olympic 100 m races, ¦ Tốc độ bằng tần số nhân quãng mỗi chu kỳ. Ở các lượt 100 m Olympic,
+successful swimmers had longer strokes ¦ người thành công có quãng tay dài hơn
+How you feel ¦ Cảm nhận của bạn
+tracks training load better ¦ phản ánh tải tập tốt hơn
+than many body measurements. ¦ nhiều số đo cơ thể.
+per 100 m ¦ mỗi 100 m
+per 100 m, estimated ¦ mỗi 100 m, ước tính
+m/s since last test ¦ m/s so với lần trước
+beyond test error ¦ sau khi trừ sai số
+~: # per 100 m ¦ $1: $2 mỗi 100 m
+Save a 200 and 400 m test and the chart starts here. ¦ Lưu một lần đo 200 và 400 m là biểu đồ bắt đầu.
+Rate the effort of each swim in Today and the chart starts here. ¦ Chấm mức gắng sức ở trang Hôm nay là biểu đồ bắt đầu.
+Rate and length ¦ Tần số và quãng tay
+The index is speed times length per cycle. Swim every test the same way: same distance, from a push, at race pace. The push makes short tests look faster. ¦ Chỉ số bằng tốc độ nhân quãng mỗi chu kỳ. Hãy đo giống nhau mỗi lần: cùng cự ly, đạp thành xuất phát, bơi ở tốc độ thi đấu. Cú đạp thành làm bài đo ngắn trông nhanh hơn.
+Count your strokes over 25 or 50 m and the chart starts here. ¦ Đếm số quạt tay trong 25 hoặc 50 m là biểu đồ bắt đầu.
+same speed ¦ cùng tốc độ
+goal speed ¦ tốc độ mục tiêu
+cycles per minute ¦ chu kỳ mỗi phút
+m per cycle ¦ m mỗi chu kỳ
+stroke index ¦ chỉ số quạt tay
+Stroke rate against length per cycle, # tests ¦ Tần số quạt tay so với quãng mỗi chu kỳ, $1 lần đo
+Last 7 days against the 3 weeks before ¦ 7 ngày qua so với 3 tuần trước
+Needs 3 entries this week and 7 before that. ¦ Cần 3 lần ghi trong 7 ngày qua và 7 lần trước đó.
+Red marks a clear step in the wrong direction. The limits are this site's choice. ¦ Màu đỏ là thay đổi rõ theo hướng xấu. Ngưỡng do trang tự đặt.
+Effort per swim ¦ Mức gắng sức mỗi buổi
+Stroke test ¦ Đo quạt tay
+Seconds ¦ Số giây
+Strokes ¦ Số quạt
+Cycles ¦ Số chu kỳ
+Save test ¦ Lưu
+Test saved. ¦ Đã lưu lần đo.
+Enter seconds and strokes. ¦ Nhập số giây và số quạt tay.
+Back to the table ¦ Về bảng
+View sets ¦ Xem bài
+Evidence ¦ Bằng chứng
+Uncertain ¦ Chưa chắc
+Figures ¦ Con số
+Articles ¦ Bài viết
+(# to #). Up to # sessions a week, # minutes each. ¦ ($1 đến $2 tuổi). Tối đa $3 buổi mỗi tuần, mỗi buổi $4 phút.
+(# and over). Up to # sessions a week, # minutes each. ¦ (từ $1 tuổi). Tối đa $2 buổi mỗi tuần, mỗi buổi $3 phút.
+CSS # per 100 m freestyle ¦ CSS $1 mỗi 100 m tự do
+CSS # per 100 m freestyle, estimated. Test 200 and 400 m in week one. ¦ CSS $1 mỗi 100 m tự do, ước tính. Hãy đo 200 và 400 m trong tuần đầu.
+never train breath-holding or swim underwater alone. ¦ không bao giờ tập nín thở hoặc lặn một mình.
+~ to ~. # km in # session(s). ¦ $1 đến $2. $3 km trong $4 buổi.
+Week of ~ ¦ Tuần từ $1
+# per 100 m ¦ $1 mỗi 100 m
+~ vs # ¦ $1 so với $2
+Fixes ¦ Sửa lỗi
+Distance to your goal ¦ Còn cách mục tiêu
+Enter your current time and goal time. ¦ Nhập thành tích hiện tại và thành tích mục tiêu.
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
@@ -1172,7 +1321,7 @@ Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là đi
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
 /* decimal comma for quantities; swim times keep the point, as on a stopwatch */
-const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
+const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every|s faster every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
 const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
 const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 const exact = new Map(), rules = [];
@@ -1194,7 +1343,8 @@ const say = s => { const t = String(s).replace(/\s+/g, ' ').trim(); if (!t) retu
 
 let lang = 'en'; try { lang = localStorage.getItem('boi.l') || (/^vi/i.test(navigator.language) ? 'vi' : 'en'); } catch {}
 const ATTR = ['aria-label', 'placeholder', 'alt'], BLOCK = 'script,style,textarea,[translate=no]';
-const text = n => { if (!/[A-Za-z]|\d,\d{3}|^\d\.\d$|\d\.\d%/.test(n.data) || n._vi === n.data) return; const v = say(n.data); if (v !== n.data) { n._en = n.data; n._vi = n.data = v; } else n._vi = undefined; };
+const dec = (n, s) => n.parentElement?.closest('[data-dc]') ? s.replace(/(^|[^\d:.])(\d+)\.(\d+)(?![\d:])/g, '$1$2,$3') : s;
+const text = n => { if (!/[A-Za-z]|\d,\d{3}|\d\.\d/.test(n.data) || n._vi === n.data) return; const v = dec(n, say(n.data)); if (v !== n.data) { n._en = n.data; n._vi = n.data = v; } else n._vi = undefined; };
 const attrs = e => { for (const a of ATTR) { const x = e.getAttribute(a); if (!x || e['_v' + a] === x) continue; const v = say(x); if (v !== x) { e['_e' + a] = x; e['_v' + a] = v; e.setAttribute(a, v); } } };
 const walk = n => { if (n.nodeType === 3) { if (n.parentElement && !n.parentElement.closest(BLOCK)) text(n); return; } if (n.nodeType !== 1 || n.closest(BLOCK) && !n.matches('textarea')) return; attrs(n); if (n.matches('textarea')) return;
   if (/^(H2|P|SPAN)$/.test(n.tagName) && n.querySelector('a,em,br') && n._vh !== n.innerHTML) { const h = n.innerHTML, v = tr(num(h.replace(/\s+/g, ' ').trim())); if (v && v !== h) { n._eh = h; n.innerHTML = v; n._vh = n.innerHTML; return; } }
