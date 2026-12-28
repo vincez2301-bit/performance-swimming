@@ -1,4 +1,4 @@
-# Plan for January 1, 2027: photos of the four strokes
+# Plan for January 1, 2027: strokes, underwater kick and stopwatch photos
 
 Real-looking photos for the four-stroke section of the home page, in the same quality as the hero athlete. The image quota reopens on December 31, 2026 at 23:00 Vietnam time.
 
@@ -28,6 +28,23 @@ References: [USMS underwater kick guide](https://www.usms.org/fitness-and-traini
 
 Prompt: exact side view underwater, adult male elite swimmer in a perfect streamline, dolphin kick, one hand stacked on the other, arms locked straight and squeezed behind the ears, head down between the arms looking at the pool floor, body level and parallel to the surface, legs and feet pressed together, knees almost straight, toes pointed at the end of the down-kick, black knee-length racing jammers, black cap, indoor competition pool at night, dark teal water, soft warm light from above, real photo, 1:1.
 
+## Sixth photo: a modern coach's stopwatch
+
+The current `bam-gio.webp` is wrong: a chrome pocket watch with a crown, a ring and clock hands. Swim coaches use a digital one. The new photo replaces it in the opening film and in the coaches section of the home page.
+
+What it must show:
+
+- A digital handheld sports stopwatch: matte black molded plastic and rubber body with rounded shoulders, deep red accents only on the buttons, black neck cord. No clock hands, no crown, no metal ring, no chrome.
+- A large rectangular gray LCD with three lines of crisp black seven-segment digits: `0:28.41`, `0:30.16`, `0:58.57` (two laps and their total).
+- Push buttons along the top edge, thumb on the start/stop button. A few water drops on the case.
+- An adult coach's right hand, five natural fingers, plain dark sleeve, night pool and lane rope out of focus behind. No logo, no brand name, no other text. An original design, not a copy of a product.
+
+Checked against current models: [FINIS 3X300M](https://www.swimoutlet.com/products/finis-3x300m-stopwatch-24129) (three-line LCD, lap and cumulative splits) and [Seiko S141](https://store.simplifaster.com/product/seiko-s141-water-resistant-stopwatch) (300 lap memory, stroke rate). Retail listings only; button layout was not confirmed by them, so look at product photos before generating.
+
+Prompt: real photo, close-up of an adult swim coach's right hand holding a modern digital sports stopwatch at an indoor competition pool at night, matte black molded plastic and rubber case with rounded shoulders, deep red push buttons on the top edge, thumb on the start button, black neck cord, large rectangular gray LCD screen with three rows of black seven-segment digits reading 0:28.41, 0:30.16 and 0:58.57, small water drops on the case, plain dark sleeve, lane rope and dark teal water out of focus, soft warm side light, restrained color, light film grain, no logo, no brand name, no analog dial, 3:4.
+
+Digits often come out wrong. If everything but the digits is right, do not spend another try: keep the image and draw the digits on the screen in code. In the film this also lets the time run. The red hand that `film.js` now sweeps around the old dial must be removed.
+
 ## Race suits: what the rules say
 
 - Men: not above the navel or below the knee. Women: not covering the neck, not past the shoulder, not below the knee. This wording is from January 2024. World Aquatics updated its rules in 2025, so check the current version before generating.
@@ -50,8 +67,8 @@ Per-image prompts:
 ## Steps
 
 1. Check the current race suit rules.
-2. Generate one image per stroke plus the underwater kick, five in total. Inspect hands, feet, finger count, technique and suit. Redo only failed images, at most four extra tries.
-3. Send the five images to the owner for approval. **Nothing goes on the site before approval.**
-4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page.
+2. Generate one image per stroke plus the underwater kick and the stopwatch, six in total. Inspect hands, feet, finger count, technique, suit and stopwatch. Redo only failed images, at most four extra tries.
+3. Send the six images to the owner for approval. **Nothing goes on the site before approval.**
+4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page. Swap in the new stopwatch in the coaches section and the film, and replace the red hand with running digits.
 5. Use the same photos at the top of the Drills page for the chosen stroke.
 6. Check at 360 px, desktop, dark mode and reduced motion, then update the artifact.
