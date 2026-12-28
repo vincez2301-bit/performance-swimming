@@ -152,6 +152,179 @@ The Lane and McEvoy style keeps sessions short. ¦ Phong cách Lane và McEvoy g
 For longer ones, choose another style. ¦ Muốn buổi dài hơn, hãy chọn phong cách khác.
 This week is # km, more than the # km you swim now. ¦ Tuần này $1 km, nhiều hơn mức $2 km bạn đang bơi.
 If it feels heavy, start with fewer days. ¦ Nếu thấy nặng, hãy bắt đầu với ít ngày hơn.
+Dashboard ¦ Tổng quan
+Sleep ¦ Giấc ngủ
+Food ¦ Ăn uống
+Costs ¦ Chi phí
+Your training, sleep, food and costs in one place. ¦ Tập luyện, giấc ngủ, ăn uống và chi phí ở cùng một chỗ.
+No swim today. ¦ Hôm nay không có buổi bơi.
+Today: ~, # km. ¦ Hôm nay: $1, $2 km.
+Last 28 days ¦ 28 ngày qua
+swim ¦ buổi bơi
+swims ¦ buổi bơi
+Shoulder ¦ Vai
+Protein ¦ Chất đạm
+Carbohydrate ¦ Tinh bột đường
+Note for the day ¦ Lưu ý trong ngày
+Shoulder pain was # out of 10 on ~. ¦ Vai đau $1/10 vào $2.
+Leave the paddles out and shorten the session if it hurts. ¦ Đừng dùng bàn quạt, và rút ngắn buổi tập nếu còn đau.
+# days to race day. ¦ Còn $1 ngày đến ngày thi.
+Keep food, gear and bedtime the same as usual. ¦ Giữ nguyên đồ ăn, dụng cụ và giờ ngủ quen thuộc.
+Race day. ¦ Ngày thi.
+Eat what you know and warm up well. ¦ Ăn món quen và khởi động kỹ.
+You slept # hours and today is a hard session. ¦ Bạn ngủ $1 giờ và hôm nay là buổi nặng.
+If the warm-up feels heavy, swim it easy instead. ¦ Nếu khởi động đã thấy mệt, hãy chuyển sang bơi nhẹ.
+Last night is not logged yet. ¦ Bạn chưa ghi giấc ngủ đêm qua.
+It takes ten seconds. ¦ Chỉ mất mười giây.
+This month is ~ over budget. ¦ Tháng này vượt ngân sách $1.
+# g of protein left to reach your range today. ¦ Hôm nay còn thiếu $1 g đạm để đạt mức khuyến nghị.
+You swim # m today. ¦ Hôm nay bạn bơi $1 m.
+Aim for # to # g of carbohydrate. ¦ Nên ăn $1 đến $2 g tinh bột đường.
+Add your weight on the food page to get daily targets. ¦ Nhập cân nặng ở trang Ăn uống để có mức cần ăn mỗi ngày.
+Everything is logged. ¦ Bạn đã ghi đủ.
+Enjoy the swim. ¦ Chúc bạn bơi vui.
+Rest day. ¦ Ngày nghỉ.
+You get stronger while you recover. ¦ Cơ thể khỏe lên trong lúc hồi phục.
+Add ¦ Thêm
+Hours, bedtime, quality ¦ Số giờ, giờ đi ngủ, chất lượng
+7-day average # h ¦ Trung bình 7 ngày: $1 giờ
+Protein, target # to # g ¦ Chất đạm, cần $1 đến $2 g
+Carbohydrate and protein ¦ Tinh bột đường và chất đạm
+Budget ~ ¦ Ngân sách $1
+Spent this month ¦ Đã chi tháng này
+Swum this week ¦ Đã bơi tuần này
+Plan # km ¦ Giáo án $1 km
+From your session log ¦ Lấy từ nhật ký buổi tập
+Shoulder pain ¦ Đau vai
+Logged on ~ ¦ Ghi ngày $1
+Enter your times, goal and race day. ¦ Nhập thành tích, mục tiêu và ngày thi.
+The plan fills this space. ¦ Giáo án sẽ hiện ở đây.
+Set up your plan ¦ Lập giáo án
+Week # of #, ~ ¦ Tuần $1/$2, $3
+Swims this week ¦ Số buổi tuần này
+CSS pace ¦ Tốc độ CSS
+This week ¦ Tuần này
+# km planned ¦ Giáo án $1 km
+# to go ¦ còn $1 buổi
+# / # swims ¦ $1/$2 buổi
+Next swim ¦ Buổi kế tiếp
+All swims done ¦ Đã bơi đủ các buổi
+# s to find ¦ cần nhanh hơn $1 giây
+days to race day ¦ ngày nữa đến ngày thi
+day to race day ¦ ngày nữa đến ngày thi
+Last night ¦ Đêm qua
+Night before ~ ¦ Đêm trước $1
+In bed at ¦ Đi ngủ lúc
+Up at ¦ Dậy lúc
+Hours slept ¦ Số giờ ngủ
+Resting heart rate ¦ Nhịp tim lúc nghỉ
+How did you sleep? ¦ Bạn ngủ thế nào?
+Sleep quality ¦ Chất lượng giấc ngủ
+Poor ¦ Kém
+Fair ¦ Tạm
+OK ¦ Ổn
+Good ¦ Ngon
+Great ¦ Tuyệt
+Last 14 nights ¦ 14 đêm gần nhất
+Sleep goal (hours) ¦ Mục tiêu ngủ (giờ)
+Sleep and effort ¦ Giấc ngủ và mức gắng sức
+7-day average ¦ trung bình 7 ngày
+nights of # h or more ¦ đêm ngủ từ $1 giờ
+bedtime spread ¦ chênh lệch giờ đi ngủ
+resting heart rate ¦ nhịp tim lúc nghỉ
+Goal # h ¦ Mục tiêu $1 giờ
+Log a night and the chart starts here. ¦ Ghi một đêm là biểu đồ bắt đầu hiện.
+after less than # h ¦ sau đêm ngủ dưới $1 giờ
+after # h or more ¦ sau đêm ngủ từ $1 giờ
+Average RPE of your swims. ¦ RPE trung bình của các buổi bơi.
+This shows a pattern, not a cause. ¦ Đây là xu hướng, chưa phải nguyên nhân.
+Needs 3 rated swims after short nights and 3 after full ones. ¦ Cần 3 buổi có chấm RPE sau đêm ngủ thiếu và 3 buổi sau đêm ngủ đủ.
+You have # and #. ¦ Bạn đang có $1 và $2 buổi.
+no entry ¦ chưa ghi
+Show as table ¦ Xem dạng bảng
+Adults are advised to sleep 7 hours or more a night. Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/">AASM and SRS, 2015</a>. If poor sleep lasts for weeks, see a doctor. ¦ Người lớn nên ngủ từ 7 giờ mỗi đêm. Nguồn: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/">AASM và SRS, 2015</a>. Nếu mất ngủ kéo dài nhiều tuần, hãy đi khám.
+Against your target ¦ So với mức cần ăn
+# minutes in the water: # to # g of carbohydrate per kg. ¦ Bơi $1 phút: $2 đến $3 g tinh bột đường cho mỗi kg.
+No swim: # to # g of carbohydrate per kg. ¦ Không bơi: $1 đến $2 g tinh bột đường cho mỗi kg.
+Enter your weight to get targets. ¦ Nhập cân nặng để có mức cần ăn.
+# g to go. ¦ Còn thiếu $1 g.
+In range. ¦ Đã đủ.
+Above range. ¦ Trên mức khuyến nghị.
+Target # to # g ¦ Cần $1 đến $2 g
+No target yet ¦ Chưa có mức cần ăn
+Carbohydrate # g ¦ Tinh bột đường $1 g
+Protein # g ¦ Chất đạm $1 g
+target # to # g ¦ cần $1 đến $2 g
+Water ¦ Nước
+Remove 250 ml ¦ Bớt 250 ml
+Add 250 ml ¦ Thêm 250 ml
+Your weight (kg) ¦ Cân nặng (kg)
+Add food ¦ Thêm món
+Approximate values. ¦ Số liệu gần đúng.
+Use the label when there is one. ¦ Nếu có nhãn thì theo nhãn.
+Name ¦ Tên món
+Carbohydrate (g) ¦ Tinh bột đường (g)
+Protein (g) ¦ Chất đạm (g)
+Eaten ¦ Đã ăn
+Protein, last 7 days ¦ Chất đạm, 7 ngày qua
+# g carbs, # g protein ¦ $1 g tinh bột đường, $2 g đạm
+Nothing logged for this day. ¦ Ngày này chưa ghi gì.
+Log food and the chart starts here. ¦ Ghi món ăn là biểu đồ bắt đầu hiện.
+Enter a name. ¦ Nhập tên món.
+Enter grams of carbohydrate or protein. ¦ Nhập số gam tinh bột đường hoặc đạm.
+Food added. ¦ Đã thêm món.
+Deleted. ¦ Đã xóa.
+Cooked rice ¦ Cơm trắng
+1 bowl, 150 g ¦ 1 bát, 150 g
+Rice noodles ¦ Bún, bánh phở
+cooked, # g ¦ đã nấu, $1 g
+Bread ¦ Bánh mì
+2 slices, 60 g ¦ 2 lát, 60 g
+Oats ¦ Yến mạch
+dry, 40 g ¦ khô, 40 g
+Sweet potato ¦ Khoai lang
+# g ¦ $1 g
+Banana ¦ Chuối
+1 medium ¦ 1 quả vừa
+Eggs ¦ Trứng gà
+2 large ¦ 2 quả to
+Chicken breast ¦ Ức gà
+Lean beef ¦ Bò nạc
+Fish ¦ Cá
+Firm tofu ¦ Đậu phụ
+Milk ¦ Sữa tươi
+1 glass, 250 ml ¦ 1 ly, 250 ml
+Targets: carbohydrate by training time from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, protein at 1.4 to 2.0 g per kg from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. The minute limits between levels are this site's choice. With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Mức cần ăn: tinh bột đường theo thời gian tập từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, chất đạm 1,4 đến 2,0 g cho mỗi kg từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. Mốc số phút giữa các mức do trang này tự đặt. Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
+Add a cost ¦ Thêm khoản chi
+Category ¦ Loại chi
+Amount ¦ Số tiền
+Note ¦ Ghi chú
+Last 6 months ¦ 6 tháng gần nhất
+Where it goes ¦ Tiền đi đâu
+This month ¦ Tháng này
+Settings ¦ Cài đặt
+Monthly budget ¦ Ngân sách mỗi tháng
+Currency ¦ Đơn vị tiền
+Changing the currency does not convert past amounts. ¦ Đổi đơn vị tiền không quy đổi các khoản đã ghi.
+Pool entry ¦ Vé bể bơi
+Coaching ¦ Học phí
+Gear ¦ Dụng cụ
+Race fees ¦ Lệ phí thi
+Travel ¦ Đi lại
+Food and supplements ¦ Đồ ăn, thực phẩm bổ sung
+Other ¦ Khác
+~ over a budget of ~ ¦ Vượt $1 so với ngân sách $2
+~ left of ~ ¦ Còn $1 trong $2
+No budget set ¦ Chưa đặt ngân sách
+per swim this month ¦ mỗi buổi bơi tháng này
+spent in # ¦ đã chi năm $1
+Nothing spent this month. ¦ Tháng này chưa chi gì.
+Add a cost and the chart starts here. ¦ Thêm một khoản là biểu đồ bắt đầu hiện.
+Enter an amount. ¦ Nhập số tiền.
+Choose a date. ¦ Chọn ngày.
+Cost added. ¦ Đã thêm khoản chi.
+~: ~ ¦ $1: $2
+# h ¦ $1 giờ
 Safety: ¦ An toàn:
 never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain. ¦ không bao giờ tập nín thở hoặc lặn một mình. Dừng ngay nếu đau ngực, chóng mặt hoặc đau nhói ở khớp.
 This site is an aid. It does not replace a coach or a doctor. ¦ Trang này chỉ là công cụ hỗ trợ, không thay được huấn luyện viên hay bác sĩ.
@@ -930,8 +1103,8 @@ Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là đi
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
 /* decimal comma for quantities; swim times keep the point, as on a stopwatch */
-const num = s => s.replace(/\b(\d{1,3}),(\d{3})\b/g, '$1.$2').replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
-const date = s => s.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]);
+const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
+const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
 const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 const exact = new Map(), rules = [];
 for (const l of TABLE.split('\n')) { const [a, b] = l.split(' ¦ '); if (!b) continue; const k = up(num(a));
@@ -941,8 +1114,8 @@ rules.sort((a, b) => a[2] - b[2]);
 const memo = new Map(), missing = new Set();
 const one = s => { const k = up(s); if (exact.has(k)) return exact.get(k);
   for (const [r, b] of rules) { const m = r.exec(k); if (!m) continue; const v = m.slice(1).map(x => /^\d[\d.,:]*$/.test(x) ? x : tr(x)); if (v.includes(null)) continue; return b.replace(/\$(\d)/g, (_, i, at) => at && !/[.!?] $/.test(b.slice(0, at)) ? (/^(CSS|Z\d|RPE|VO2|Masters)/.test(v[i - 1]) ? v[i - 1] : low(v[i - 1])) : v[i - 1]); }
-  if (DAY[s]) return DAY[s]; const d = date(s); if (d !== s && !/[A-Za-z]{3}/.test(d.replace(/thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|Chủ nhật/g, ''))) return d;
-  if (/^[^A-Za-z]*$/.test(s) || /^(CSS|RPE|SWOLF|Z[1-5]|EN|VI|s|m|km|kg|HIIT|USRPT|x)?[ \d.,:/×°%()+-]*(CSS|RPE|m|km|s|kg|m\/s|s\/25 m|ICS)?$/.test(s)) return s;
+  if (DAY[s]) return DAY[s]; const d = date(s); if (d !== s && !/[A-Za-z]{3}/.test(d.replace(/thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|Chủ nhật|Tháng/g, ''))) return d;
+  if (/^[^A-Za-z]*$|^[AS]\$[\d.,]+$/.test(s) || /^(CSS|RPE|SWOLF|Z[1-5]|EN|VI|s|m|km|kg|HIIT|USRPT|x)?[ \d.,:/×°%()+-]*(CSS|RPE|m|km|s|kg|m\/s|s\/25 m|ICS)?$/.test(s)) return s;
   return null; };
 /* a whole string, or sentence by sentence, or a comma list; null when nothing fits */
 const tr = s => { if (memo.has(s)) return memo.get(s); let r = one(s);
