@@ -6,6 +6,7 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 - `index.html`, `style.css`, `app.js`: the interface. `water.js`: gentle ripples in the photos (WebGL).
 - `film.js`: the opening film, four shots built from the photos and rendered live (WebGL), with a pause button.
 - `ve.js`: the race diagram, drawn on canvas and driven by scrolling.
+- `vi.js`: the Vietnamese version. The app and engine speak English; this file translates the page as it is drawn and handles the EN/VI switch. When you change an English sentence, change its line here too.
 - The photos (`.webp`) are AI-generated and show no real people.
 - Run locally: `python3 -m http.server`, then open http://localhost:8000
 - Test the engine: `node --test`

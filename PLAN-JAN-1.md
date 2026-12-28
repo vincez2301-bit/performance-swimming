@@ -13,6 +13,21 @@ Real-looking photos for the four-stroke section of the home page, in the same qu
 
 All are adults with real athletic builds and resemble no real person. Suits are original designs with no logos and no flags.
 
+## Fifth photo: the underwater dolphin kick
+
+The first underwater photo was removed because the form was wrong: head up, arms low in front of the chest, body tilted, feet apart. The new one goes in the opening film, the closing banner of the home page, and nowhere else.
+
+What the swimmer must look like, seen exactly from the side:
+
+- One hand stacked on the other, elbows locked, upper arms squeezed behind the ears. Head down between the arms, eyes to the pool floor, cap level with the arms.
+- Body level, about half a meter to a meter under the surface. Hands, shoulders and hips on nearly one line, chest pressed very slightly down.
+- Legs and feet together the whole time. Moment: the end of the down-kick, knees almost straight, toes pointed, feet a little below the hips.
+- A thin trail of bubbles behind the feet only. Same athlete type and black jammers as the opening photo, night pool, lane lines on the floor.
+
+References: [USMS underwater kick guide](https://www.usms.org/fitness-and-training/guides/underwater-kick) (hands stacked, biceps on the ears, legs together), [YourSwimLog on Caeleb Dressel](https://www.yourswimlog.com/how-to-dolphin-kick-like-caeleb-dressel/) (the wave starts high in the trunk, strong up-kick), [Tokyo 2020 analysis of Dressel](https://ppjp.ulm.ac.id/journal/index.php/multilateralpjkr/article/view/27739) (level streamline, about 2.3 kicks a second), [SwimSwam on Léon Marchand](https://swimswam.com/underwaters-set-marchand-apart-en-route-to-200-im-victory-in-paris/).
+
+Prompt: exact side view underwater, adult male elite swimmer in a perfect streamline, dolphin kick, one hand stacked on the other, arms locked straight and squeezed behind the ears, head down between the arms looking at the pool floor, body level and parallel to the surface, legs and feet pressed together, knees almost straight, toes pointed at the end of the down-kick, black knee-length racing jammers, black cap, indoor competition pool at night, dark teal water, soft warm light from above, real photo, 1:1.
+
 ## Race suits: what the rules say
 
 - Men: not above the navel or below the knee. Women: not covering the neck, not past the shoulder, not below the knee. This wording is from January 2024. World Aquatics updated its rules in 2025, so check the current version before generating.
@@ -35,8 +50,8 @@ Per-image prompts:
 ## Steps
 
 1. Check the current race suit rules.
-2. Generate one image per stroke, four in total. Inspect hands, feet, finger count, technique and suit. Redo only failed images, at most four extra tries.
-3. Send the four images to the owner for approval. **Nothing goes on the site before approval.**
+2. Generate one image per stroke plus the underwater kick, five in total. Inspect hands, feet, finger count, technique and suit. Redo only failed images, at most four extra tries.
+3. Send the five images to the owner for approval. **Nothing goes on the site before approval.**
 4. After approval: match the water tone, place one photo in each of the four rounded cards on the home page.
 5. Use the same photos at the top of the Drills page for the chosen stroke.
 6. Check at 360 px, desktop, dark mode and reduced motion, then update the artifact.

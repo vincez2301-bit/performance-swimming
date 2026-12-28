@@ -1,0 +1,936 @@
+/* Vietnamese. The app and the plan engine speak English; this file translates what is on screen, whole sentences at a time.
+   One line per sentence: English ¦ Vietnamese. # is a number, @ is a stroke, ~ is any text (translated in turn); $1, $2... put them back. */
+const Lang = (() => {
+const TABLE = String.raw`
+Menu ¦ Menu
+Open menu ¦ Mở menu
+Close ¦ Đóng
+Home ¦ Trang chủ
+Today ¦ Hôm nay
+Plan ¦ Giáo án
+Progress ¦ Tiến độ
+Profile ¦ Hồ sơ
+Drills ¦ Bài bổ trợ
+Coaches ¦ Huấn luyện viên
+Science ¦ Khoa học
+Main sections ¦ Các mục chính
+Language ¦ Ngôn ngữ
+Weekly volume ¦ Khối lượng từng tuần
+Choose a day ¦ Chọn ngày
+Your training ¦ Tập luyện của bạn
+Pause film ¦ Tạm dừng phim
+Play film ¦ Phát phim
+Four strokes, one plan ¦ Bốn kiểu bơi, một giáo án
+Drills by stroke ¦ Bài bổ trợ theo kiểu bơi
+Distance ¦ Cự ly
+The race lap by lap, with the start, turns and finish as thick bars ¦ Lượt đua theo từng vòng bể, đoạn xuất phát, quay vòng và về đích là vạch dày
+Start, turns, finish ¦ Xuất phát, quay vòng, về đích
+Swimming on the surface ¦ Bơi trên mặt nước
+For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: ¦ Tính cho bể 50 m: 15 m đầu, 20 m quanh mỗi lần quay vòng, 5 m cuối. Nguồn:
+# m.<br>Only <em># m</em> is swimming. ¦ $1 m.<br>Chỉ <em>$2 m</em> là bơi.
+Start ¦ Xuất phát
+Turn ¦ Quay vòng
+Swim ¦ Bơi
+Finish ¦ Về đích
+A hand holding a stopwatch by the pool ¦ Bàn tay cầm đồng hồ bấm giờ bên hồ bơi
+Whose style? ¦ Tập theo ai?
+The coaches are not involved with this site. ¦ Các huấn luyện viên không tham gia trang này.
+Previous week ¦ Tuần trước
+Next week ¦ Tuần sau
+Intensity this week ¦ Cường độ tuần này
+Copy week ¦ Chép cả tuần
+Download calendar (.ics) ¦ Tải lịch (.ics)
+Swimmer ¦ Người bơi
+Age ¦ Tuổi
+Goal ¦ Mục tiêu
+Stroke ¦ Kiểu bơi
+Event ¦ Cự ly
+Current time ¦ Thành tích hiện tại
+Goal time ¦ Thành tích mục tiêu
+Race day ¦ Ngày thi
+Training starts ¦ Ngày bắt đầu tập
+Current fitness ¦ Thể lực hiện tại
+Current weekly volume (km) ¦ Khối lượng mỗi tuần (km)
+Average of the last 4 weeks ¦ Trung bình 4 tuần gần nhất
+# m freestyle, all out ¦ $1 m tự do, bơi hết sức
+Level ¦ Trình độ
+Choose ¦ Chọn
+Swim regularly, never raced ¦ Bơi thường xuyên, chưa thi đấu
+Raced at amateur or masters level ¦ Từng thi phong trào hoặc masters
+Competitive team swimmer ¦ Vận động viên đội tuyển
+50 m in the same stroke ¦ 50 m cùng kiểu bơi
+Shows whether you lean to speed or endurance ¦ Cho biết bạn thiên về tốc độ hay sức bền
+If you have not tested 200 and 400 m, leave both empty. The plan estimates from your race time and reminds you to test. ¦ Chưa đo 200 và 400 m thì để trống cả hai. Giáo án sẽ ước tính từ thành tích thi đấu và nhắc bạn đo sau.
+Body measurements ¦ Số đo cơ thể
+Leave blank anything you do not know. Your numbers stay private, and your weight is never judged. ¦ Số nào không rõ thì để trống. Số liệu chỉ mình bạn thấy, và trang không nhận xét cân nặng của bạn.
+Height (cm) ¦ Chiều cao (cm)
+Arm span (cm) ¦ Sải tay (cm)
+Arms out wide, fingertip to fingertip ¦ Dang ngang hai tay, đo từ đầu ngón này đến đầu ngón kia
+Weight (kg) ¦ Cân nặng (kg)
+Only used for pull-up loads ¦ Chỉ dùng để tính tạ khi kéo xà
+Max pull-ups ¦ Kéo xà tối đa (lần)
+Schedule and focus ¦ Lịch tập và trọng tâm
+Days you can swim (up to 6) ¦ Những ngày bạn bơi được (tối đa 6)
+Minutes per session ¦ Số phút mỗi buổi
+Focus ¦ Trọng tâm
+Balanced ¦ Cân bằng
+Technique ¦ Kỹ thuật
+Speed and power ¦ Tốc độ và sức mạnh
+Endurance ¦ Sức bền
+Coaching style ¦ Phong cách huấn luyện
+Pool ¦ Bể bơi
+Dryland per week ¦ Tập trên cạn mỗi tuần
+None ¦ Không tập
+# session(s) ¦ $1 buổi
+Dryland location ¦ Nơi tập trên cạn
+Gym ¦ Phòng gym
+Faults to fix ¦ Lỗi cần sửa
+Choose 1 to 3. Your drills rotate around them. Underwater video is the surest way to spot a fault. ¦ Chọn 1 đến 3 lỗi. Các bài bổ trợ sẽ xoay quanh những lỗi này. Quay phim dưới nước là cách phát hiện lỗi chắc chắn nhất.
+Gear and injuries ¦ Dụng cụ và chấn thương
+Fins ¦ Chân vịt
+Pull buoy ¦ Phao kẹp chân
+Paddles ¦ Bàn quạt tay
+Parachute ¦ Dù cản nước
+Resistance band ¦ Dây kháng lực
+Shoulder hurts or is just recovering ¦ Vai đang đau hoặc vừa hồi phục
+The plan now leaves out paddles, resistance and bench press, and volume is 20% lower. This is not a treatment plan. If pain lasts or wakes you at night, see a doctor or physical therapist before you train again. ¦ Giáo án đã bỏ bàn quạt tay, bài kháng lực và đẩy ngực, khối lượng giảm 20%. Đây không phải phác đồ điều trị. Nếu đau kéo dài hoặc đau đến mức thức giấc, hãy khám bác sĩ hoặc chuyên viên vật lý trị liệu rồi mới tập lại.
+See the plan ¦ Xem giáo án
+Your paces ¦ Tốc độ tập của bạn
+Backup ¦ Sao lưu
+Your data lives only in this browser and is lost if you clear site data. Keep a copy somewhere else, or use it to move to another device. ¦ Dữ liệu chỉ nằm trong trình duyệt này và sẽ mất nếu bạn xóa dữ liệu trang. Hãy giữ một bản ở nơi khác, hoặc dùng bản đó để chuyển sang máy khác.
+Export data (.json) ¦ Xuất dữ liệu (.json)
+Copy data ¦ Chép dữ liệu
+Import from file ¦ Nhập từ tệp
+Import by pasting ¦ Nhập bằng cách dán
+Paste your copy here ¦ Dán bản sao vào đây
+Import this copy ¦ Nhập bản này
+Race times, ¦ Thành tích
+Race times over time, with projection and goal ¦ Thành tích theo thời gian, kèm dự báo và mục tiêu
+Add a result ¦ Thêm thành tích
+Add old results too. With 3 or more over 8 weeks, the plan adapts to your trend. ¦ Thêm cả thành tích cũ. Có từ 3 kết quả trở lên trong 8 tuần, giáo án sẽ điều chỉnh theo đà tiến bộ của bạn.
+Date ¦ Ngày
+Time ¦ Thời gian
+Save time ¦ Lưu thành tích
+Swum against plan ¦ Đã bơi so với giáo án
+Retest CSS ¦ Đo lại CSS
+Enter your test results. All paces are recalculated. ¦ Nhập kết quả đo. Mọi tốc độ tập sẽ được tính lại.
+# m freestyle ¦ $1 m tự do
+Save results ¦ Lưu kết quả
+Completed sessions ¦ Các buổi đã xong
+Sets are adapted from public sources with less volume. The coaches are not involved with this site and do not endorse it. This is experience with elite swimmers, not proof that it is best for you. ¦ Các bài được phỏng theo nguồn công khai và giảm khối lượng. Các huấn luyện viên không tham gia và không bảo trợ trang này. Đây là kinh nghiệm với vận động viên đỉnh cao, không phải bằng chứng rằng cách đó tốt nhất cho bạn.
+Over 60, or with heart or blood pressure problems: ¦ Trên 60 tuổi, hoặc có bệnh tim, huyết áp:
+ask a doctor before you do fast sets. ¦ hỏi bác sĩ trước khi tập các bài bơi nhanh.
+Safety: ¦ An toàn:
+never train breath-holding or swim underwater alone. Stop if you have chest pain, dizziness or sharp joint pain. ¦ không bao giờ tập nín thở hoặc lặn một mình. Dừng ngay nếu đau ngực, chóng mặt hoặc đau nhói ở khớp.
+This site is an aid. It does not replace a coach or a doctor. ¦ Trang này chỉ là công cụ hỗ trợ, không thay được huấn luyện viên hay bác sĩ.
+Undo ¦ Hoàn tác
+freestyle ¦ tự do
+backstroke ¦ ngửa
+breaststroke ¦ ếch
+butterfly ¦ bướm
+General ¦ Chung
+Base ¦ Nền tảng
+Build ¦ Phát triển
+Specific ¦ Chuyên biệt
+Taper ¦ Giảm tải
+# m ¦ $1 m
+# km ¦ $1 km
+# min ¦ $1 phút
+# km / # ¦ $1 km / $2
+# m @ ¦ $1 m $2
+# drill(s) ¦ $1 bài
+# week(s) ¦ $1 tuần
+# day(s) ¦ $1 ngày
+# exercise(s) ¦ $1 bài tập
+
+Not saved. ¦ Chưa lưu được.
+The browser is blocking storage or it is full. ¦ Trình duyệt chặn lưu trữ hoặc bộ nhớ đã đầy.
+Keep a copy of your data ¦ Hãy giữ một bản sao dữ liệu
+so you do not lose your log. ¦ để không mất nhật ký.
+Last backup: # day(s) ago. ¦ Lần sao lưu gần nhất: $1 ngày trước.
+Your log has never been backed up. ¦ Nhật ký chưa được sao lưu lần nào.
+Back up in Profile ¦ Sao lưu trong Hồ sơ
+Last backup: ~. ¦ Lần sao lưu gần nhất: $1.
+No backup yet. ¦ Chưa có bản sao lưu.
+Adult ¦ Người lớn
+Masters ¦ Masters
+Masters 60+ ¦ Masters 60+
+(# and over). ~ Limits: # sessions a week, # minutes each. ¦ (từ $1 tuổi). $2 Giới hạn: $3 buổi mỗi tuần, mỗi buổi $4 phút.
+(# to #). ~ Limits: # sessions a week, # minutes each. ¦ ($1 đến $2 tuổi). $3 Giới hạn: $4 buổi mỗi tuần, mỗi buổi $5 phút.
+The full plan, based on your event, goal and progress. ¦ Giáo án đầy đủ, dựa trên cự ly, mục tiêu và tiến bộ của bạn.
+Keeps intensity and strength, with longer rest between fast reps and at most three hard sessions a week. ¦ Giữ cường độ và sức mạnh, nghỉ lâu hơn giữa các lượt nhanh, tối đa ba buổi nặng mỗi tuần.
+At most two hard sessions a week, more frequent easy weeks, added balance work and no jumps. ¦ Tối đa hai buổi nặng mỗi tuần, tuần nhẹ dày hơn, thêm bài thăng bằng và không tập nhảy.
+Enter an age from 18 to 99. ¦ Nhập tuổi từ 18 đến 99.
+Not set ¦ Chưa đặt
+Goal, ~ ¦ Mục tiêu, $1
+From #,<br>#% faster ¦ Từ $1,<br>nhanh hơn $2%
+Now # ¦ Hiện tại $1
+Add your time in Profile ¦ Thêm thành tích trong Hồ sơ
+A few numbers missing ¦ Còn thiếu vài số liệu
+Open profile ¦ Mở hồ sơ
+Fill in your profile and your session shows up here. ¦ Điền hồ sơ xong, buổi tập của bạn sẽ hiện ở đây.
+Your profile is incomplete. ¦ Hồ sơ chưa đủ.
+Race day is far off, so the #-week plan starts on ~. ¦ Ngày thi còn xa, nên giáo án $1 tuần bắt đầu từ $2.
+This cycle is done. Enter a new race day in Profile to build the next one. ¦ Chu kỳ này đã xong. Nhập ngày thi mới trong Hồ sơ để lập chu kỳ tiếp theo.
+from ~ ¦ từ $1
+CSS per 100 m ¦ CSS mỗi 100 m
+estimated ¦ ước tính
+style ¦ phong cách
+Week # ¦ Tuần $1
+Week #: ~ ¦ Tuần $1: $2
+easy week ¦ tuần nhẹ
+Why this plan is yours ¦ Vì sao giáo án này hợp với bạn
+Add numbers for a more personal plan ¦ Thêm số liệu để giáo án sát với bạn hơn
+No body or progress data yet ¦ Chưa có số đo cơ thể và thành tích cũ
+Add body measurements and your 50 m time in <a href="#profile">Profile</a>, and past results in <a href="#progress">Progress</a>. ¦ Thêm số đo cơ thể và thành tích 50 m trong <a href="#profile">Hồ sơ</a>, thành tích cũ trong <a href="#progress">Tiến độ</a>.
+first # m ¦ $1 m đầu
+target per rep ¦ đích mỗi lượt
+leave every # ¦ xuất phát mỗi $1
+leave every # s ¦ xuất phát mỗi $1 s
+total with rest # ¦ cả nghỉ là $1
+total with rest # s ¦ cả nghỉ là $1 s
+How to do it ¦ Cách tập
+Right feel: ¦ Cảm giác đúng:
+~ to ~. # km in # session(s), about # minutes in the water. ¦ $1 đến $2. $3 km trong $4 buổi, khoảng $5 phút dưới nước.
+Dryland ¦ Tập trên cạn
+Rest ¦ Nghỉ
+Rest day ¦ Ngày nghỉ
+Done ¦ Đã xong
+plus dryland ¦ thêm tập trên cạn
+Race day: ~ ¦ Ngày thi: $1
+per 50 m after the start ¦ mỗi 50 m sau đoạn xuất phát
+meters ¦ mét
+minutes ¦ phút
+Intensity of each set in session order ¦ Cường độ từng bài theo thứ tự buổi tập
+Sleep well, walk or stretch lightly. You get stronger while you recover. ¦ Ngủ đủ, đi bộ hoặc giãn cơ nhẹ. Cơ thể khỏe lên trong lúc hồi phục.
+Before the race ¦ Trước giờ thi
+Go all out from the signal and hit the wall with your arm extended. ¦ Bơi hết sức ngay từ tín hiệu xuất phát và chạm thành khi tay duỗi hết.
+Warm up for 600 to 1,000 m: easy swimming, a few familiar drills, 4 × 25 m building, 2 starts. ¦ Khởi động 600 đến 1.000 m: bơi nhẹ, vài bài bổ trợ quen, 4 × 25 m tăng tốc dần, 2 lần xuất phát.
+Stay warm until your race. ¦ Giữ ấm người đến lúc thi.
+No new gear or food today. ¦ Hôm nay không dùng đồ mới, không ăn món lạ.
+50 m pool: use the 25 m mark on the lane rope, or ask someone at mid-pool to time you. ¦ Bể 50 m: nhìn mốc 25 m trên dây phao, hoặc nhờ người đứng giữa bể bấm giờ.
+Adapted from ~ ¦ Phỏng theo $1
+Bob Bowman ¦ Bob Bowman
+Jon Urbanchek ¦ Jon Urbanchek
+Dave Salo ¦ Dave Salo
+Mel Marshall ¦ Mel Marshall
+Brett Hawke ¦ Brett Hawke
+Tim Lane and Cam McEvoy ¦ Tim Lane và Cam McEvoy
+Session log ¦ Nhật ký buổi tập
+Session done ¦ Đã tập xong
+Perceived effort (RPE) ¦ Mức gắng sức (RPE)
+Not rated ¦ Chưa chấm
+# very easy ¦ $1 rất nhẹ
+# moderate ¦ $1 vừa
+# hard ¦ $1 nặng
+# all out ¦ $1 hết sức
+Sleep (h) ¦ Ngủ (giờ)
+Shoulder pain /10 ¦ Đau vai /10
+Water (°C) ¦ Nước (°C)
+Shoulder pain of 4 or more: stop using paddles and resistance, and tick shoulder pain in <a href="#profile">Profile</a> so the plan lowers the load. If it lasts, see a doctor. ¦ Đau vai từ mức 4: ngừng dùng bàn quạt tay và bài kháng lực, đánh dấu đau vai trong <a href="#profile">Hồ sơ</a> để giáo án giảm tải. Nếu kéo dài, hãy đi khám.
+Results and notes ¦ Kết quả và ghi chú
+Example: 14/16 reps on target, SWOLF 38 ¦ Ví dụ: 14/16 lượt đạt đích, SWOLF 38
+With RPE on two or more sessions, next week adjusts its volume. Completed sessions stay fixed when you change your profile. ¦ Chấm RPE từ hai buổi trở lên, khối lượng tuần sau sẽ tự điều chỉnh. Buổi đã xong giữ nguyên khi bạn đổi hồ sơ.
+Copy session ¦ Chép buổi tập
+Dryland, same day ¦ Tập trên cạn cùng ngày
+Do it after swimming or at least 6 hours apart. ¦ Tập sau khi bơi, hoặc cách ít nhất 6 giờ.
+Warm up for 5 to 8 minutes and rest 1 to 2 minutes between sets. ¦ Khởi động 5 đến 8 phút, nghỉ 1 đến 2 phút giữa các hiệp.
+Warm up for 5 to 8 minutes and rest 2 to 3 minutes between heavy sets. ¦ Khởi động 5 đến 8 phút, nghỉ 2 đến 3 phút giữa các hiệp nặng.
+Dryland done ¦ Đã tập trên cạn
+Next session ¦ Buổi tiếp theo
+View session ¦ Xem buổi tập
+Copied. ¦ Đã chép.
+The browser blocked copying. ¦ Trình duyệt không cho chép.
+Standard plan ¦ Giáo án chuẩn
+~ (not suitable) ¦ $1 (không phù hợp)
+Suits: ~ ¦ Hợp với: $1
+In use, tap to remove ¦ Đang dùng, chạm để bỏ
+Use this style ¦ Dùng phong cách này
+Needs racing experience ¦ Cần có kinh nghiệm thi đấu
+Not suitable for # m ¦ Không hợp với cự ly $1 m
+Methods and sources ¦ Phương pháp và nguồn
+Original set: ¦ Bài gốc:
+In your plan: ¦ Trong giáo án của bạn:
+Note: ¦ Lưu ý:
+Source: ¦ Nguồn:
+Use min:sec, for example 1:08.5 ¦ Nhập phút:giây, ví dụ 1:08.5
+Your goal is slower than your current time ¦ Mục tiêu đang chậm hơn thành tích hiện tại
+Must be more than twice the 200 m time ¦ Phải lớn hơn hai lần thời gian 200 m
+CSS needs the # m time too ¦ Tính CSS cần cả thời gian $1 m
+Enter an age from 18 to 99 ¦ Nhập tuổi từ 18 đến 99
+Enter your race day ¦ Nhập ngày thi
+Race day must be after the start date ¦ Ngày thi phải sau ngày bắt đầu
+Enter km, or 0 if you are just coming back ¦ Nhập số km, hoặc 0 nếu bạn mới tập lại
+Choose your level ¦ Chọn trình độ
+#-week plan, counted back from race day. ¦ Giáo án $1 tuần, tính ngược từ ngày thi.
+Strokes per 25 m ¦ Số quạt tay mỗi 25 m
+Stroke cycles per 25 m ¦ Số chu kỳ tay mỗi 25 m
+Count the first 25 m after the push ¦ Đếm trong 25 m đầu sau khi đạp thành
+At race pace, from a push ¦ Ở tốc độ thi đấu, đạp thành xuất phát
+about # minutes ¦ khoảng $1 phút
+At race pace, from a push, counting both arms ¦ Ở tốc độ thi đấu, đạp thành xuất phát, tính cả hai tay
+counting both arms ¦ tính cả hai tay
+Missing: ¦ Còn thiếu:
+CSS # per 100 m freestyle, estimated from your race time. ¦ CSS $1 mỗi 100 m tự do, ước tính từ thành tích thi đấu.
+Test 200 and 400 m in week one to get the real number. ¦ Hãy đo 200 và 400 m trong tuần đầu để có số thật.
+CSS # per 100 m freestyle, from your 200 and 400 m test. ¦ CSS $1 mỗi 100 m tự do, từ bài đo 200 và 400 m của bạn.
+under # ¦ dưới $1
+under # s ¦ dưới $1 s
+# to # ¦ $1 đến $2
+# s to # ¦ $1 s đến $2
+# s to # s ¦ $1 s đến $2 s
+Race ¦ Thi
+# m race pace ¦ Tốc độ thi đấu $1 m
+@, from your goal, without the start advantage ¦ $1, tính từ mục tiêu, đã trừ lợi thế xuất phát
+Recovery ¦ Hồi phục
+Aerobic base ¦ Nền ưa khí
+Threshold (CSS) ¦ Ngưỡng (CSS)
+Above threshold ¦ Trên ngưỡng
+Race pace and max ¦ Tốc độ thi đấu và tối đa
+Warm-up, cool-down, drills ¦ Khởi động, thả lỏng, bài bổ trợ
+Long swims, you can speak in short sentences at rest ¦ Bơi dài, lúc nghỉ vẫn nói được câu ngắn
+Sets of 100 to 400 m, short rest ¦ Các lượt 100 đến 400 m, nghỉ ngắn
+Hard 50s to 100s ¦ Các lượt 50 đến 100 m bơi mạnh
+15 to 50 m, full rest ¦ 15 đến 50 m, nghỉ đủ
+swims done ¦ buổi bơi đã xong
+swum ¦ đã bơi
+dryland sessions ¦ buổi tập trên cạn
+average RPE ¦ RPE trung bình
+average hours of sleep ¦ giờ ngủ trung bình
+~: swim ¦ $1: buổi bơi
+sleep # h ¦ ngủ $1 giờ
+shoulder pain ~ ¦ đau vai $1
+water # °C ¦ nước $1 °C
+Nothing yet. Mark a session done in Today and it shows up here. ¦ Chưa có gì. Đánh dấu một buổi đã xong ở mục Hôm nay, buổi đó sẽ hiện ở đây.
+Enter both results. ¦ Nhập cả hai kết quả.
+Saved. ¦ Đã lưu.
+CSS #/100 m. ¦ CSS $1/100 m.
+CSS #/100 m, # s faster. ¦ CSS $1/100 m, nhanh hơn $2 s.
+CSS #/100 m, # s slower. ¦ CSS $1/100 m, chậm hơn $2 s.
+Delete ¦ Xóa
+Delete result # ¦ Xóa thành tích $1
+No results for this event yet. ¦ Chưa có thành tích ở cự ly này.
+Current trend: about #% faster per month. ¦ Đà hiện tại: mỗi tháng nhanh hơn khoảng $1%.
+You are not getting faster at the moment. ¦ Hiện tại bạn chưa bơi nhanh lên.
+Race day projection: about #, reduced because progress usually slows. ¦ Dự báo ngày thi: khoảng $1, đã tính dè dặt vì tiến bộ thường chậm dần.
+It is not a promise. ¦ Con số này không phải lời hứa.
+Needs at least 3 results over 8 weeks to work out a trend. ¦ Cần ít nhất 3 thành tích trải trên 8 tuần để thấy được đà tiến bộ.
+Goal # ¦ Mục tiêu $1
+Race ~ ¦ Thi $1
+Choose the day you swam, not a future date. ¦ Chọn ngày bạn đã bơi, không chọn ngày trong tương lai.
+Enter a valid time, for example 1:07.9. ¦ Nhập thời gian hợp lệ, ví dụ 1:07.9.
+New personal best, and the plan is updated. ¦ Kỷ lục cá nhân mới, giáo án đã cập nhật.
+Result deleted. ¦ Đã xóa thành tích.
+Fixes: ~ ¦ Sửa lỗi: $1
+A common coaching drill, with no specific source. ¦ Bài bổ trợ phổ biến trong huấn luyện, không có nguồn cụ thể.
+All articles ¦ Tất cả bài viết
+In your plan ¦ Trong giáo án của bạn
+What is still uncertain ¦ Điều còn chưa chắc
+Sources ¦ Nguồn
+Previous ¦ Bài trước
+Next ¦ Bài sau
+# weeks to race day ¦ $1 tuần đến ngày thi
+Build up, then ease off ¦ Tăng dần, rồi giảm tải
+12-week example ¦ Ví dụ 12 tuần
+# m, about # minutes ¦ $1 m, khoảng $2 phút
+Race: ~ ¦ Thi: $1
+Rest today. ¦ Hôm nay nghỉ.
+Next: ~ ¦ Buổi tới: $1
+First session: ~ ¦ Buổi đầu tiên: $1
+Today, done ¦ Hôm nay, đã xong
+Cycle done ¦ Đã xong chu kỳ
+Enter a new race day ¦ Nhập ngày thi mới
+Build your plan ¦ Lập giáo án
+This cycle is done ¦ Chu kỳ này đã xong
+The plan starts with your numbers ¦ Giáo án bắt đầu từ số liệu của bạn
+Review your results in Progress, take a few days off, then enter a new race day. ¦ Xem lại kết quả ở mục Tiến độ, nghỉ vài ngày, rồi nhập ngày thi mới.
+Enter your age, current time, goal, race day and weekly km. Your daily sessions show up here. ¦ Nhập tuổi, thành tích hiện tại, mục tiêu, ngày thi và số km mỗi tuần. Buổi tập từng ngày sẽ hiện ở đây.
+Open the session ¦ Mở buổi tập
+Open this session ¦ Mở buổi này
+View race day ¦ Xem ngày thi
+# day(s) to go ¦ Còn $1 ngày
+Today is race day ¦ Hôm nay thi
+When is your race? ¦ Bạn thi ngày nào?
+See the full plan ¦ Xem toàn bộ giáo án
+Calendar file created. ¦ Đã tạo tệp lịch.
+File exported. ¦ Đã xuất tệp.
+Copied. Paste it into Notes or send it to yourself. ¦ Đã chép. Dán vào Ghi chú hoặc gửi cho chính bạn.
+The browser blocked automatic copying. ¦ Trình duyệt không cho chép tự động.
+Select all the text in the box above and copy it. ¦ Hãy chọn hết chữ trong ô phía trên rồi chép.
+This is not a backup from this site. ¦ Đây không phải bản sao lưu của trang này.
+Imported. Sessions done: #. ¦ Đã nhập. Số buổi đã xong: $1.
+Previous data replaced. ¦ Đã thay dữ liệu cũ.
+Previous data restored. ¦ Đã khôi phục dữ liệu cũ.
+every # ¦ xuất phát mỗi $1
+target # ¦ đích $1
+target first # m # ¦ đích $1 m đầu $2
+
+Choose your level. ¦ Chọn trình độ.
+Enter your current time, for example 1:08.5. ¦ Nhập thành tích hiện tại, ví dụ 1:08.5.
+Enter your goal time, for example 1:05. ¦ Nhập thành tích mục tiêu, ví dụ 1:05.
+Your current time is faster than the world record. ¦ Thành tích hiện tại đang nhanh hơn kỷ lục thế giới.
+Your goal is faster than the world record. ¦ Mục tiêu đang nhanh hơn kỷ lục thế giới.
+Check the number. ¦ Hãy kiểm tra lại.
+Your goal is slower than your current time. ¦ Mục tiêu đang chậm hơn thành tích hiện tại.
+The CSS test needs both times, 200 m and 400 m freestyle. ¦ Tính CSS cần cả hai thời gian, 200 m và 400 m tự do.
+If you have not tested, leave both empty. ¦ Nếu chưa đo thì để trống cả hai.
+The 400 m time must be more than twice the 200 m time. ¦ Thời gian 400 m phải lớn hơn hai lần 200 m.
+The 200 m may not have been all out. ¦ Có thể lượt 200 m bạn chưa bơi hết sức.
+The calculated CSS pace looks wrong (#/100 m). ¦ CSS tính ra có vẻ sai ($1/100 m).
+The calculated CSS pace looks wrong (# s/100 m). ¦ CSS tính ra có vẻ sai ($1 s/100 m).
+Check your times. ¦ Hãy kiểm tra lại thời gian.
+Enter your race day. ¦ Nhập ngày thi.
+Enter your start date. ¦ Nhập ngày bắt đầu.
+Race day must be after the start date. ¦ Ngày thi phải sau ngày bắt đầu.
+Enter how many km you swim a week, or 0 if you are just coming back. ¦ Nhập số km bạn bơi mỗi tuần, hoặc 0 nếu mới tập lại.
+Choose at least one swim day. ¦ Chọn ít nhất một ngày bơi.
+Hold ¦ Giữ vững
+Ambitious ¦ Tham vọng
+Realistic ¦ Vừa sức
+Hard in one cycle ¦ Khó đạt trong một chu kỳ
+~. ¦ $1.
+Your goal equals your current time. ¦ Mục tiêu bằng thành tích hiện tại.
+You need to go #% faster. ¦ Bạn cần bơi nhanh hơn $1%.
+You need to go #% faster in # week(s). ¦ Bạn cần bơi nhanh hơn $1% trong $2 tuần.
+Set a stepping stone at about #. ¦ Nên đặt một mốc trung gian khoảng $1.
+A more realistic mark for this cycle is #. ¦ Mốc vừa sức hơn cho chu kỳ này là $1.
+Last week was too hard (average RPE #), so volume drops 12% this week. ¦ Tuần trước quá nặng (RPE trung bình $1), nên tuần này giảm 12% khối lượng.
+Last week was easy and complete, so volume rises 5% this week. ¦ Tuần trước nhẹ và bạn tập đủ buổi, nên tuần này tăng 5% khối lượng.
+Sessions are already shortened, but # session(s) is still more than you swim now. ¦ Các buổi đã được rút ngắn, nhưng $1 buổi vẫn nhiều hơn mức bạn đang bơi.
+If it feels heavy, drop a session. ¦ Nếu thấy nặng, hãy bớt một buổi.
+Volume is held here so it does not rise too fast from the # km you swim each week now. ¦ Khối lượng được giữ ở mức này để không tăng quá nhanh so với $1 km bạn đang bơi mỗi tuần.
+
+~, # to # ¦ $1, $2 đến $3 tuổi
+Less volume than you swim now ¦ Khối lượng ít hơn mức bạn đang bơi
+Building up from where you are ¦ Tăng dần từ mức hiện tại
+Long stroke, maybe too much glide ¦ Quạt tay dài, có thể lướt quá nhiều
+Bodyweight pull-ups ¦ Kéo xà bằng trọng lượng cơ thể
+Improving fast ¦ Đang tiến bộ nhanh
+Steady progress ¦ Tiến bộ đều
+Plateau ¦ Chững lại
+Times are getting slower ¦ Thành tích đang chậm đi
+No clear trend yet ¦ Chưa rõ đà tiến bộ
+Not enough progress data ¦ Chưa đủ dữ liệu tiến bộ
+Goal is ahead of your trend ¦ Mục tiêu cao hơn đà tiến bộ
+Endurance type ¦ Thiên về sức bền
+Speed type ¦ Thiên về tốc độ
+Balanced speed and endurance ¦ Tốc độ và sức bền cân bằng
+Speed or endurance ¦ Tốc độ hay sức bền
+Stroke still short ¦ Quạt tay còn ngắn
+Stroke length fits your body ¦ Độ dài quạt tay hợp với vóc dáng
+Your stroke count range ¦ Khoảng số quạt tay của bạn
+Build basic pulling strength ¦ Xây sức kéo cơ bản
+Strong enough to add weight ¦ Đủ khỏe để đeo thêm tạ
+Kept under the limit for your age ¦ Giữ dưới giới hạn theo tuổi
+You are #. ¦ Bạn $1 tuổi.
+You swim about # km a week. ¦ Bạn đang bơi khoảng $1 km mỗi tuần.
+With an arm span of # cm, the reference range is # to # strokes per 25 m. ¦ Với sải tay $1 cm, khoảng tham khảo là $2 đến $3 quạt tay mỗi 25 m.
+With a height of # cm, the reference range is # to # strokes per 25 m. ¦ Với chiều cao $1 cm, khoảng tham khảo là $2 đến $3 quạt tay mỗi 25 m.
+With an arm span of # cm, the reference range is # to # cycles per 25 m. ¦ Với sải tay $1 cm, khoảng tham khảo là $2 đến $3 chu kỳ tay mỗi 25 m.
+With a height of # cm, the reference range is # to # cycles per 25 m. ¦ Với chiều cao $1 cm, khoảng tham khảo là $2 đến $3 chu kỳ tay mỗi 25 m.
+You take #. ¦ Bạn đang quạt $1.
+Your pull-up max: #. ¦ Kéo xà tối đa: $1 lần.
+#% faster in # weeks. ¦ Nhanh hơn $1% trong $2 tuần.
+#% slower in # weeks. ¦ Chậm hơn $1% trong $2 tuần.
+Only #% change in # weeks. ¦ Chỉ thay đổi $1% trong $2 tuần.
+#% change in # weeks, within normal variation. ¦ Thay đổi $1% trong $2 tuần, nằm trong dao động bình thường.
+Results so far: #. ¦ Số thành tích đã có: $1.
+Results so far: #, over # week(s). ¦ Số thành tích đã có: $1, trong $2 tuần.
+Your trend suggests about # on race day; your goal is #. ¦ Theo đà này, ngày thi bạn bơi khoảng $1; mục tiêu là $2.
+You hold speed well. ¦ Bạn giữ tốc độ tốt.
+What is missing is raw 50 m speed. ¦ Bạn còn thiếu tốc độ thuần ở 50 m.
+Your 50 m suggests a # m of about #, faster than your current time. ¦ Theo thành tích 50 m, bạn có thể bơi $1 m khoảng $2, nhanh hơn hiện tại.
+At # kg with # pull-ups, your estimated max pull is about # kg including bodyweight. ¦ Nặng $1 kg và kéo xà $2 lần, sức kéo tối đa ước tính khoảng $3 kg, gồm cả trọng lượng cơ thể.
+The ratio between your 50 m and # m is close to the reference. ¦ Tỷ lệ giữa 50 m và $1 m của bạn gần mức tham khảo.
+Your 50 m time does not fit your time for # m. ¦ Thành tích 50 m không khớp với thành tích $1 m.
+You chose more than this site allows for your group. ¦ Bạn chọn nhiều hơn mức trang cho phép ở nhóm tuổi này.
+The days and minutes you chose only allow about # km. ¦ Số ngày và số phút bạn chọn chỉ đủ cho khoảng $1 km.
+To keep your current volume, add days or minutes. ¦ Muốn giữ khối lượng hiện tại, hãy thêm ngày hoặc thêm phút.
+Technique sets switch to raising stroke rate without losing much length. ¦ Bài kỹ thuật chuyển sang tăng tần số quạt tay mà không rút ngắn quạt tay nhiều.
+Each set is about 60% of your max reps and goes up when you retest. ¦ Mỗi hiệp khoảng 60% số lần tối đa, tăng lên khi bạn thử lại.
+Your current training works, so volume holds and does not rise automatically. ¦ Cách tập hiện tại đang hiệu quả, nên khối lượng được giữ nguyên, không tự tăng.
+Load rises at the standard rate. ¦ Tải tăng theo mức chuẩn.
+A new stimulus: 25% more race pace reps and 8% less total volume. ¦ Đổi kích thích: thêm 25% số lượt ở tốc độ thi đấu, bớt 8% tổng khối lượng.
+Volume drops 15%, with an easy week every three weeks. ¦ Khối lượng giảm 15%, cứ ba tuần có một tuần nhẹ.
+Check your sleep and food. ¦ Hãy xem lại giấc ngủ và ăn uống.
+If it lasts or you feel worn out, see a doctor. ¦ Nếu kéo dài hoặc thấy kiệt sức, hãy đi khám.
+Keeps the standard plan. ¦ Giữ giáo án chuẩn.
+Keep logging results. ¦ Hãy tiếp tục ghi thành tích.
+Needs at least 3 results in the same event, spread over 8 weeks. ¦ Cần ít nhất 3 thành tích ở cùng cự ly, trải trên 8 tuần.
+Training pace at the end of the cycle is set to #, so race pace sets stay doable. ¦ Tốc độ tập cuối chu kỳ đặt ở $1, để bài tốc độ thi đấu vẫn làm được.
+The plan keeps the focus you chose. ¦ Giáo án giữ trọng tâm bạn đã chọn.
+Adds drills for a longer stroke. ¦ Thêm bài bổ trợ để quạt tay dài hơn.
+Technique sets work on lowering your stroke count. ¦ Bài kỹ thuật tập trung giảm số quạt tay.
+Pulling work uses a band or slow lowering instead of heavy weight. ¦ Bài kéo dùng dây hỗ trợ hoặc hạ người chậm thay cho tạ nặng.
+Count your strokes over 25 m at race pace and add it to your profile so the plan can pick drills. ¦ Đếm số quạt tay trong 25 m ở tốc độ thi đấu rồi nhập vào hồ sơ, giáo án sẽ chọn bài bổ trợ phù hợp.
+Volume grows at most 10% a week, so the first # weeks are shorter than the minutes you chose. ¦ Khối lượng tăng tối đa 10% mỗi tuần, nên $1 tuần đầu ngắn hơn số phút bạn chọn.
+Volume grows at most 10% a week, so week one is shorter than the minutes you chose. ¦ Khối lượng tăng tối đa 10% mỗi tuần, nên tuần đầu ngắn hơn số phút bạn chọn.
+It is still a lot of sessions. ¦ Số buổi vẫn nhiều.
+One swim day fewer would fit better. ¦ Bớt một ngày bơi sẽ hợp hơn.
+Hold your stroke count and raise speed gradually. ¦ Giữ số quạt tay và tăng tốc độ dần.
+Weighted pull-ups with about # kg in the build phase and # kg in the specific phase. ¦ Kéo xà đeo thêm khoảng $1 kg ở giai đoạn phát triển và $2 kg ở giai đoạn chuyên biệt.
+In the base and build phases, every other week gets an extra max speed session. ¦ Ở giai đoạn nền tảng và phát triển, cứ hai tuần thêm một buổi tốc độ tối đa.
+In the base and build phases, every other week gets an extra threshold session to help you hold speed longer. ¦ Ở giai đoạn nền tảng và phát triển, cứ hai tuần thêm một buổi ngưỡng để bạn giữ tốc độ lâu hơn.
+A threshold session can be added once you swim at least 3 times a week. ¦ Khi bơi từ 3 buổi mỗi tuần, bạn có thể thêm một buổi ngưỡng.
+Your week already has a threshold session, so the plan keeps both that and the max speed session. ¦ Tuần của bạn đã có một buổi ngưỡng, nên giáo án giữ cả buổi đó và buổi tốc độ tối đa.
+Keeps the standard session mix. ¦ Giữ tỷ lệ các loại buổi như chuẩn.
+This number is not used yet. ¦ Số này chưa được dùng.
+Check the time. ¦ Hãy kiểm tra lại thời gian.
+The plan stops at ~. ¦ Giáo án dừng ở mức $1.
+# swims a week ¦ $1 buổi bơi mỗi tuần
+# minutes a session ¦ $1 phút mỗi buổi
+# dryland sessions a week ¦ $1 buổi tập trên cạn mỗi tuần
+
+Threshold ¦ Ngưỡng
+Race pace ¦ Tốc độ thi đấu
+Time trial ¦ Bài đo CSS
+Race primer ¦ Kích hoạt trước thi
+Aerobic endurance ¦ Sức bền ưa khí
+Warm-up ¦ Khởi động
+Cool-down ¦ Thả lỏng
+Preparation ¦ Chuẩn bị
+CSS test ¦ Bài đo CSS
+Primer ¦ Kích hoạt
+Kick ¦ Bài chân
+Pull ¦ Bài tay
+Aerobic swim ¦ Bơi ưa khí
+Starts, turns, underwaters ¦ Xuất phát, quay vòng, dưới nước
+Technique: ~ ¦ Kỹ thuật: $1
+Main set: ~ ¦ Bài chính: $1
+stroke rate ¦ tần số quạt tay
+stroke efficiency ¦ hiệu quả quạt tay
+max speed ¦ tốc độ tối đa
+CSS threshold ¦ ngưỡng CSS
+aerobic endurance ¦ sức bền ưa khí
+race pace for # m ¦ tốc độ thi đấu $1 m
+50 m race pace ¦ tốc độ thi đấu 50 m
+broken race swims ¦ cự ly thi chia đoạn
+red, holding threshold ¦ màu đỏ, giữ ngưỡng
+red, blue, purple rainbow ¦ cầu vồng đỏ, xanh, tím
+fatigue first, then hold race pace ¦ làm mỏi trước, rồi giữ tốc độ thi đấu
+descending threshold ¦ ngưỡng, nhanh dần
+25 m sprints, near-full recovery ¦ nước rút 25 m, nghỉ gần như hồi phục hẳn
+lactate tolerance, 100 fast, 100 easy ¦ chịu lactate, 100 nhanh, 100 nhẹ
+many short reps instead of long swims ¦ nhiều lượt ngắn thay cho bơi dài
+speed endurance rounds ¦ các vòng sức bền tốc độ
+threshold and VO2 max blocks ¦ các khối ngưỡng và VO2 max
+quality sprints, low volume ¦ nước rút chất lượng, ít mét
+
+Relaxed freestyle, steady breathing ¦ Tự do thả lỏng, thở đều
+Odds freestyle, evens @ ¦ Lượt lẻ tự do, lượt chẵn $1
+~, build speed within each rep ¦ $1, tăng tốc dần trong mỗi lượt
+25 m ~, 25 m @ keeping the feel ¦ 25 m $1, rồi 25 m $2, giữ nguyên cảm giác nước
+~, 25 m strong, 25 m easy ¦ $1, 25 m mạnh, 25 m nhẹ
+Breaststroke kick ¦ Đạp chân ếch
+Dolphin kick ¦ Đập chân cá heo
+Backstroke kick ¦ Đập chân ngửa
+Freestyle kick ¦ Đập chân tự do
+Red: freestyle at CSS ¦ Đỏ: tự do ở tốc độ CSS
+Blue: above threshold ¦ Xanh: trên ngưỡng
+Purple: race pace ¦ Tím: tốc độ thi đấu
+Easy swim, any stroke ¦ Bơi nhẹ, kiểu nào cũng được
+@, in groups of 4: raise your stroke rate a little each rep ¦ $1, mỗi nhóm 4 lượt: tăng dần tần số quạt tay qua từng lượt
+@ at race pace ¦ $1 ở tốc độ thi đấu
+@ at race pace for # m ¦ $1 ở tốc độ thi đấu của $2 m
+@ at race pace, long rest ¦ $1 ở tốc độ thi đấu, nghỉ dài
+@ at # m pace ¦ $1 ở tốc độ của cự ly $2 m
+Freestyle, easy and long ¦ Tự do, nhẹ và quạt tay dài
+Freestyle, 25 m fast, 25 m easy ¦ Tự do, 25 m nhanh, 25 m nhẹ
+Freestyle all out, push start ¦ Tự do hết sức, đạp thành xuất phát
+Freestyle all out ¦ Tự do hết sức
+Freestyle, fast and even, about 90% effort ¦ Tự do, nhanh và đều, khoảng 90% sức
+Very easy, then rest until fully recovered ¦ Bơi thật nhẹ, rồi nghỉ đến khi hồi phục hẳn
+Freestyle, keep high elbows ¦ Tự do, giữ khuỷu tay cao
+Freestyle with pull buoy, keep high elbows ¦ Tự do kẹp phao, giữ khuỷu tay cao
+Freestyle, small paddles on even reps ¦ Tự do, lượt chẵn mang bàn quạt tay nhỏ
+Freestyle with pull buoy, small paddles on even reps ¦ Tự do kẹp phao, lượt chẵn mang thêm bàn quạt tay nhỏ
+@, broken # m ¦ $1, chia đoạn cự ly $2 m
+Very easy swim between rounds ¦ Bơi thật nhẹ giữa các vòng
+Very easy swim ¦ Bơi thật nhẹ
+Recovery, very easy ¦ Hồi phục, thật nhẹ
+Freestyle, even pace on every rep ¦ Tự do, mọi lượt đều nhau
+@, same stroke count every length ¦ $1, số quạt tay bằng nhau ở mọi chiều bể
+@, one stroke fewer every two reps ¦ $1, cứ hai lượt bớt một quạt tay
+@, hold your stroke count and descend in groups of 4 ¦ $1, giữ số quạt tay, mỗi nhóm 4 lượt bơi nhanh dần
+Freestyle, descend reps 1 to 3, then hold ¦ Tự do, lượt 1 đến 3 nhanh dần, rồi giữ
+Start and breakout, crisp ¦ Xuất phát và trồi lên, dứt khoát
+Push and breakout, crisp ¦ Đạp thành và trồi lên, dứt khoát
+Start, breakout and sprint ¦ Xuất phát, trồi lên và nước rút
+@ from a start or push, max effort ¦ $1, xuất phát từ bục hoặc đạp thành, hết sức
+@ from a push, fast, about 90% effort ¦ $1, đạp thành xuất phát, nhanh, khoảng 90% sức
+@ fast, about 90% effort ¦ $1 nhanh, khoảng 90% sức
+@ max effort ¦ $1 hết sức
+~, fins on half the reps ¦ $1, nửa số lượt mang chân vịt
+@ resisted (parachute), max effort ¦ $1 kéo dù cản nước, hết sức
+@ resisted (band), max effort ¦ $1 với dây kháng lực, hết sức
+@ resisted, about 85% effort ¦ $1 có kháng lực, khoảng 85% sức
+@ fast, very short rest ¦ $1 nhanh, nghỉ rất ngắn
+@ fast, from the block if allowed ¦ $1 nhanh, xuất phát từ bục nếu được phép
+@ sprint ¦ $1 nước rút
+@, building from 70% to max ¦ $1, tăng dần từ 70% đến hết sức
+@ from a float, explosive ¦ $1 từ tư thế nổi, bứt tốc
+First # m: ~; last 25 m very easy to the wall ¦ $1 m đầu: $2; 25 m cuối bơi thật nhẹ vào thành
+~ at the start of each rep, the rest easy ¦ $1 ở đầu mỗi lượt, phần còn lại bơi nhẹ
+~ at the start of each 25 m, the rest easy ¦ $1 ở đầu mỗi 25 m, phần còn lại bơi nhẹ
+~ at the 50 m wall, the rest easy ¦ $1 ở thành 50 m, phần còn lại bơi nhẹ
+~, fast only around the wall ¦ $1, chỉ nhanh ở đoạn quanh thành
+~: # s on, # s off ¦ $1: tập $2 s, nghỉ $3 s
+Freestyle, with 25 m of each 100 m @ ¦ Tự do, mỗi 100 m có 25 m $1
+Freestyle, breathing to both sides ¦ Tự do, thở cả hai bên
+Freestyle, long stroke, tidy rhythm ¦ Tự do, quạt tay dài, nhịp gọn
+100 m @ at the fastest pace you can hold, then 100 m very easy ¦ 100 m $1 nhanh nhất mà bạn giữ được, rồi 100 m thật nhẹ
+Fast kick ¦ Chân nhanh
+Freestyle at threshold ¦ Tự do ở ngưỡng
+Freestyle near VO2 max ¦ Tự do gần VO2 max
+Catch early and cut the dead glide. ¦ Ôm nước sớm, bớt đoạn lướt mất đà.
+Add no more than 1 or 2 strokes per 25 m. ¦ Chỉ thêm tối đa 1 đến 2 quạt tay mỗi 25 m.
+Your range: # to # strokes per 25 m. ¦ Khoảng của bạn: $1 đến $2 quạt tay mỗi 25 m.
+Your range: # to # cycles per 25 m. ¦ Khoảng của bạn: $1 đến $2 chu kỳ tay mỗi 25 m.
+Your range: # to # strokes per 25 m, counted from the push to the mid-pool mark. ¦ Khoảng của bạn: $1 đến $2 quạt tay mỗi 25 m, đếm từ lúc đạp thành đến mốc giữa bể.
+Your range: # to # cycles per 25 m, counted from the push to the mid-pool mark. ¦ Khoảng của bạn: $1 đến $2 chu kỳ tay mỗi 25 m, đếm từ lúc đạp thành đến mốc giữa bể.
+Miss the target once: skip the next rep to rest, then continue. ¦ Trượt đích một lần: bỏ lượt kế để nghỉ, rồi tập tiếp.
+Third miss: stop the set. ¦ Trượt lần thứ ba: dừng bài.
+Write down the time. ¦ Ghi lại thời gian.
+Pace it evenly and do not go out too fast in the first 100 m. ¦ Chia sức đều, đừng bơi quá nhanh ở 100 m đầu.
+Enter both results in Progress to update all your paces. ¦ Nhập cả hai kết quả vào mục Tiến độ để cập nhật mọi tốc độ tập.
+Add up the two parts and compare with the target #. ¦ Cộng thời gian hai đoạn rồi so với đích $1.
+Add up the four parts and compare with the target #. ¦ Cộng thời gian bốn đoạn rồi so với đích $1.
+The last rep should be no more than 2 s per 100 m slower than the first. ¦ Lượt cuối không chậm hơn lượt đầu quá 2 s mỗi 100 m.
+Only the 15 m counts. ¦ Chỉ tính 15 m đó.
+Swim back easy to the start. ¦ Bơi nhẹ về chỗ xuất phát.
+Time every rep. ¦ Bấm giờ từng lượt.
+Stop when you are 5% slower than your best. ¦ Dừng khi chậm hơn lượt tốt nhất 5%.
+Keep your stroke length when tired. ¦ Giữ độ dài quạt tay khi đã mệt.
+Go easier than feels like training. ¦ Bơi nhẹ hơn mức bạn nghĩ là đang tập.
+Second half equal to or faster than the first. ¦ Nửa sau bằng hoặc nhanh hơn nửa đầu.
+Stop the set if you miss the target by 0.5 s twice in a row. ¦ Dừng bài nếu hai lượt liền chậm hơn đích 0.5 s.
+Rep 1 about 6 s slower than target, rep 3 on target, then hold. ¦ Lượt 1 chậm hơn đích khoảng 6 s, lượt 3 đúng đích, rồi giữ.
+Log seconds plus strokes (SWOLF). ¦ Ghi tổng số giây và số quạt tay (SWOLF).
+The goal is to lower that total. ¦ Mục tiêu là giảm tổng này.
+Time the fast 100s. ¦ Bấm giờ các lượt 100 nhanh.
+Stop when you fade by more than 3%. ¦ Dừng khi chậm đi quá 3%.
+If the second rep is slower, end the session. ¦ Nếu lượt thứ hai chậm hơn, kết thúc buổi tập.
+Keep your technique. ¦ Giữ đúng kỹ thuật.
+If your stroke breaks down, reduce the resistance. ¦ Nếu động tác bị vỡ, hãy giảm lực cản.
+
+~ per side ¦ $1 mỗi bên
+Band external rotation ¦ Xoay ngoài vai với dây
+Light, elbow at your side ¦ Nhẹ, khuỷu tay ép sát hông
+Light, pain free ¦ Nhẹ, không gây đau
+Prone Y-T-W raises ¦ Nằm sấp nâng tay chữ Y, T, W
+Shoulder blades down and back ¦ Kéo bả vai xuống và ra sau
+Band pull-aparts at chest height ¦ Kéo dãn dây ngang ngực
+Squeeze the shoulder blades ¦ Siết hai bả vai
+Leg press or box squat ¦ Đạp đùi hoặc squat ngồi ghế
+Sit to stand from a chair ¦ Đứng lên ngồi xuống với ghế
+Lat pulldown ¦ Kéo xô
+Band row ¦ Chèo dây
+Machine chest press ¦ Đẩy ngực với máy
+Wall push-ups ¦ Chống đẩy vào tường
+Single-leg stand next to a wall ¦ Đứng một chân cạnh tường
+Keep a hand ready to hold on ¦ Luôn sẵn một tay để vịn
+Dead bug ¦ Dead bug (nằm ngửa duỗi tay chân đối bên)
+Lower back pressed to the floor ¦ Ép lưng dưới xuống sàn
+Moderate, 3 reps in reserve, do not hold your breath ¦ Vừa sức, còn dư 3 lần, không nín thở
+60-70% 1RM, stop with 3 reps in reserve ¦ 60-70% 1RM, dừng khi còn dư 3 lần
+70-75% 1RM, 2 to 3 reps in reserve ¦ 70-75% 1RM, còn dư 2 đến 3 lần
+75-80% 1RM, 2 reps in reserve ¦ 75-80% 1RM, còn dư 2 lần
+80-85% 1RM, 2 reps in reserve ¦ 80-85% 1RM, còn dư 2 lần
+85-90% 1RM, lift as fast as you can ¦ 85-90% 1RM, nâng nhanh hết mức có thể
+Moderate weight, very fast, no fatigue ¦ Tạ vừa, thật nhanh, không để mỏi
+Fast, no fatigue ¦ Nhanh, không để mỏi
+Lower slowly, 3 s ¦ Hạ chậm trong 3 s
+Harder variation, fast on the way up ¦ Biến thể khó hơn, nâng lên nhanh
+Seated row, neutral grip ¦ Chèo cáp ngồi, nắm trung tính
+Pull-ups or lat pulldown ¦ Kéo xà hoặc kéo xô
+Pull-ups or band swim pulls ¦ Kéo xà hoặc kéo dây mô phỏng quạt tay
+Pull-ups ¦ Kéo xà
+Weighted pull-ups, # kg ¦ Kéo xà đeo tạ, $1 kg
+Band-assisted pull-ups ¦ Kéo xà có dây trợ lực
+Pick a band that leaves 2 reps in reserve ¦ Chọn dây sao cho còn dư 2 lần
+Bodyweight, a few reps in reserve ¦ Trọng lượng cơ thể, còn dư vài lần
+2 reps in reserve; drop weight if form breaks ¦ Còn dư 2 lần; bớt tạ nếu sai động tác
+Squat ¦ Squat
+Bench press ¦ Đẩy ngực nằm
+Romanian deadlift ¦ Romanian deadlift
+Flat back, hinge at the hips ¦ Lưng thẳng, gập ở hông
+Single-leg box squat ¦ Squat một chân xuống ghế
+Push-ups ¦ Chống đẩy
+Low box jumps ¦ Nhảy bục thấp
+Step down, do not jump down; skip if your knees hurt ¦ Bước xuống, không nhảy xuống; bỏ qua nếu đau gối
+Jumps (box or broad) ¦ Nhảy (lên bục hoặc bật xa)
+Rest 90 s, land softly ¦ Nghỉ 90 s, tiếp đất êm
+Plank, then hollow hold ¦ Plank, rồi giữ thân thuyền
+Rest 20 s, keep hips low ¦ Nghỉ 20 s, giữ hông thấp
+
+Front scull ¦ Gạt nước phía trước
+Lie face down, arms forward, elbows high, fingers pointing down. Sweep the forearms out and in with a light kick. ¦ Nằm sấp, tay đưa trước, khuỷu cao, ngón tay chỉ xuống. Gạt cẳng tay ra vào, chân đập nhẹ.
+Steady water pressure on your palms and forearms. ¦ Lòng bàn tay và cẳng tay luôn thấy sức nước.
+Closed fist ¦ Bơi nắm tay
+Swim normal freestyle with closed fists. Open your hands for the second half of each 50 m. ¦ Bơi tự do bình thường với hai nắm tay. Mở bàn tay ở nửa sau của mỗi 50 m.
+The forearm is the paddle. The water feels much thicker once you open your hands. ¦ Cẳng tay làm mái chèo. Khi mở bàn tay, nước đặc hơn hẳn.
+Long dog paddle ¦ Bơi chó tay dài
+Pull as in freestyle but recover under the water. Reach fully before you bend the elbow. ¦ Quạt như tự do nhưng đưa tay về trước dưới nước. Vươn hết tay rồi mới gập khuỷu.
+Fingers tip down first while the elbow stays high and still. ¦ Ngón tay chúc xuống trước, khuỷu giữ cao và yên.
+Hinge drill ¦ Gập khuỷu ba nhịp
+Like catch-up, split into three beats: reach long, hinge the elbow, pull through. Pause very briefly between beats. ¦ Như bơi đuổi tay, chia ba nhịp: vươn dài, gập khuỷu, quạt hết. Dừng thật ngắn giữa các nhịp.
+The forearm is vertical before the shoulder starts to pull. ¦ Cẳng tay dựng đứng trước khi vai bắt đầu kéo.
+Catch-up ¦ Bơi đuổi tay
+Keep one arm straight out front until the other finishes a full stroke, then switch. ¦ Giữ một tay duỗi thẳng phía trước đến khi tay kia quạt xong một vòng, rồi đổi.
+Your body stays long and the pull is never rushed. ¦ Thân luôn dài, tay không quạt vội.
+Side kick ¦ Đập chân nằm nghiêng
+Lie on your side, lower arm extended, face down. Turn your chin slightly to breathe, then look down again. ¦ Nằm nghiêng, tay dưới duỗi thẳng, mặt úp xuống. Xoay nhẹ cằm để thở, rồi nhìn xuống lại.
+Hips near the surface, head and spine in one line. ¦ Hông sát mặt nước, đầu và cột sống thẳng hàng.
+6-kick switch ¦ 6 nhịp chân đổi bên
+Kick six beats on your side, take one stroke and roll to the other side. Repeat. ¦ Nằm nghiêng đập chân sáu nhịp, quạt một tay và xoay sang bên kia. Lặp lại.
+The roll starts from the hips, not the shoulders. ¦ Xoay thân bắt đầu từ hông, không phải từ vai.
+One-arm free ¦ Tự do một tay
+Hold one arm at your hip, swim with the other and breathe toward the stroking arm. Switch every 25 m. ¦ Một tay áp hông, bơi bằng tay kia và thở về phía tay đang quạt. Đổi tay sau mỗi 25 m.
+A full roll on the resting side too. ¦ Bên tay nghỉ cũng xoay thân đủ.
+Finger trail ¦ Lướt ngón tay trên mặt nước
+As the arm recovers, let your fingertips skim the surface close to your body. ¦ Khi vung tay về trước, để đầu ngón tay lướt trên mặt nước, sát thân.
+High elbow, loose hand, entry in line with the shoulder. ¦ Khuỷu cao, bàn tay thả lỏng, vào nước thẳng hàng với vai.
+Free with dolphin kick ¦ Tự do với chân cá heo
+Swim freestyle arms with one dolphin kick at each hand entry. ¦ Tay bơi tự do, mỗi lần tay vào nước đập một nhịp chân cá heo.
+Quick stroke rate and an early catch. ¦ Tần số quạt tay nhanh, ôm nước sớm.
+Vertical kick ¦ Đập chân tư thế đứng
+Stay upright in deep water with arms crossed. Kick small and fast for 20 seconds, rest 20 seconds. Have someone next to you. ¦ Đứng thẳng ở chỗ nước sâu, khoanh tay. Đập chân nhỏ và nhanh 20 giây, nghỉ 20 giây. Phải có người ở cạnh.
+Power from the hips, loose ankles, equal effort both ways. ¦ Lực từ hông, cổ chân mềm, hai chiều đập đều nhau.
+Breath pattern 3-5-3 ¦ Nhịp thở 3-5-3
+Breathe every 3 strokes, then 5, then 3 within a 50 m rep. Exhale steadily under water and breathe whenever you need air. ¦ Trong mỗi lượt 50 m, thở sau 3 quạt tay, rồi 5, rồi 3. Thở ra đều dưới nước, thiếu hơi thì cứ thở.
+One goggle lens stays in the water as you breathe. ¦ Khi thở, một mắt kính vẫn nằm dưới nước.
+Cup on head ¦ Đặt cốc trên trán
+Balance a half-full cup on your forehead and kick on your back. Every six kicks roll the shoulders a quarter turn, then add the arms. ¦ Đặt cốc nước lưng nửa trên trán, nằm ngửa đập chân. Cứ sáu nhịp chân xoay vai một phần tư vòng, sau đó thêm tay.
+The head stays still while the shoulders roll around it. ¦ Đầu giữ yên, chỉ vai xoay.
+12-kick switch ¦ 12 nhịp chân đổi bên
+Lie on your side with your face out of the water. Kick 12 beats, then pull with one arm to roll to the other side. ¦ Nằm nghiêng, mặt trên mặt nước. Đập chân 12 nhịp, rồi quạt một tay để xoay sang bên kia.
+As long as you can be, with a tight core. ¦ Người vươn dài hết mức, siết bụng.
+Two-step recovery ¦ Vung tay hai nhịp
+Stop with the arm vertical, count to five, lower it, then complete the recovery and entry. ¦ Dừng khi tay thẳng đứng, đếm đến năm, hạ xuống, rồi vung hết tay và vào nước.
+Little finger enters first, arm straight from the shoulder. ¦ Ngón út vào nước trước, tay thẳng từ vai.
+11 and 1 entry ¦ Vào nước ở vị trí 11 giờ và 1 giờ
+Swim easy backstroke and place each hand wider than the shoulder, at 11 and 1 on a clock face. ¦ Bơi ngửa nhẹ, đặt mỗi tay rộng hơn vai, ở vị trí 11 giờ và 1 giờ trên mặt đồng hồ.
+If it feels too wide, it is usually right. ¦ Thấy quá rộng thì thường là đúng.
+Single-arm back ¦ Ngửa một tay
+One arm at your side, swim with the other. The resting shoulder clears the water before the other hand catches. ¦ Một tay áp thân, bơi bằng tay kia. Vai bên nghỉ nhô khỏi mặt nước trước khi tay kia ôm nước.
+Hips and shoulders roll together. ¦ Hông và vai xoay cùng lúc.
+Streamline back kick ¦ Đập chân ngửa, tay duỗi thẳng
+Arms in streamline behind your head, kick on your back. Knees stay under the surface. ¦ Hai tay chồng nhau duỗi thẳng qua đầu, nằm ngửa đập chân. Gối không nhô khỏi mặt nước.
+Toes make the surface boil and hips stay high. ¦ Mũi chân làm nước sủi lên, hông giữ cao.
+Windshield wiper ¦ Gạt cẳng tay
+Lie face down, elbows near the surface, wrists below elbows. Sweep the forearms outward, then let them return. ¦ Nằm sấp, khuỷu gần mặt nước, cổ tay thấp hơn khuỷu. Gạt cẳng tay ra ngoài rồi để tay tự về.
+Elbows stay still and only the forearms work. ¦ Khuỷu giữ yên, chỉ cẳng tay làm việc.
+Glide and rock ¦ Lướt và nhịp thân
+Practice the glide position and the breathing position, spending twice as long in the glide. ¦ Tập luân phiên tư thế lướt và tư thế thở, giữ tư thế lướt lâu gấp đôi.
+Hips move forward toward the hands and the body is straight as you kick. ¦ Hông đưa về phía tay, thân thẳng khi đạp chân.
+Breast kick on back ¦ Đạp chân ếch nằm ngửa
+Lie on your back, knees shoulder-width apart. Bring your heels to your hands, then sweep the legs together. ¦ Nằm ngửa, gối rộng bằng vai. Kéo gót về chạm tay, rồi đạp vòng và khép chân.
+Knees stay inside the feet and under the water. ¦ Gối hẹp hơn bàn chân và luôn dưới nước.
+Fist breaststroke ¦ Ếch nắm tay
+Swim breaststroke with closed fists, elbows high through the outsweep. ¦ Bơi ếch với hai nắm tay, giữ khuỷu cao khi tách tay ra.
+Pressure on the forearms, and the hands never pull past the shoulders. ¦ Cẳng tay thấy sức nước, tay không quạt quá vai.
+2 kicks 1 pull ¦ 2 chân 1 tay
+One arm cycle, two kicks. Stay straight under the surface for the second kick. ¦ Một chu kỳ tay, hai lần đạp chân. Ở lần đạp thứ hai, giữ người thẳng dưới mặt nước.
+Finish the kick before the hands separate. ¦ Đạp chân xong rồi mới tách tay.
+Pullout ¦ Quạt dài dưới nước
+Push off, glide, pull down to your thighs with one dolphin kick, recover the hands close to your body, kick and surface. ¦ Đạp thành, lướt, quạt tay xuống đùi kèm một nhịp chân cá heo, đưa tay về trước sát thân, đạp chân và trồi lên.
+You surface while you still have speed. ¦ Trồi lên khi vẫn còn tốc độ.
+Surface dolphin kick ¦ Uốn sóng trên mặt nước
+Arms at your sides, legs together. Undulate from the chest down with nearly straight knees. ¦ Tay áp thân, hai chân khép. Uốn sóng từ ngực xuống, gối gần như thẳng.
+As the chest presses down, the hips rise. ¦ Ngực ấn xuống thì hông nổi lên.
+Single-arm fly ¦ Bướm một tay
+One arm forward, swim with the other, breathe to the front, two kicks per cycle. ¦ Một tay duỗi trước, bơi bằng tay kia, thở phía trước, mỗi chu kỳ hai nhịp chân.
+First kick as the hand enters, second as it leaves. ¦ Nhịp chân đầu khi tay vào nước, nhịp hai khi tay rời nước.
+Two strokes with the right arm, two with the left, two with both. ¦ Hai lần tay phải, hai lần tay trái, hai lần cả hai tay.
+The rhythm does not change when you go to both arms. ¦ Chuyển sang hai tay mà nhịp không đổi.
+4 kicks 1 pull ¦ 4 chân 1 tay
+Four kicks with arms extended, then one full arm cycle. ¦ Bốn nhịp chân khi tay duỗi trước, rồi một chu kỳ tay đầy đủ.
+A full second kick as you push the water back. ¦ Nhịp chân thứ hai đủ lực khi tay đẩy nước ra sau.
+Pause on entry ¦ Dừng nhịp khi vào nước
+Pause for a beat after the hands enter, let the chest slide forward, then catch. ¦ Tay vào nước thì dừng một nhịp, để ngực trượt tới trước, rồi mới ôm nước.
+You slide forward, not down. ¦ Người trượt tới trước, không chúi xuống.
+Variable entry ¦ Đổi độ rộng khi vào nước
+Try entries with the hands 50 cm apart, then 25 cm, then touching. ¦ Thử vào nước với hai tay cách nhau 50 cm, rồi 25 cm, rồi chạm nhau.
+Pick the width that gives the quickest catch. ¦ Chọn độ rộng giúp ôm nước nhanh nhất.
+Streamline push ¦ Đạp thành lướt nước
+One hand over the other, upper arms against your ears, chin tucked. Push off, glide and start stroking only once you surface. ¦ Hai bàn tay chồng lên nhau, bắp tay ép sát tai, thu cằm. Đạp thành, lướt, chỉ quạt tay khi đã trồi lên.
+No bubbles around your head and shoulders. ¦ Không có bọt quanh đầu và vai.
+Underwater dolphin ¦ Đập chân cá heo dưới nước
+After the push, take 4 to 6 small fast kicks and surface. Never strain to hold your breath, and always have someone watching. ¦ Sau khi đạp thành, đập 4 đến 6 nhịp nhỏ và nhanh rồi trồi lên. Không cố nín thở, và luôn có người trông.
+Equal force on the up-kick and the down-kick. ¦ Lực đập lên và đập xuống bằng nhau.
+Fast turns ¦ Quay vòng nhanh
+Swim into the wall from 7 to 10 m out at race pace, turn, surface and swim another 5 m. ¦ Bơi vào thành từ 7 đến 10 m ở tốc độ thi đấu, quay vòng, trồi lên và bơi thêm 5 m.
+No breath on the last stroke in or the first stroke out. ¦ Không thở ở quạt tay cuối trước khi vào thành và quạt tay đầu sau khi ra.
+
+Dropped elbow, slipping catch ¦ Khuỷu thấp, ôm nước bị trượt
+Sinking legs and hips ¦ Chân và hông chìm
+Too little or uneven roll ¦ Xoay thân ít hoặc lệch bên
+Hand crosses over at entry ¦ Tay vào nước chéo qua trục thân
+Head lifts to breathe ¦ Ngẩng đầu để thở
+Short, rushed stroke ¦ Quạt tay ngắn, vội
+Slow rate, long glide ¦ Tần số chậm, lướt quá lâu
+Weak or costly kick ¦ Chân yếu hoặc tốn sức
+Moving head ¦ Đầu lắc
+Hand crosses behind the head ¦ Tay chéo qua sau đầu
+Too little shoulder roll ¦ Xoay vai ít
+Hips sink, sitting in the water ¦ Hông chìm, như ngồi trong nước
+Shallow catch ¦ Ôm nước nông
+Wide knees, weak kick ¦ Gối mở rộng, đạp chân yếu
+Arms and legs overlap, no glide ¦ Tay chân chồng nhịp, không có đoạn lướt
+Pull too wide or past the shoulders ¦ Quạt quá rộng hoặc quá vai
+Weak pullout ¦ Quạt dài dưới nước yếu
+Missing second kick ¦ Thiếu nhịp chân thứ hai
+Diving too deep, too much bounce ¦ Chúi quá sâu, nhấp nhô nhiều
+Lifting high to breathe, hips drop ¦ Nhô cao để thở, hông tụt
+Slow turns ¦ Quay vòng chậm
+Short underwaters ¦ Đoạn dưới nước ngắn
+Rhythm breaks when tired ¦ Vỡ nhịp khi mệt
+
+Coach of Michael Phelps and Léon Marchand, now leading the University of Texas ¦ Huấn luyện viên của Michael Phelps và Léon Marchand, hiện dẫn dắt đội Đại học Texas
+Set the energy systems for the week first, then fit strokes and skills around them. ¦ Xếp hệ năng lượng của cả tuần trước, rồi mới đưa kiểu bơi và kỹ năng vào.
+Control the send-off, because rest decides which system you train: about 10 seconds after 100 m, 20 seconds after 200 to 300 m. ¦ Kiểm soát giờ xuất phát từng lượt, vì thời gian nghỉ quyết định bạn đang tập hệ nào: khoảng 10 giây sau 100 m, 20 giây sau 200 đến 300 m.
+Time your kick sets and progress them just like swimming. ¦ Bấm giờ bài chân và tăng dần như bài bơi.
+Lift after swimming so the pool work stays sharp. ¦ Tập tạ sau khi bơi để buổi bơi giữ được chất lượng.
+10 × 300 m, descending 1 to 3 and then holding; 100 m fast plus 100 m easy every 4 minutes, 4, 8 or 10 times. ¦ 10 × 300 m, lượt 1 đến 3 nhanh dần rồi giữ; 100 m nhanh và 100 m nhẹ, xuất phát mỗi 4 phút, lặp 4, 8 hoặc 10 lần.
+Threshold sessions use descending 300s. Every other week after the base phase, race pace sessions use 3 to 8 rounds of 100 fast, 100 easy. Kick comes right after the main set. ¦ Buổi ngưỡng dùng các lượt 300 m nhanh dần. Sau giai đoạn nền tảng, cứ hai tuần buổi tốc độ thi đấu có 3 đến 8 vòng 100 nhanh, 100 nhẹ. Bài chân đặt ngay sau bài chính.
+The original structure is 9 sessions a week for Olympians, so the volume here is much lower. ¦ Khung gốc là 9 buổi mỗi tuần cho vận động viên Olympic, nên khối lượng ở đây thấp hơn nhiều.
+SwimSpam, notes from a Bowman talk ¦ SwimSpam, ghi chép buổi nói chuyện của Bowman
+OpenLane, 12 Bowman sets ¦ OpenLane, 12 bài của Bowman
+Longtime head coach at the University of Michigan and creator of the color system ¦ Huấn luyện viên trưởng lâu năm của Đại học Michigan, người tạo ra hệ thống màu
+Each color is an intensity: white and pink are aerobic, red is threshold, blue is above threshold, purple is race pace. ¦ Mỗi màu là một cường độ: trắng và hồng là ưa khí, đỏ là ngưỡng, xanh là trên ngưỡng, tím là tốc độ thi đấu.
+Early season is mostly white, pink and red. Blue and purple come in mid-season. ¦ Đầu mùa chủ yếu là trắng, hồng và đỏ. Xanh và tím vào giữa mùa.
+Purple is about 7% faster than red and needs 30 to 90 seconds of rest. ¦ Tím nhanh hơn đỏ khoảng 7% và cần nghỉ 30 đến 90 giây.
+Red rests 15 to 20 seconds, blue 20 to 30, purple 30 or more. A set that mixes colors is called a rainbow. ¦ Đỏ nghỉ 15 đến 20 giây, xanh 20 đến 30, tím từ 30 trở lên. Bài trộn nhiều màu gọi là cầu vồng.
+The base phase uses red only. After that each round is 4 × 100 red, 2 × 100 blue and 1 × 100 purple, with red set to your CSS. ¦ Giai đoạn nền tảng chỉ dùng màu đỏ. Sau đó mỗi vòng gồm 4 × 100 đỏ, 2 × 100 xanh và 1 × 100 tím, đỏ đặt đúng CSS của bạn.
+The source gives no pace for blue. This site sets it 3.5% faster than red, between red and purple. ¦ Nguồn không ghi tốc độ cho màu xanh. Trang này đặt nhanh hơn đỏ 3.5%, nằm giữa đỏ và tím.
+Swim Like A. Fish, the Urbanchek color system ¦ Swim Like A. Fish, hệ thống màu của Urbanchek
+Former head coach at the University of Southern California, author of SprintSalo ¦ Cựu huấn luyện viên trưởng Đại học Nam California, tác giả SprintSalo
+To race fast, do most of your training at race pace. ¦ Muốn thi nhanh, phần lớn buổi tập phải ở tốc độ thi đấu.
+Swap long, slow sets for short, fast ones. ¦ Thay bài dài và chậm bằng bài ngắn và nhanh.
+Build fatigue with 25s first, then try to hold race pace for 75 m. ¦ Làm mỏi bằng các lượt 25 m, rồi cố giữ tốc độ thi đấu trong 75 m.
+25s on 5 to 10 seconds of rest to build fatigue, then 75 m at 200 m race pace. ¦ Các lượt 25 m nghỉ 5 đến 10 giây để làm mỏi, rồi 75 m ở tốc độ thi đấu 200 m.
+Each round is 4 × 25 m fast, then 75 m at your race pace. Endurance sets become many 50s on short rest. ¦ Mỗi vòng gồm 4 × 25 m nhanh, rồi 75 m ở tốc độ thi đấu của bạn. Bài sức bền đổi thành nhiều lượt 50 m nghỉ ngắn.
+The source shows rep counts only in an image, so this site chose the number of rounds. Some principles come from a coach who worked with him. ¦ Nguồn chỉ ghi số lượt trong một tấm ảnh, nên số vòng do trang này chọn. Một số nguyên tắc lấy từ một huấn luyện viên từng làm việc với ông.
+YourSwimLog, a Salo 200 m set ¦ YourSwimLog, một bài 200 m của Salo
+Asphalt Green, Matt Donovan on Salo ¦ Asphalt Green, Matt Donovan nói về Salo
+Coach of Adam Peaty ¦ Huấn luyện viên của Adam Peaty
+Three things make a good breaststroker: kick, timing and power. ¦ Ba điều làm nên người bơi ếch giỏi: đạp chân, phối hợp nhịp và công suất.
+Very short sprints, near-full recovery, many repeats. ¦ Nước rút rất ngắn, nghỉ gần như hồi phục hẳn, lặp nhiều lần.
+Every movement in the water starts from the core. ¦ Mọi chuyển động dưới nước bắt đầu từ thân người.
+40 × 25 m every 60 seconds; and 20 × 100 m in blocks of 4 threshold, 1 recovery, 3 near VO2 max, 2 recovery. ¦ 40 × 25 m, xuất phát mỗi 60 giây; và 20 × 100 m chia khối 4 lượt ngưỡng, 1 hồi phục, 3 gần VO2 max, 2 hồi phục.
+Speed sessions have 10 to 24 × 25 m on 60 seconds or more. Threshold sessions have 1 or 2 blocks of 10 × 100 m. ¦ Buổi tốc độ có 10 đến 24 × 25 m, xuất phát từ 60 giây trở lên. Buổi ngưỡng có 1 hoặc 2 khối 10 × 100 m.
+Peaty was swimming about 50 km a week at the time. Do not try to match all 40 reps. ¦ Lúc đó Peaty bơi khoảng 50 km mỗi tuần. Đừng cố làm đủ 40 lượt.
+Coach of César Cielo and Bruno Fratus ¦ Huấn luyện viên của César Cielo và Bruno Fratus
+Train first-50 speed and back-half speed separately. ¦ Tập riêng tốc độ 50 m đầu và tốc độ nửa sau.
+Mix 100 m race pace with fast kicking in the same round. ¦ Trộn tốc độ thi đấu 100 m với bài chân nhanh trong cùng một vòng.
+A good turn is free speed. ¦ Quay vòng tốt là có thêm tốc độ mà không tốn sức.
+4 rounds: 8 × 25 at 100 pace every 30 seconds, 100 fast kick, 75 fast from the block, 100 easy (yards). ¦ 4 vòng: 8 × 25 ở tốc độ 100, xuất phát mỗi 30 giây, 100 chân nhanh, 75 nhanh từ bục, 100 nhẹ (tính bằng yard).
+1 to 3 rounds with the same structure, in meters. Send-offs adjust to your speed, with no paddles. ¦ 1 đến 3 vòng cùng cấu trúc, tính bằng mét. Giờ xuất phát chỉnh theo tốc độ của bạn, không dùng bàn quạt tay.
+This is a very hard speed endurance set. Once a week at most. ¦ Đây là bài sức bền tốc độ rất nặng. Tối đa một lần mỗi tuần.
+SwimSwam, sprint workouts ¦ SwimSwam, các bài nước rút
+Men's Health UK, 2020 ¦ Men's Health UK, 2020
+Swim England, Mel Marshall ¦ Swim England, Mel Marshall
+Brett Hawke blog ¦ Blog của Brett Hawke
+Coach and swimmer behind the Paris Olympic 50 m freestyle gold ¦ Huấn luyện viên và vận động viên giành huy chương vàng 50 m tự do Olympic Paris
+Sprint technique has to be practiced at sprint speed. ¦ Kỹ thuật nước rút phải tập ở tốc độ nước rút.
+Build strength in the gym, then carry it into the water with resisted swimming. ¦ Xây sức mạnh trong phòng gym, rồi chuyển xuống nước bằng bơi có kháng lực.
+Very little volume, with planned recovery so every session is high quality. ¦ Khối lượng rất ít, hồi phục có kế hoạch để buổi nào cũng đạt chất lượng.
+5 to 6 efforts of 15 to 20 m building from 70% to max, 3 starts, plus resisted 10s. About 2 km a week at most. ¦ 5 đến 6 lượt 15 đến 20 m tăng từ 70% đến hết sức, 3 lần xuất phát, thêm các lượt 10 m có kháng lực. Tối đa khoảng 2 km mỗi tuần.
+Speed sessions follow this pattern. Aerobic fill is removed, and threshold and endurance sessions become technique. Total volume is still far above McEvoy because you need the drills. Add 2 to 3 gym sessions. ¦ Buổi tốc độ theo khung này. Phần ưa khí bổ sung được bỏ, buổi ngưỡng và sức bền đổi thành kỹ thuật. Tổng khối lượng vẫn cao hơn McEvoy nhiều vì bạn cần bài bổ trợ. Hãy thêm 2 đến 3 buổi gym.
+McEvoy had years of aerobic base before he cut volume. It suits the 50 m only, and not beginners. ¦ McEvoy có nhiều năm nền ưa khí trước khi giảm khối lượng. Cách này chỉ hợp với 50 m, không dành cho người mới.
+YourSwimLog, how McEvoy trains ¦ YourSwimLog, cách McEvoy tập
+Swim Smooth, analysis ¦ Swim Smooth, phân tích
+MISCA, 2026 butterfly lecture ¦ MISCA, bài giảng về bơi bướm 2026
+
+CSS: one number sets the whole plan ¦ CSS: một con số cho cả giáo án
+Critical Swim Speed comes from two all-out swims, 200 and 400 m, and serves as your threshold pace. The usual advice is to retest every 4 to 6 weeks. ¦ CSS (Critical Swim Speed, tốc độ bơi tới hạn) tính từ hai lượt bơi hết sức 200 và 400 m, dùng làm tốc độ ngưỡng của bạn. Lời khuyên thường gặp là đo lại sau 4 đến 6 tuần.
+CSS per 100 m = (T400 - T200) / 2. Each easy week includes a retest. ¦ CSS mỗi 100 m = (T400 - T200) / 2. Mỗi tuần nhẹ đều có bài đo lại.
+The five zone limits are a site convention, set as percentages of CSS. When pace and RPE disagree, trust RPE. ¦ Giới hạn của năm vùng là quy ước của trang này, tính theo phần trăm CSS. Khi tốc độ và RPE không khớp, hãy tin RPE.
+How much slow swimming makes you fast ¦ Bơi chậm bao nhiêu thì nhanh lên
+A review of 9 studies found that sprinters mostly train in a polarized or threshold pattern, middle-distance swimmers in a threshold or pyramidal one, and distance swimmers in a pyramidal one. ¦ Một bài tổng quan 9 nghiên cứu cho thấy người bơi ngắn thường tập kiểu phân cực hoặc kiểu ngưỡng, người bơi trung bình theo kiểu ngưỡng hoặc kim tự tháp, người bơi dài theo kiểu kim tự tháp.
+50 to 100 m gets more speed sessions, 200 to 400 m more threshold, 800 to 1500 m more endurance. Most weekly distance is still Z1 and Z2. ¦ Cự ly 50 đến 100 m có nhiều buổi tốc độ hơn, 200 đến 400 m nhiều buổi ngưỡng hơn, 800 đến 1500 m nhiều sức bền hơn. Phần lớn số mét trong tuần vẫn ở Z1 và Z2.
+Most of these studies are observational. A meta-analysis on HIIT favors polarized training for middle distance, so there is no single formula. ¦ Phần lớn là nghiên cứu quan sát. Một phân tích gộp về HIIT lại nghiêng về tập phân cực cho cự ly trung bình, nên không có công thức chung.
+HIIT meta-analysis ¦ Phân tích gộp về HIIT
+Swim at race pace in training ¦ Tập ngay ở tốc độ thi đấu
+seconds of rest between race pace reps ¦ giây nghỉ giữa các lượt ở tốc độ thi đấu
+USRPT uses reps of 15 to 100 m at race pace with about 15 to 25 seconds of rest. In meta-analysis, HIIT in general improves race results. ¦ USRPT dùng các lượt 15 đến 100 m ở tốc độ thi đấu, nghỉ khoảng 15 đến 25 giây. Theo phân tích gộp, HIIT nói chung giúp cải thiện thành tích.
+25 m reps for the 100 m, 50 m for the 200 m, 100 m for distance events. Targets move from your current time to your goal. Three misses end the set. ¦ Lượt 25 m cho cự ly 100 m, 50 m cho 200 m, 100 m cho cự ly dài. Đích chuyển dần từ thành tích hiện tại đến mục tiêu. Trượt ba lần thì dừng bài.
+Evidence for USRPT itself is thin: four studies, all freestyle. Measured lactate was fairly high, so the plan limits it to about one session a week and keeps drills, endurance and dryland. ¦ Bằng chứng riêng cho USRPT còn mỏng: bốn nghiên cứu, đều là tự do. Lactate đo được khá cao, nên giáo án giới hạn khoảng một buổi mỗi tuần và vẫn giữ bài bổ trợ, sức bền và tập trên cạn.
+Lift weights to swim faster ¦ Tập tạ để bơi nhanh hơn
+typical gain from adding strength work ¦ mức cải thiện thường gặp khi tập thêm sức mạnh
+Strength training plus swimming beats swimming alone, with typical gains of about 2 to 2.5%. Programs that worked include 3 sets of 6 at 80 to 90% of max, and resisted sprint swimming. ¦ Tập sức mạnh kèm bơi hiệu quả hơn chỉ bơi, thường cải thiện khoảng 2 đến 2.5%. Các chương trình có kết quả gồm 3 hiệp 6 lần ở 80 đến 90% sức tối đa, và bơi nước rút có kháng lực.
+Base 3 × 10, build 3 × 6, specific 4 × 4, and light and fast in the taper. Beginners do not lift near max. ¦ Nền tảng 3 × 10, phát triển 3 × 6, chuyên biệt 4 × 4, giảm tải thì nhẹ và nhanh. Người mới không nâng gần mức tối đa.
+No method clearly wins. The samples are small and the studies short. ¦ Chưa phương pháp nào vượt trội rõ ràng. Cỡ mẫu nhỏ và thời gian nghiên cứu ngắn.
+Review of 27 studies ¦ Tổng quan 27 nghiên cứu
+Swim less to go faster ¦ Bơi ít lại để nhanh hơn
+volume cut in the two weeks before the race ¦ khối lượng cắt bớt trong hai tuần trước ngày thi
+Meta-analysis supports cutting volume gradually by 41 to 60% over two weeks while keeping intensity and session count. ¦ Phân tích gộp ủng hộ việc giảm dần 41 đến 60% khối lượng trong hai tuần, giữ nguyên cường độ và số buổi.
+Plans of 8 weeks or more taper for two weeks, shorter ones for one. The last session is only a primer. ¦ Giáo án từ 8 tuần giảm tải hai tuần, ngắn hơn thì một tuần. Buổi cuối chỉ để kích hoạt.
+People respond differently. Note how you feel so you can adjust next time. ¦ Mỗi người đáp ứng một khác. Hãy ghi lại cảm giác để lần sau điều chỉnh.
+2023 meta-analysis ¦ Phân tích gộp 2023
+Healthy shoulders before speed ¦ Vai khỏe trước, tốc độ sau
+Prevention programs with up to five dryland shoulder exercises seem to work better. ¦ Chương trình phòng chấn thương có tối đa năm bài vai trên cạn dường như hiệu quả hơn.
+Every dryland session opens with two exercises for the rotator cuff and shoulder blades. Tick shoulder pain and paddles and resistance are removed. ¦ Mỗi buổi tập trên cạn mở đầu bằng hai bài cho chóp xoay và bả vai. Đánh dấu đau vai thì bàn quạt tay và bài kháng lực được bỏ.
+Most studies measured risk factors, not actual injuries. ¦ Phần lớn nghiên cứu đo yếu tố nguy cơ, không đo số ca chấn thương thật.
+What your arm span says about your stroke ¦ Sải tay nói gì về cách bạn quạt tay
+Greater height and arm span go with a longer stroke, and upper-body pulling strength is linked to sprint speed. A review of young swimmers found no clear link between body fat and results. ¦ Chiều cao và sải tay lớn thường đi với quạt tay dài, và sức kéo thân trên có liên quan đến tốc độ nước rút. Một bài tổng quan ở vận động viên trẻ không thấy liên hệ rõ giữa mỡ cơ thể và thành tích.
+Your arm span gives your own reference range for stroke count. Weight and pull-ups are only used to set gym loads. This site does not ask for body fat and sets no weight goals. ¦ Sải tay cho ra khoảng số quạt tay tham khảo của riêng bạn. Cân nặng và số lần kéo xà chỉ dùng để tính tạ. Trang này không hỏi mỡ cơ thể và không đặt mục tiêu cân nặng.
+The reference range is a site convention. Stroke length and rate balance differently for everyone, so compare with yourself over time. ¦ Khoảng tham khảo là quy ước của trang này. Mỗi người cân bằng độ dài và tần số quạt tay một khác, nên hãy so với chính mình theo thời gian.
+2024 sprint swimming review ¦ Tổng quan 2024 về bơi nước rút
+Review of fitness in young swimmers ¦ Tổng quan về thể lực vận động viên bơi trẻ
+Pull-ups and the 50 m freestyle ¦ Kéo xà và 50 m tự do
+Slower progress is normal ¦ Tiến bộ chậm dần là bình thường
+natural variation between meets for elite swimmers ¦ dao động tự nhiên giữa các giải của vận động viên đỉnh cao
+Yearly improvement shrinks with age in every event. Elite times also vary by about 1% between meets. ¦ Ở mọi cự ly, mức tiến bộ mỗi năm giảm dần theo tuổi. Thành tích của vận động viên đỉnh cao cũng dao động khoảng 1% giữa các giải.
+The trend needs at least 3 results. Fast progress holds the load, a plateau changes the stimulus, a decline lowers the load. The projection uses only 70% of your past trend. ¦ Cần ít nhất 3 thành tích để tính đà tiến bộ. Tiến nhanh thì giữ tải, chững lại thì đổi kích thích, chậm đi thì giảm tải. Dự báo chỉ dùng 70% đà trước đó.
+How the plan reacts to each trend is a rule of thumb. Times differ between 25 m and 50 m pools, so log only one type. ¦ Cách giáo án phản ứng với từng đà là quy tắc kinh nghiệm. Thành tích ở bể 25 m và 50 m khác nhau, nên chỉ ghi một loại bể.
+Progress by age in backstroke ¦ Tiến bộ theo tuổi ở bơi ngửa
+Do you lack speed or endurance ¦ Bạn thiếu tốc độ hay sức bền
+The gap between max speed and aerobic speed is used to choose the right kind of high-intensity work for each person. ¦ Khoảng cách giữa tốc độ tối đa và tốc độ ưa khí được dùng để chọn loại bài cường độ cao hợp với từng người.
+The plan compares your 50 m with your race distance to find the weak side, works on it early, then returns to race-specific sets. ¦ Giáo án so 50 m với cự ly thi của bạn để tìm mặt yếu, tập mặt đó sớm, rồi trở lại các bài sát cự ly thi.
+Most of the evidence comes from running. Bowman advises training strengths more than weaknesses, so the plan only changes every other week and never in the specific phase. ¦ Phần lớn bằng chứng đến từ môn chạy. Bowman khuyên tập điểm mạnh nhiều hơn điểm yếu, nên giáo án chỉ đổi cách tuần và không đổi ở giai đoạn chuyên biệt.
+A view on speed reserve ¦ Một góc nhìn về dự trữ tốc độ
+What this site made up ¦ Những gì trang này tự đặt ra
+Research does not answer every detail. ¦ Nghiên cứu không trả lời hết mọi chi tiết.
+These are rules of thumb: phase lengths, an easy week every four weeks, the 10% weekly cap, spacing of hard sessions, RPE thresholds, zone limits, stroke count ranges, how ambitious a goal is, volume changes from RPE, and conversions between strokes. ¦ Những điểm sau là quy tắc kinh nghiệm: độ dài giai đoạn, bốn tuần có một tuần nhẹ, mức tăng tối đa 10% mỗi tuần, khoảng cách giữa các buổi nặng, ngưỡng RPE, giới hạn vùng, khoảng số quạt tay, độ tham vọng của mục tiêu, mức chỉnh khối lượng theo RPE và cách quy đổi giữa các kiểu bơi.
+Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là điểm bắt đầu và điều chỉnh theo cơ thể bạn.
+`;
+const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
+const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
+/* decimal comma for quantities; swim times keep the point, as on a stopwatch */
+const num = s => s.replace(/\b(\d{1,3}),(\d{3})\b/g, '$1.$2').replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2');
+const date = s => s.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]);
+const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+const exact = new Map(), rules = [];
+for (const l of TABLE.split('\n')) { const [a, b] = l.split(' ¦ '); if (!b) continue; const k = up(num(a));
+  if (!/[#~@]|\(s\)/.test(a.replace(/href="#/g, ''))) exact.set(k, b);
+  else rules.push([new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\(s\\\)/g, 's?').replace(/~/g, '(.+?)').replace(/@/g, '(' + STR + ')').replace(/(href=")?#/g, (m, h) => h ? m : '(\\d[\\d.,:]*)') + '$', 'i'), b, (a.match(/~/g) || []).length]); }
+rules.sort((a, b) => a[2] - b[2]);
+const memo = new Map(), missing = new Set();
+const one = s => { const k = up(s); if (exact.has(k)) return exact.get(k);
+  for (const [r, b] of rules) { const m = r.exec(k); if (!m) continue; const v = m.slice(1).map(x => /^\d[\d.,:]*$/.test(x) ? x : tr(x)); if (v.includes(null)) continue; return b.replace(/\$(\d)/g, (_, i, at) => at && !/[.!?] $/.test(b.slice(0, at)) ? (/^(CSS|Z\d|RPE|VO2|Masters)/.test(v[i - 1]) ? v[i - 1] : low(v[i - 1])) : v[i - 1]); }
+  if (DAY[s]) return DAY[s]; const d = date(s); if (d !== s && !/[A-Za-z]{3}/.test(d.replace(/thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|Chủ nhật/g, ''))) return d;
+  if (/^[^A-Za-z]*$/.test(s) || /^(CSS|RPE|SWOLF|Z[1-5]|EN|VI|s|m|km|kg|HIIT|USRPT|x)?[ \d.,:/×°%()+-]*(CSS|RPE|m|km|s|kg|m\/s|s\/25 m|ICS)?$/.test(s)) return s;
+  return null; };
+/* a whole string, or sentence by sentence, or a comma list; null when nothing fits */
+const tr = s => { if (memo.has(s)) return memo.get(s); let r = one(s);
+  if (r == null) for (const [cut, glue] of [[/(?<=[.!?]) (?=[A-Z\d])/, ' '], [/, /, ', ']]) { const p = s.split(cut); if (p.length < 2) continue; const q = p.map(tr); if (!q.includes(null)) { r = q.map((x, i) => i && glue === ', ' ? low(x) : x).join(glue); break; } }
+  if (r != null && /^[A-Z]/.test(s)) r = up(r); else if (r != null && /^[a-z]/.test(s)) r = low(r); if (memo.size > 6000) memo.clear(); memo.set(s, r); return r; };
+const say = s => { const t = String(s).replace(/\s+/g, ' ').trim(); if (!t) return s; let r = tr(num(t)); if (r == null) { if (/[A-Za-z]{2}/.test(t)) missing.add(t); return s; } r = r.replace(/^(Tự do|Ngửa|Ếch|Bướm)(?=[ ,]|$)/, x => 'Bơi ' + x.toLowerCase()).replace(/(: |rồi 25 m )(tự do|ngửa|ếch|bướm)(?= |,)/, '$1bơi $2'); return String(s).replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, b) => a + r + b); };
+
+let lang = 'en'; try { lang = localStorage.getItem('boi.l') || (/^vi/i.test(navigator.language) ? 'vi' : 'en'); } catch {}
+const ATTR = ['aria-label', 'placeholder', 'alt'], BLOCK = 'script,style,textarea,[translate=no]';
+const text = n => { if (!/[A-Za-z]|\d,\d{3}|^\d\.\d$|\d\.\d%/.test(n.data) || n._vi === n.data) return; const v = say(n.data); if (v !== n.data) { n._en = n.data; n._vi = n.data = v; } else n._vi = undefined; };
+const attrs = e => { for (const a of ATTR) { const x = e.getAttribute(a); if (!x || e['_v' + a] === x) continue; const v = say(x); if (v !== x) { e['_e' + a] = x; e['_v' + a] = v; e.setAttribute(a, v); } } };
+const walk = n => { if (n.nodeType === 3) { if (n.parentElement && !n.parentElement.closest(BLOCK)) text(n); return; } if (n.nodeType !== 1 || n.closest(BLOCK) && !n.matches('textarea')) return; attrs(n); if (n.matches('textarea')) return;
+  if (/^(H2|P|SPAN)$/.test(n.tagName) && n.querySelector('a,em,br') && n._vh !== n.innerHTML) { const h = n.innerHTML, v = tr(num(h.replace(/\s+/g, ' ').trim())); if (v && v !== h) { n._eh = h; n.innerHTML = v; n._vh = n.innerHTML; return; } }
+  if (n._vh && n._vh === n.innerHTML) return; [...n.childNodes].forEach(walk); };
+const back = n => { if (n.nodeType === 3) { if (n._vi !== undefined && n._vi === n.data) n.data = n._en; n._vi = undefined; return; } if (n.nodeType !== 1) return; for (const a of ATTR) if (n['_v' + a] && n['_v' + a] === n.getAttribute(a)) { n.setAttribute(a, n['_e' + a]); n['_v' + a] = null; } if (n._vh && n._vh === n.innerHTML) { n.innerHTML = n._eh; n._vh = null; return; } [...n.childNodes].forEach(back); };
+const opt = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR };
+const seer = typeof MutationObserver === 'function' && new MutationObserver(L => { for (const m of L) if (m.type === 'childList') if (/^(H2|P|SPAN)$/.test(m.target.tagName) && m.target.isConnected) walk(m.target); else m.addedNodes.forEach(n => n.isConnected && walk(n)); else if (m.type === 'attributes') attrs(m.target); else m.target.isConnected && walk(m.target); seer.takeRecords(); });
+const mark = () => { document.documentElement.lang = lang; document.querySelectorAll('.lg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang)); };
+const set = l => { lang = l; try { localStorage.setItem('boi.l', l); } catch {} seer.disconnect(); if (l === 'vi') { walk(document.body); seer.observe(document.body, opt); } else back(document.body); mark(); };
+return { start() { document.querySelector('.lg').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) set(b.dataset.l); }; if (lang === 'vi') set('vi'); else mark(); }, t: s => lang === 'vi' ? say(s) : s, set, missing, tr: s => tr(num(s)) };
+})();
+if (typeof document !== 'undefined') Lang.start();
+if (typeof module !== 'undefined') module.exports = Lang;

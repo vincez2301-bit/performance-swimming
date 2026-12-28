@@ -1,5 +1,5 @@
 /* The opening film: four shots made from the photos and rendered live with WebGL.
-   Start block, lane rope at speed, underwater kick, stopwatch. The still photo stays if WebGL is missing. */
+   Start block, lane rope at speed, the water under the surface, stopwatch. The still photo stays if WebGL is missing. */
 const Film = (() => {
 const still = matchMedia('(prefers-reduced-motion:reduce)'), hero = document.getElementById('hero'), cv = document.getElementById('film'), bt = document.getElementById('pp');
 const HEAD = `precision highp float;uniform sampler2D A,B,C;uniform float t,R,O;varying vec2 v;
@@ -23,15 +23,13 @@ look(o,.72);}` },
 float c=w(u*vec2(16.,9.));u+=(c-.8)*.006;vec3 o=vec3(0);float s=0.;
 for(int i=0;i<14;i++){float f=(float(i)+h(v*771.))/14.-.5,g=1.-abs(f);vec2 p=u+vec2(-.17,1.)*f*.026;p.y=1.-abs(1.-abs(p.y));o+=texture2D(A,p).rgb*g;s+=g;}
 look(o/s*1.35,.75);}` },
-{ im: ['duoi-nuoc.webp', 'swim-water.webp', 'swim-mask.webp'], d: 5.6, fs: `float dots(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.5;f.x*=.6;float z=sz*(.25+.75*h(i+11.));return r>.66?smoothstep(z,z*.2,length(f)):0.;}
-void main(){float k=t/6.;vec2 u=cover(1.,vec2(R>1.?.5:mix(.42,.74,smoothstep(0.,.9,k)),R>1.?.455:.5),1.12+.05*k);
-vec2 a=(u-.5)/1.35+vec2(.42+.13*k,.46);a.y+=(w(u*vec2(3.,7.)+vec2(t*.8,0))-.8)*.006;vec3 o=vec3(0);for(int i=0;i<8;i++)o+=texture2D(B,a+vec2((float(i)+h(v*577.))/8.-.5,0.)*.05).rgb;o/=8.;
-vec2 g=u-vec2(.62-.05*k,-.25);float an=atan(g.x,g.y);o*=.84+.42*n(vec2(an*20.+t*.5,t*.35))*smoothstep(.8,.1,u.y)+.1;
-vec2 fl=vec2(1.,-.1)*t;o+=dots(u*vec2(26.,40.)+fl*11.,.1)*.3+dots(u*vec2(54.,80.)+fl*17.,.11)*.22;
-vec2 p=u-vec2(-.045+.07*smoothstep(0.,1.,k),.0),F=vec2(.07,.72),ax=vec2(.932,-.362);float s=clamp(dot(p-F,ax)/.966,-.1,1.1),q=1.-clamp(s,0.,1.),ph=t*6.4+s*4.6;
-p-=vec2(.362,.932)*(sin(ph)*.052*q*q+sin(ph-.9)*.006);p-=ax*(cos(ph)*.008*q);
-float m=p.x<.002||p.x>.998?0.:texture2D(C,p).r;vec3 b=texture2D(A,p).rgb;b*=.9+.35*n(p*vec2(13.,16.)+vec2(t*2.2,t*.7))*smoothstep(.75,.35,p.y);o=mix(o,b,m);
-o+=dots(u*vec2(15.,24.)+fl*12.,.07)*.45;look(o*.8,.68);}` },
+{ im: ['anh-sang.webp'], d: 4.2, fs: `float dots(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.5;f*=vec2(1.5,.42);float z=sz*(.25+.75*h(i+11.));return r>.8?smoothstep(z,z*.2,length(f)):0.;}
+void main(){float k=t/4.5,beat=sin(t*8.);vec2 u=cover(1.,vec2(.5+.05*k,R>1.?.36:.46),1.16+.16*k)+vec2(.0012*sin(t*1.3),.0035*beat);
+vec2 q=u;q+=(vec2(w(u*vec2(5.,16.)+vec2(0.,t*1.4)),w(u*vec2(6.,18.)+vec2(7.,t*1.6)))-.8)*.03*smoothstep(.42,.0,u.y);vec3 o=texture2D(A,clamp(q,.002,.998)).rgb;
+vec2 g=u-vec2(.56,-.22);float an=atan(g.x,g.y);o*=.82+.5*n(vec2(an*22.+t*.45,t*.4))*smoothstep(.95,.1,u.y);
+vec2 c=(v-vec2(.52,.56))*vec2(R,1.);float r=length(c),a=atan(c.y,c.x),fade=smoothstep(.1,.45,r);
+o+=dots(vec2(a*15.,log(r+.02)*5.-t*3.4),.13)*fade*.24;o+=dots(vec2(a*31.+4.,log(r+.02)*8.-t*4.6),.12)*fade*.16;
+look(o*.86,.66);}` },
 { im: ['bam-gio.webp'], d: 3, fs: `void main(){float k=t/3.5;vec2 u=cover(.75,vec2(R>1.?.36:.44,R>1.?.42:.47),(R>1.?1.32:1.12)+.1*k)+vec2(sin(t*1.1),cos(t*.8))*.0015;
 vec2 q=u;float bg=smoothstep(.2,.32,distance(u*vec2(1.,1.33),vec2(.5,.62)));q+=(w(u*vec2(5.,14.))-.8)*.012*bg*step(u.x,.62);vec3 o=texture2D(A,q).rgb;
 vec2 p=(u-vec2(.4352,.3861))*vec2(1080.,1440.);float an=.9+t*1.5;vec2 e=vec2(sin(an),-cos(an));float al=dot(p,e),ac=abs(dot(p,vec2(e.y,-e.x)));vec2 ps=p-vec2(2.,3.);
