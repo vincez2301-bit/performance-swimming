@@ -148,16 +148,15 @@ const near=(t=now())=>{if(!Q.weeks.length)return{k:'none'};if(t>Q.race)return{k:
 const all=Q.weeks.flatMap((w,i)=>[...w.sessions.map(s=>({k:'swim',date:s.date,w:i,d:s.d,s,g:w.gym.find(g=>g.d===s.d)})),...w.gym.filter(g=>!w.sessions.some(s=>s.d===g.d)).map(g=>({k:'gym',date:g.date,w:i,d:g.d,g}))]).concat({k:'race',date:Q.race,w:Q.weeks.length-1,d:Q.raceDay}).sort((a,b)=>a.date<b.date?-1:1);
 const x=all.find(a=>a.date===t)||all.find(a=>a.date>t);return{...x,today:x.date===t,done:!!L[x.k==='gym'?x.date+'g':x.date]?.done}};
 const home=()=>{const x=near(),has=x.k!=='none'&&x.k!=='over',when=has?FULL[x.d]+' '+dm(x.date):'',mins=s=>`${s.dist.toLocaleString('vi')} m, khoảng ${Math.round(s.secs/60)} phút`,name=x.k==='swim'?x.s.title:x.k==='gym'?'Tập cạn':x.k==='race'?`Thi ${Q.p.event} m ${S.STROKES[Q.p.stroke].toLowerCase()}`:'',info=x.k==='swim'?mins(x.s)+(x.g?', thêm tập cạn':''):x.k==='gym'?x.g.items.length+' bài':x.k==='race'?'Mục tiêu '+S.fmt(Q.m.tg,1):'';
-const T=has?[x.today?(x.done?'Hôm nay, đã xong':'Buổi hôm nay'):'Hôm nay nghỉ. Buổi tới: '+low(when),name,info]:x.k==='over'?['Chu kỳ đã xong','Nhập ngày thi mới','Để tạo chu kỳ tiếp theo']:['Chưa có giáo án','Nhập hồ sơ','Tuổi, thành tích, ngày thi, ngày bơi'],to=has?'#hom-nay':'#ho-so';
+const T=has?[x.today?(x.done?'Hôm nay, đã xong':'Buổi hôm nay'):'Hôm nay nghỉ. Buổi tới: '+low(when),name,info]:x.k==='over'?['Chu kỳ đã xong','Nhập ngày thi mới','Để tạo chu kỳ tiếp theo']:['Bắt đầu','Lập giáo án của bạn',''],to=has?'#hom-nay':'#ho-so';
 if(has&&!x.today&&now()<Q.p.start)T[0]='Buổi đầu tiên: '+low(when);
 $('q-k').textContent=T[0];$('q-t').textContent=T[1];$('q-s').textContent=T[2];$('quick').href=$('n-a').href=to;
 $('n-h').textContent=has?name:x.k==='over'?'Chu kỳ này đã xong':'Giáo án bắt đầu từ số của bạn';
 $('n-p').textContent=has?`${x.today?'Hôm nay':when}. ${info}.`:x.k==='over'?'Xem lại kết quả trong Tiến độ, nghỉ vài ngày rồi nhập ngày thi mới.':'Nhập tuổi, thành tích, mục tiêu, ngày thi và số km đang bơi mỗi tuần. Buổi tập từng ngày sẽ hiện ở đây.';
 const big=x.k==='swim'?Math.max(...x.s.blocks.map(meters)):1,top=b=>b.items.reduce((a,i)=>i.z>a?i.z:a,'Z1');
 $('mau').innerHTML=x.k==='swim'?x.s.blocks.map(b=>`<div class="ln"><b>${E(b.k)}</b><span class="num">${meters(b).toLocaleString('vi')} m</span><span class="s">${b.items.map(i=>E((i.n>1?i.n+' × ':'')+(i.d?i.d+' m':'20 giây')+(i.tgt?' đích '+S.fmt(i.tgt,(i.td||i.d)<=50?1:0):''))).join(', ')}</span><i class="${top(b)}" style="--w:${Math.round(meters(b)/big*100)}%"></i></div>`).join(''):x.k==='gym'?x.g.items.map(i=>`<div class="ln"><b>${E(i.name)}</b><span class="num">${E(i.dose)}</span></div>`).join(''):'';
-/* số lớn sau lưng vận động viên */
-const p=cur(),tg=S.parse(p.target)>0?p.target:'',gap=S.parse(p.pb)-S.parse(p.target);$('hero').classList.toggle('has',!!tg);$('so').textContent=tg;$('so').style.setProperty('--n',[...tg].reduce((n,c)=>n+(/\d/.test(c)?1:.45),0)||1);
-$('h1').textContent=tg?`Mục tiêu ${p.event} m ${S.STROKES[p.stroke].toLowerCase()}`:'Phá kỷ lục của chính mình';$('h-p').textContent=tg?[gap>0&&`Cần nhanh hơn ${gap.toFixed(1).replace('.',',')} giây`,has&&(Q.race===now()?'thi hôm nay':`còn ${S.dayNo(Q.race)-S.dayNo(now())} ngày`)].filter(Boolean).join(', '):'Giáo án bơi thành tích cao, tính từ thời gian, ngày thi và lượng bơi hiện tại của bạn.';
+const p=cur(),tg=S.parse(p.target)>0?p.target:'',gap=S.parse(p.pb)-S.parse(p.target);$('hero').classList.toggle('has',!!tg);$('nay').hidden=!has;
+$('h1').textContent=tg||'Phá kỷ lục của chính mình';$('h-p').textContent=tg?[`Mục tiêu ${p.event} m ${S.STROKES[p.stroke].toLowerCase()}`,gap>0&&`cần nhanh hơn ${gap.toFixed(1).replace('.',',')} giây`,has&&(Q.race===now()?'thi hôm nay':`còn ${S.dayNo(Q.race)-S.dayNo(now())} ngày`)].filter(Boolean).join(', '):'Giáo án, kỹ thuật và khoa học bơi thành tích cao, dành cho một người.';
 $('n-a').textContent=has?(x.today?'Mở buổi hôm nay':x.k==='race'?'Xem ngày thi':'Mở buổi này'):'Mở hồ sơ';
 const left=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('moct').textContent=has?(left?`Còn ${left} ngày tới ngày thi ${dm(Q.race)}`:'Hôm nay là ngày thi'):'Đặt ngày thi, giáo án sẽ tính ngược về hôm nay';$('moca').textContent=has?'Xem cả giáo án':'Mở hồ sơ';$('moca').href=has?'#giao-an':'#ho-so'};
 const goToday=()=>{const x=near();if(x.w==null)return;ui.w=x.w;ui.d=x.d;week()};
@@ -192,5 +191,6 @@ const was=st,put=v=>{st=v;ui.w=ui.d=null;local();fill();calc()};put(c);$('bkm').
 addEventListener('storage',e=>{if(e.key===K&&e.newValue){load();fill();calc()}});
 let seen=now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()!==seen){seen=now();ui.w=ui.d=null;calc()}});
 navigator.storage?.persist?.().catch(()=>{});
+try{if(!sessionStorage.getItem('boi.mo')){sessionStorage.setItem('boi.mo','1');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}catch{}
 fill();lib();calc();route(1);
 }

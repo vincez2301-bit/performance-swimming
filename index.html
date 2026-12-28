@@ -1,29 +1,32 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Giáo án bơi thành tích</title>
-<meta name="claude:search" content="Trang giáo án bơi thành tích cao bằng tiếng Việt cho một người tập. Mở đầu bằng vận động viên trên bục xuất phát với thời gian mục tiêu phía sau, một nút tới buổi hôm nay. Người dùng nhập hồ sơ và ngày thi, trang tính ngược giáo án từng tuần, từng buổi; có nhật ký, tiến độ, thư viện drill, phong cách huấn luyện viên và blog khoa học. Tên khác: swim training plan, swim coach app, lịch tập bơi.">
+<meta name="claude:search" content="Trang giáo án bơi thành tích cao bằng tiếng Việt cho một người tập. Mở đầu bằng ảnh vận động viên trên bục xuất phát trong nhà thi đấu tối, có lối tới buổi hôm nay và mục lục các phần. Người dùng nhập hồ sơ và ngày thi, trang tính ngược giáo án từng tuần, từng buổi; có nhật ký, tiến độ, thư viện drill, phong cách huấn luyện viên và blog khoa học. Tên khác: swim training plan, swim coach app, lịch tập bơi.">
 <meta name="description" content="Giáo án bơi thành tích cao cho một người: từng tuần, từng buổi, từng tốc độ.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@200..700&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet"></head><body data-v="gioi-thieu">
 
-<div id="bar"><button id="mo" aria-haspopup="dialog" aria-label="Mở menu"><i></i><span>Menu</span></button><a class="brand" href="#gioi-thieu">Giáo án bơi</a><a class="new" href="#ho-so">Hồ sơ</a></div>
+<div id="bar"><button id="mo" aria-haspopup="dialog" aria-label="Mở menu"><i></i><span>Menu</span></button><a class="brand" href="#gioi-thieu">Bơi thành tích</a><a class="new" href="#ho-so">Hồ sơ</a></div>
 <dialog id="menu" aria-label="Menu"><button id="dong">Đóng</button><nav><a href="#gioi-thieu"><b>Giới thiệu</b></a><a href="#hom-nay"><b>Hôm nay</b></a><a href="#giao-an"><b>Giáo án</b></a><a href="#tien-do"><b>Tiến độ</b></a><a href="#ho-so"><b>Hồ sơ</b></a><a href="#drill"><b>Drill</b></a><a href="#hlv"><b>Huấn luyện viên</b></a><a href="#blog"><b>Blog</b></a></nav></dialog>
 <nav id="tabs" aria-label="Mục chính"><a href="#hom-nay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5 0 2.5-1.8 5-1.800S9.5 17 12 17s2.5-1.8 5-1.8 2.5 1.8 5 1.800M2 21.500c2.5 0 2.5-1.8 5-1.800s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.800M4 12.500l6-4.5 5 4.500M10 8 7.5 4.5"/><circle cx="18.5" cy="9" r="2.2"/></svg>Hôm nay</a><a href="#giao-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M9.3 20V8M14.6 20V4M20 20v-9"/></svg>Giáo án</a><a href="#tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 3 8-9M15 5h6v6"/></svg>Tiến độ</a><a href="#ho-so"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.3 4-6.5 8-6.500s7.2 2.2 8 6.5"/></svg>Hồ sơ</a></nav>
 
-<header><canvas id="sea" aria-hidden="true"></canvas>
+<header><img id="sea" src="mat-nuoc.webp" alt=""><canvas data-nuoc="sea" aria-hidden="true"></canvas>
 <div id="h-plan"><p id="goal"></p><p id="sub"></p><dl id="key"></dl><div id="season" role="group" aria-label="Khối lượng từng tuần"></div><div id="phases"></div></div>
 <div id="h-sess"><div id="days" role="group" aria-label="Chọn ngày"></div><div id="shead"></div></div>
 </header>
 
 <main>
 <section id="v-gioi-thieu">
-<div id="hero"><div class="stage" aria-hidden="true"><img id="nen" src="nha-thi-dau.webp" alt="" fetchpriority="high"><img id="matna" src="mat-na.webp" alt=""><canvas id="nuoc"></canvas><b id="so"></b><img id="nguoi" src="van-dong-vien.webp" alt="" fetchpriority="high"></div>
+<div id="hero"><div class="stage" aria-hidden="true"><img id="nen" src="xuat-phat.webp" alt="" fetchpriority="high"><canvas data-nuoc="nen" data-mask="mat-na.webp" data-chan=".625"></canvas></div>
 <div class="say"><h1 id="h1">Phá kỷ lục của chính mình</h1><p id="h-p"></p></div>
-<a id="quick" href="#hom-nay"><span><small id="q-k"></small><b id="q-t"></b><small id="q-s"></small></span><i aria-hidden="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></i></a></div>
-<div class="band" id="nay"><div><h2 id="n-h"></h2><p class="lede" id="n-p"></p><a class="cta" id="n-a" href="#hom-nay"></a></div><div id="mau"></div></div>
+<a id="quick" href="#hom-nay"><span><small id="q-k"></small><b id="q-t"></b><small id="q-s"></small></span><i aria-hidden="true"><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M1 9h37M30 1.5 38 9l-8 7.5"/></svg></i></a></div>
+<div class="band" id="muc"><p class="tua">Bơi nhanh hơn là việc của kỹ thuật, tốc độ đua và nghỉ ngơi đúng lúc. Trang này gom cả ba vào một chỗ.</p>
+<div class="mg"><img src="luot-nuoc.webp" alt="Vận động viên lướt dưới nước, hai tay duỗi thẳng" width="1080" height="1440" loading="lazy">
+<nav class="ml" aria-label="Các mục của trang"><a href="#giao-an"><b>Giáo án</b><span>Từng tuần, tính ngược từ ngày thi</span></a><a href="#hom-nay"><b>Buổi hôm nay</b><span>Từng bài, đích và giờ xuất phát</span></a><a href="#drill"><b>Drill</b><span>Sửa đúng lỗi đang làm bạn chậm</span></a><a href="#hlv"><b>Huấn luyện viên</b><span>Sáu phong cách tập để chọn</span></a><a href="#blog"><b>Khoa học</b><span>Mười bài đọc ngắn</span></a><a href="#tien-do"><b>Tiến độ</b><span>Thành tích, nhật ký, CSS</span></a></nav></div></div>
+<div class="band soft" id="nay"><div><h2 id="n-h"></h2><p class="lede" id="n-p"></p><a class="cta" id="n-a" href="#hom-nay"></a></div><div id="mau"></div></div>
 <div class="band" id="race"><h2 id="rh"></h2><div class="seg" id="rd" role="group" aria-label="Cự ly"></div><div id="lane"></div><p class="lede">Phần còn lại là xuất phát, quay vòng và chạm đích. Ở chung kết các giải lớn, riêng xuất phát và quay vòng đã chiếm gần một phần ba thời gian của 100 m. Bơi khỏe thôi chưa đủ, nên giáo án có bài riêng cho bục và thành bể.</p><p class="s">Tính cho bể 50 m: 15 m đầu, 20 m quanh mỗi lần quay vòng, 5 m cuối. Nguồn: <a href="https://jssm.org/19-2-397.p_d_f">Marinho và cộng sự 2020</a>, <a href="https://www.up.ac.za/media/shared/578/ZP_Files/bm-the-5th-swimming-stroke.zp40351.pdf">Đại học Pretoria</a>.</p></div>
-<div class="band deep"><h2>Mượn cách tập của những người thầy lớn</h2><p class="lede">Chọn một phong cách, bài chính trong tuần sẽ đổi theo. Lượng tập đã giảm cho vừa sức. Các huấn luyện viên không tham gia trang này.</p><div class="men" id="men"></div></div>
+<div class="band deep" id="thay"><img src="bam-gio.webp" alt="Bàn tay cầm đồng hồ bấm giờ bên bể bơi" width="1080" height="1440" loading="lazy"><div><h2>Mượn cách tập của những người thầy lớn</h2><p class="lede">Chọn một phong cách, bài chính trong tuần sẽ đổi theo. Lượng tập đã giảm cho vừa sức. Các huấn luyện viên không tham gia trang này.</p><div class="men" id="men"></div></div></div>
 <div class="band"><h2>Khoa học đứng sau từng bài tập</h2><div class="trio" id="moi"></div><p><a class="more" href="#blog">Đọc tất cả bài viết</a></p></div>
 <div class="band" id="moc"><h2 id="moct"></h2><a class="cta" id="moca" href="#ho-so"></a></div>
 </section>
@@ -88,5 +91,5 @@
 </main>
 <footer class="band"><p data-old="1"><b>Từ 60 tuổi, hoặc có bệnh tim mạch, huyết áp:</b> hỏi bác sĩ trước khi tập các bài nhanh.</p><p><b>An toàn:</b> không tập nín thở hoặc bơi dưới nước một mình. Dừng tập khi đau ngực, chóng mặt hay đau khớp nhói.</p><p>Trang này là công cụ hỗ trợ, không thay thế huấn luyện viên hoặc bác sĩ.</p></footer>
 <div id="undo" role="status" hidden><span id="utxt"></span><button id="ubtn">Hoàn tác</button></div>
-<script src="engine.js"></script><script src="water.js"></script><script src="arena.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="water.js"></script><script src="app.js"></script>
 </body></html>
