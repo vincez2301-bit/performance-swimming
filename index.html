@@ -37,13 +37,12 @@
 <div class="tc w" data-p="*" data-m="Averages"><h2>Sleep and effort</h2><div id="s-rpe"></div></div></div>
 </section>
 
-<section id="v-food" class="tv" hidden><div class="top"><h1>Food</h1><details class="tip"><summary aria-label="More about this">i</summary><div><p>Targets: carbohydrate by training time from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, protein at 1.4 to 2.0 g per kg from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. The minute limits between levels are this site's choice.</p><p>Approximate values. Use the label when there is one.</p></div></details><div class="strip" data-strip="food"></div><div class="tabs" role="group" aria-label="Sections"></div></div>
-<div class="tg3 body"><div class="tc w" data-p="Today"><h2>Against your target</h2><p class="dim" id="e-why"></p><div id="e-b"></div><p class="s dim">With diabetes, kidney disease or a past eating disorder, follow your doctor instead.</p></div>
-<div class="tc dk" data-p="Today"><div id="e-wa"></div><label class="gl2">Your weight (kg)<input id="e-w" type="number" min="25" max="250" step="0.1" inputmode="decimal"></label></div>
-<div class="tc w" data-p="Add food"><h2>Add food</h2><div id="e-own" class="qf"></div><div id="e-q" class="qf"></div>
-<form id="e-f" novalidate><label>Name<input id="e-n" maxlength="60" autocomplete="off"></label><label>Carbohydrate (g)<input id="e-c" type="number" min="0" max="2000" inputmode="decimal"></label><label>Protein (g)<input id="e-p" type="number" min="0" max="1000" inputmode="decimal"></label><button class="go">Add</button><p id="e-e" class="fe" role="status"></p></form></div>
-<div class="tc f" data-p="Today" data-m="Eaten"><h2>Eaten</h2><ul id="e-l" class="li"></ul></div>
-<div class="tc a" data-p="Today" data-m="7 days"><h2>Protein, last 7 days</h2><div id="e-ch" class="ch"></div></div></div>
+<section id="v-food" class="tv" hidden><div class="top"><h1>Food</h1><details class="tip"><summary aria-label="More about this">i</summary><div><p>Tap what you ate. The site estimates one normal serving of each dish, so the answer is a rough guide.</p><p>It uses the weight in your profile, or 65 kg when that is empty, and how long you swim that day. Based on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>.</p><p>With diabetes, kidney disease or a past eating disorder, follow your doctor instead.</p></div></details><div class="strip" data-strip="food"></div><div class="tabs" role="group" aria-label="Sections"></div></div>
+<div class="body"><div class="ec"><div class="tc dk" data-p="*" data-m="Today"><h2 id="e-h"></h2><p id="e-why"></p><div id="e-b"></div><div id="e-s"></div><div id="e-wa"></div></div>
+<div class="tc f" data-p="*" data-m="Eaten"><h2>Eaten</h2><ul id="e-l"></ul></div></div>
+<div class="ec"><div class="tc w" data-p="*" data-m="Meals"><h2>Which meals did you have?</h2><div id="e-q" class="qf"></div></div>
+<div class="tc w" data-p="*" data-m="Extras"><h2>Anything else?</h2><div id="e-q2" class="qf"></div><div id="e-own" class="qf"></div>
+<form id="e-f" novalidate><label>Something else<input id="e-n" maxlength="60" autocomplete="off" placeholder="Name of the dish"></label><div class="sg" role="group" aria-label="What is it mostly?"><button data-m="c">Mostly rice, noodles, bread</button><button data-m="p">Mostly meat, fish, eggs</button><button data-m="b">Both</button><button data-m="l">Light, vegetables</button></div><p id="e-e" class="fe" role="status"></p></form></div></div></div>
 </section>
 
 <section id="v-cost" class="tv" hidden><div class="top"><h1>Costs</h1><details class="tip"><summary aria-label="More about this">i</summary><div><p>Changing the currency does not convert past amounts.</p></div></details><div class="strip" data-strip="cost"></div><div class="tabs" role="group" aria-label="Sections"></div></div>
@@ -86,7 +85,7 @@
 <fieldset data-p="Body"><legend>Body measurements</legend><p class="s dim">Leave blank what you do not know.</p><div class="g">
 <label>Height (cm)<input id="f-height" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
 <label>Arm span (cm) <small>Fingertip to fingertip</small><input id="f-span" type="number" min="110" max="240" step="0.5" inputmode="decimal"></label>
-<label>Weight (kg) <small>Only used for pull-up loads</small><input id="f-weight" type="number" min="30" max="200" step="0.5" inputmode="decimal"></label>
+<label>Weight (kg) <small>For food advice and pull-up loads</small><input id="f-weight" type="number" min="30" max="200" step="0.5" inputmode="decimal"></label>
 <label>Max pull-ups<input id="f-pulls" type="number" min="0" max="60" inputmode="numeric"></label>
 <label><span id="sclab"></span><input id="f-sc25" type="number" min="4" max="45" inputmode="numeric"></label></div></fieldset>
 <fieldset data-p="Schedule"><legend>Schedule and focus</legend><p class="lab">Days you can swim (up to 6)</p><div class="chips" id="c-days"></div>

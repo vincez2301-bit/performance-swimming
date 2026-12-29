@@ -1,15 +1,22 @@
 /* Dashboard, sleep, food and costs. app.js owns the data and passes it in through C. */
 const Track = (() => {
 const DATE = /^\d{4}-\d\d-\d\d$/, obj = x => x && typeof x === 'object' && !Array.isArray(x), num = (x, a, b) => x !== '' && x != null && +x >= a && +x <= b;
-/* plain foods: name, portion, grams of carbohydrate and protein, rounded */
-const FOODS = { rice: ['Cooked rice', '1 bowl, 150 g', 42, 4], noodle: ['Rice noodles', 'cooked, 200 g', 48, 4], bread: ['Bread', '2 slices, 60 g', 29, 5], oats: ['Oats', 'dry, 40 g', 27, 5], sweet: ['Sweet potato', '150 g', 31, 3], banana: ['Banana', '1 medium', 27, 1], egg: ['Eggs', '2 large', 1, 13], chicken: ['Chicken breast', 'cooked, 100 g', 0, 31], beef: ['Lean beef', 'cooked, 100 g', 0, 27], fish: ['Fish', 'cooked, 100 g', 0, 22], tofu: ['Firm tofu', '100 g', 2, 12], milk: ['Milk', '1 glass, 250 ml', 12, 8] };
+/* one normal serving each: name, grams of carbohydrate and protein (this site's rough estimates, never shown), 1 for a meal, 0 for older entries no longer offered */
+const FOODS = { home: ['Home-cooked rice meal', 85, 28, 1], pho: ['Beef pho', 60, 24, 1], comtam: ['Rice with grilled pork', 85, 32, 1], chickrice: ['Chicken rice', 85, 35, 1], bunbo: ['Hue beef noodle soup', 65, 28, 1], buncha: ['Bun cha', 65, 26, 1], hutieu: ['Hu tieu', 60, 22, 1], banhmi: ['Banh mi with meat', 50, 18, 1], fried: ['Fried rice', 85, 15, 1], xoi: ['Sticky rice', 75, 10, 1], chao: ['Rice porridge with meat', 40, 15, 1], mi: ['Instant noodles with egg', 52, 15, 1],
+  egg: ['2 eggs', 1, 13], chicken: ['Chicken breast', 0, 31], beef: ['Beef', 0, 27], fish: ['Fish', 0, 22], tofu: ['Tofu', 2, 12], milk: ['Glass of milk', 12, 8], yogurt: ['Yogurt', 15, 4], whey: ['Protein shake', 3, 24], banana: ['Banana', 27, 1], fruit: ['Fruit', 25, 1], rice: ['Bowl of rice', 42, 4], noodle: ['Rice noodles', 48, 4, 0], bread: ['Bread', 29, 5], sweet: ['Sweet potato', 31, 3, 0], oats: ['Oats', 27, 5, 0] };
+/* small, normal, large serving */
+const SIZE = [.65, 1, 1.4];
+/* a dish the site does not know: what it is mostly made of */
+const KIND = { c: [60, 10], p: [8, 30], b: [60, 28], l: [12, 4] };
+/* how a day compares with the low end of its range */
+const level = (v, lo) => v <= 0 ? 0 : v < .75 * lo ? 1 : v < lo ? 2 : 3;
 const CATS = { pool: 'Pool entry', coach: 'Coaching', gear: 'Gear', race: 'Race fees', travel: 'Travel', food: 'Food and supplements', other: 'Other' }, CUR = { VND: '₫', USD: '$', EUR: '€', GBP: '£', AUD: 'A$', SGD: 'S$' };
 const SET = () => ({ sleep: 7, budget: '', cur: 'VND' });
 /* accept only well-formed entries, from storage or a pasted backup */
 const clean = (x, logs) => { const days = {}, set = SET();
   if (obj(x.days)) for (const k in x.days) { const d = x.days[k]; if (!DATE.test(k) || !obj(d)) continue; const o = {};
     if (num(d.sl, 0, 24)) o.sl = +d.sl; for (const t of ['bed', 'wake']) if (/^\d\d:\d\d$/.test(d[t])) o[t] = d[t]; if (num(d.q, 1, 5)) o.q = +d.q; if (num(d.hr, 25, 220)) o.hr = +d.hr; if (num(d.w, 0, 20000)) o.w = +d.w;
-    if (Array.isArray(d.f)) { const f = d.f.filter(i => obj(i) && (Object.hasOwn(FOODS, i.k) || typeof i.n === 'string') && num(i.c, 0, 2000) && num(i.p, 0, 1000)).map(i => ({ ...(Object.hasOwn(FOODS, i.k) ? { k: i.k } : { n: i.n.slice(0, 60) }), c: +i.c, p: +i.p })); if (f.length) o.f = f; }
+    if (Array.isArray(d.f)) { const f = d.f.filter(i => obj(i) && (Object.hasOwn(FOODS, i.k) || typeof i.n === 'string') && num(i.c, 0, 2000) && num(i.p, 0, 1000)).map(i => ({ ...(Object.hasOwn(FOODS, i.k) ? { k: i.k } : { n: i.n.slice(0, 60) }), c: +i.c, p: +i.p, ...([0, 2].includes(i.s) ? { s: i.s } : {}) })); if (f.length) o.f = f; }
     if (Object.keys(o).length) days[k] = o; }
   for (const k in logs) if (DATE.test(k) && num(logs[k].sleep, 0, 24) && days[k]?.sl == null) days[k] = { ...days[k], sl: +logs[k].sleep };
   const cost = (Array.isArray(x.cost) ? x.cost : []).filter(c => obj(c) && DATE.test(c.d) && num(c.a, 0, 1e12) && Object.hasOwn(CATS, c.c)).map((c, i) => ({ id: 'c' + i, d: c.d, a: +c.a, c: c.c, n: String(c.n ?? '').slice(0, 80) }));
@@ -20,7 +27,7 @@ const need = (kg, mins) => { if (!num(kg, 25, 250)) return null; const t = mins 
 const span = (a, b) => { const m = t => +t.slice(0, 2) * 60 + +t.slice(3); return Math.round(((m(b) - m(a) + 1440) % 1440) / 6) / 10; };
 /* 1.250.000 and 1,250,000 both mean a million and a quarter; currencies with cents keep them */
 const money = (t, cur) => { t = String(t).replace(/[^\d.,]/g, ''); if (cur === 'VND') return +t.replace(/[.,]/g, '') || 0; const m = /^(.*)[.,](\d{1,2})$/.exec(t); return m ? +(m[1].replace(/[.,]/g, '') + '.' + m[2]) : +t.replace(/[.,]/g, '') || 0; };
-return { clean, need, span, money, FOODS, CATS, CUR, SET };
+return { clean, need, level, span, money, FOODS, SIZE, KIND, CATS, CUR, SET };
 })();
 
 const Dash = C => {
@@ -29,7 +36,7 @@ const now = () => S.iso(new Date()), add = (d, n) => S.iso(S.day(d, n)), dm = d 
 let day = now(), cat = 'pool';
 const D = (d = day) => C.st().days[d] || {}, put = (o, d = day) => { const st = C.st(), x = { ...st.days[d], ...o }; for (const k in x) if (x[k] === undefined || x[k] === '') delete x[k]; if (Object.keys(x).length) st.days[d] = x; else delete st.days[d];
   if ('sl' in o && (C.ses(d) || st.logs[d])) { st.logs[d] = { ...st.logs[d], sleep: o.sl === undefined ? '' : String(o.sl) }; } C.save(); };
-const eaten = d => (D(d).f || []).reduce((a, i) => ({ c: a.c + i.c, p: a.p + i.p }), { c: 0, p: 0 }), secs = d => { const s = C.ses(d); return s ? s.secs / 60 : 0; }, need = d => T.need(C.st().p.weight, secs(d));
+const eaten = d => (D(d).f || []).reduce((a, i) => ({ c: a.c + i.c, p: a.p + i.p }), { c: 0, p: 0 }), secs = d => { const s = C.ses(d); return s ? s.secs / 60 : 0; }, need = d => T.need(num2(C.st().p.weight) ? C.st().p.weight : 65, secs(d)), LV = ['Nothing yet', 'Eat more', 'Almost enough', 'Enough'];
 const cash = a => { const c = C.st().set.cur, v = c === 'VND' ? n0(a) : a.toLocaleString('en', { minimumFractionDigits: a % 1 ? 2 : 0, maximumFractionDigits: 2 }); return c === 'VND' ? v + ' ₫' : T.CUR[c] + v; };
 const last = (n, end = day) => Array.from({ length: n }, (_, i) => add(end, i - n + 1)), mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, h1 = x => (Math.round(x * 10) / 10).toString();
 const month = d => C.st().cost.filter(c => c.d.slice(0, 7) === d.slice(0, 7)), sum = a => a.reduce((x, c) => x + c.a, 0);
@@ -54,9 +61,8 @@ const insight = () => { const st = C.st(), s = C.ses(day), d = D(), Q = C.Q(), L
   if (d.sl != null && d.sl < 6 && hard) return ['#today', `You slept ${h1(d.sl)} hours and today is a hard session. If the warm-up feels heavy, swim it easy instead.`];
   if (d.sl == null && day <= now()) return ['#sleep', 'Last night is not logged yet. It takes ten seconds.'];
   if (st.set.budget && sum(month(day)) > st.set.budget) return ['#cost', `This month is ${cash(sum(month(day)) - st.set.budget)} over budget.`];
-  if (nd && d.f && e.p < nd.p[0]) return ['#food', `${nd.p[0] - Math.round(e.p)} g of protein left to reach your range today.`];
-  if (nd && s) return ['#food', `You swim ${n0(s.dist)} m today. Aim for ${nd.c[0]} to ${nd.c[1]} g of carbohydrate.`];
-  if (!num2(st.p.weight)) return ['#food', 'Add your weight on the food page to get daily targets.'];
+  if (d.f && T.level(e.p, nd.p[0]) === 1) return ['#food', 'Have a little more meat, fish, eggs or milk today.'];
+  if (s && T.level(e.c, nd.c[0]) < 2) return ['#food', `You swim ${n0(s.dist)} m today. Have rice, noodles or bread before and after.`];
   return ['#plan', s ? 'Everything is logged. Enjoy the swim.' : 'Rest day. You get stronger while you recover.']; };
 const DATEK = /^\d{4}-\d\d-\d\d$/, num2 = x => +x >= 25 && +x <= 250;
 
@@ -64,10 +70,10 @@ const card = (h, k, t, sub, big, unit, art, cls = '') => `<a class="dc ${cls}" h
 const dash = () => { const st = C.st(), Q = C.Q(), d = D(), e = eaten(), nd = need(), ok = !!Q.weeks.length, m = S.monday(day), wk = last(7, add(m, 6)), L = st.logs, swum = wk.map(x => L[x]?.done ? (L[x].snap?.dist ?? C.ses(x)?.dist ?? 0) : 0), pl = wk.reduce((a, x) => a + (C.ses(x)?.dist || 0), 0), mo = month(day), ms = sum(mo), [ih, it] = insight(), sh = Object.keys(L).filter(k => DATEK.test(k) && k <= day && L[k].sh !== '' && L[k].sh != null).sort().slice(-5), m28 = last(28), n28 = m28.filter(x => L[x]?.done).length, w7 = last(7).map(x => D(x).sl ?? null), a7 = mean(w7.filter(x => x != null)), s = C.ses(day);
   $('d-sub').textContent = day === now() ? (s ? `Today: ${low(s.title)}, ${(s.dist / 1000).toFixed(1)} km.` : ok ? 'No swim today.' : '') : `${wd(day)} ${dm(day)}`;
   $('d-28').innerHTML = `<span>Last 28 days</span><b class="num">${n28}</b><small>${n28 === 1 ? 'swim' : 'swims'}</small><i class="dots" aria-hidden="true">${m28.map(x => `<i class="${L[x]?.done ? 'on' : ''}"></i>`).join('')}</i>`;
-  const shv = sh.length ? L[sh.at(-1)].sh : null; $('hs').innerHTML = [['sleep', 'Sleep', d.sl == null ? '' : h1(d.sl) + ' h', 23], ['today', 'Shoulder', shv == null ? '' : shv + ' / 10', 41], ['food', 'Protein', e.p ? n0(e.p) + ' g' : '', 64]].map(([h, t, v, y]) => `<a href="#${h}" style="top:${y}%"><i aria-hidden="true"></i><span><small>${t}</small>${v ? `<b class="num">${v}</b>` : ''}</span></a>`).join('');
+  const shv = sh.length ? L[sh.at(-1)].sh : null; $('hs').innerHTML = [['sleep', 'Sleep', d.sl == null ? '' : h1(d.sl) + ' h', 23], ['today', 'Shoulder', shv == null ? '' : shv + ' / 10', 41], ['food', 'Food', d.f ? LV[T.level(Math.min(e.p / nd.p[0], e.c / nd.c[0]), 1)] : '', 64]].map(([h, t, v, y]) => `<a href="#${h}" style="top:${y}%"><i aria-hidden="true"></i><span><small>${t}</small>${v ? `<b class="num">${v}</b>` : ''}</span></a>`).join('');
   $('d-cards').innerHTML = `<a class="dc in" href="${ih}"><span class="di">${ic('note')}</span><span class="dg">${ic('go')}</span><h3>Note for the day</h3><p class="it">${it}</p></a>`
   + card('#sleep', 'moon', 'Sleep', a7 == null ? 'Hours, bedtime, quality' : `7-day average ${h1(a7)} h`, d.sl == null ? null : h1(d.sl), `/ ${st.set.sleep} h`, spark(w7))
-  + card('#food', 'bowl', 'Food', nd ? `Protein, target ${nd.p[0]} to ${nd.p[1]} g` : 'Carbohydrate and protein', d.f ? n0(e.p) : null, 'g', sticks(last(7).map(x => eaten(x).p)))
+  + card('#food', 'bowl', 'Food', d.f ? LV[T.level(Math.min(e.p / nd.p[0], e.c / nd.c[0]), 1)] : 'Tap what you ate', d.f ? d.f.length : null, d.f?.length === 1 ? 'dish' : 'dishes', sticks(last(7).map(x => (D(x).f || []).length)))
   + card('#cost', 'card', 'Costs', st.set.budget ? `Budget ${cash(st.set.budget)}` : 'Spent this month', mo.length ? cash(ms) : null, '', st.set.budget && mo.length ? `<span class="mt" aria-hidden="true"><i class="${ms > st.set.budget ? 'ov' : ''}" style="width:${Math.min(100, ms / st.set.budget * 100)}%"></i></span>` : '', 'co')
   + card('#progress', 'wave', 'Swum this week', ok ? `Plan ${(pl / 1000).toFixed(1)} km` : 'From your session log', (swum.reduce((a, b) => a + b, 0) / 1000).toFixed(1), 'km', sticks(swum))
   + card('#today', 'arm', 'Shoulder pain', sh.length ? `Logged on ${dm(sh.at(-1))}` : 'From your session log', shv, '/ 10', pips(+shv || 0, 10));
@@ -90,15 +96,17 @@ const sleep = () => { const st = C.st(), d = D(), N = last(14), v = N.map(x => D
   const R = Object.entries(st.logs).filter(([x, l]) => +l.rpe && D(x).sl != null), lo = R.filter(([x]) => D(x).sl < g).map(r => +r[1].rpe), hi = R.filter(([x]) => D(x).sl >= g).map(r => +r[1].rpe); $('s-rpe').innerHTML = lo.length >= 3 && hi.length >= 3 ? `<div class="vs"><div><b class="num">${mean(lo).toFixed(1)}</b><span>after less than ${g} h</span></div><div><b class="num">${mean(hi).toFixed(1)}</b><span>after ${g} h or more</span></div></div><details class="tip"><summary aria-label="More about this">i</summary><div><p>Average RPE of your swims. This shows a pattern, not a cause.</p></div></details>` : `<p class="nil">Needs 3 rated swims after short nights and 3 after full ones. You have ${lo.length} and ${hi.length}.</p>`; };
 const stats = a => a.map(([v, t]) => `<div><b class="num">${v === '' ? '<span class="dim">0</span>' : v}</b><span>${t}</span></div>`).join('').replace(/<span class="dim">0<\/span>/g, '<span class="dim" aria-label="no entry">·</span>');
 
-const bullet = (t, v, r) => { const top = r ? Math.max(r[1] * 1.15, v) : Math.max(v, 1); return `<div class="bu"><div><h3>${t}</h3><span class="num">${n0(v)}<small>g</small></span></div><div class="bt" role="img" aria-label="${t} ${n0(v)} g${r ? `, target ${r[0]} to ${r[1]} g` : ''}">${r ? `<u style="left:${r[0] / top * 100}%;width:${(r[1] - r[0]) / top * 100}%"></u>` : ''}<i style="width:${v / top * 100}%"></i></div><p class="s dim">${r ? (v < r[0] ? `${n0(r[0] - v)} g to go. ` : v <= r[1] ? 'In range. ' : 'Above range. ') + `Target ${r[0]} to ${r[1]} g` : 'No target yet'}</p></div>`; };
+const meter = (t, sub, v, lo) => { const l = T.level(v, lo); return `<div class="fm l${l}"><div><h3>${t}</h3><b>${LV[l]}</b></div><p>${sub}</p><span class="fb" aria-hidden="true"><i style="width:${Math.min(100, v / lo * 100)}%"></i></span></div>`; };
+/* three dishes that close the bigger gap */
+const ideas = (e, nd, f) => { const c = e.c / nd.c[0], p = e.p / nd.p[0]; if (c >= 1 && p >= 1) return []; const L = c < .6 && p < .75 ? ['chickrice', 'pho', 'comtam', 'home', 'bunbo'] : p < c && p < 1 ? ['egg', 'milk', 'chicken', 'fish', 'tofu'] : ['banana', 'fruit', 'bread', 'rice', 'yogurt'], had = new Set(f.map(i => i.k)); return [...L.filter(k => !had.has(k)), ...L].slice(0, 3); };
 const food = () => { const st = C.st(), d = D(), e = eaten(), nd = need(), mi = Math.round(secs(day)), f = d.f || [];
-  $('e-w').value = st.p.weight; $('e-why').textContent = nd ? (mi ? `${mi} minutes in the water` : 'No swim today.') : 'Enter your weight to get targets.';
-  $('e-b').innerHTML = bullet('Carbohydrate', e.c, nd?.c) + bullet('Protein', e.p, nd?.p);
-  $('e-wa').innerHTML = `<h3>Water</h3><b class="num">${h1((d.w || 0) / 1000)}<small>L</small></b><button data-ml="-250" aria-label="Remove 250 ml"${d.w ? '' : ' disabled'}>−</button><button data-ml="250" aria-label="Add 250 ml">+</button>`;
-  const own = [], seen = new Set(); for (const k of Object.keys(st.days).sort().reverse()) for (const i of st.days[k].f || []) if (i.n && !seen.has(i.n) && own.length < 6) { seen.add(i.n); own.push(i); } $('e-own').hidden = !own.length; $('e-own').innerHTML = own.map((i, x) => `<button data-own="${x}"><b translate="no">${E(i.n)}</b><small>${n0(i.c)} g carbs, ${n0(i.p)} g protein</small></button>`).join(''); $('e-own')._l = own;
-  $('e-q').innerHTML = Object.entries(T.FOODS).map(([k, a]) => `<button data-k="${k}"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('');
-  $('e-l').innerHTML = f.length ? f.map((i, x) => `<li><b${i.k ? '' : ' translate="no"'}>${i.k ? T.FOODS[i.k][0] : E(i.n)}</b><span>${n0(i.c)} g carbs, ${n0(i.p)} g protein</span><button data-x="${x}" aria-label="Delete">×</button></li>`).join('') : '<li class="nil">Nothing logged for this day.</li>';
-  cols('e-ch', { rows: last(7).map(x => ({ l: `${wd(x)} ${dm(x)}`, x: wd(x), v: D(x).f ? eaten(x).p : null })), band: nd?.p, unit: x => n0(x) + ' g', cap: 'Log food and the chart starts here.' }); };
+  $('e-h').textContent = day === now() ? 'Today' : `${wd(day)} ${dm(day)}`; $('e-why').textContent = mi > 45 ? `You swim ${mi} minutes. Eat more rice and noodles than on a rest day.` : mi ? `You swim ${mi} minutes. Eat as usual.` : 'No swim. Eat as usual.';
+  $('e-b').innerHTML = meter('Energy to swim', 'Rice, noodles, bread, fruit', e.c, nd.c[0]) + meter('Muscle recovery', 'Meat, fish, eggs, milk', e.p, nd.p[0]);
+  const id = ideas(e, nd, f); $('e-s').innerHTML = id.length ? `<h3>Good to add</h3><div>${id.map(k => `<button data-k="${k}">${T.FOODS[k][0]}</button>`).join('')}</div>` : '<h3>You have eaten enough today.</h3>';
+  $('e-wa').innerHTML = `<h3>Water</h3><b class="num">${Math.round((d.w || 0) / 250)}<small>${d.w === 250 ? 'glass' : 'glasses'}</small></b><button data-ml="-250" aria-label="One glass less"${d.w ? '' : ' disabled'}>−</button><button data-ml="250" aria-label="One glass more">+</button>`;
+  const own = [], seen = new Set(); for (const k of Object.keys(st.days).sort().reverse()) for (const i of st.days[k].f || []) if (i.n && !seen.has(i.n) && own.length < 4) { seen.add(i.n); own.push(i); } $('e-own').hidden = !own.length; $('e-own').innerHTML = own.map((i, x) => `<button data-own="${x}"><b translate="no">${E(i.n)}</b></button>`).join(''); $('e-own')._l = own;
+  const tiles = m => Object.entries(T.FOODS).filter(([, a]) => a[3] === m).map(([k, a]) => { const n = f.filter(i => i.k === k).length; return `<button data-k="${k}"${n ? ' class="on"' : ''}><b>${a[0]}</b>${n ? `<i class="num">${n}</i>` : ''}</button>`; }).join(''); $('e-q').innerHTML = tiles(1); $('e-q2').innerHTML = tiles();
+  $('e-l').innerHTML = f.length ? f.map((i, x) => `<li><b${i.k ? '' : ' translate="no"'}>${i.k ? T.FOODS[i.k][0] : E(i.n)}</b><div class="sz" role="group" aria-label="Serving">${['Small', 'Regular', 'Large'].map((t, z) => `<button data-x="${x}" data-z="${z}" aria-pressed="${(i.s ?? 1) === z}">${t}</button>`).join('')}</div><button class="dx" data-x="${x}" aria-label="Delete">×</button></li>`).join('') : '<li class="nil">Nothing logged for this day.</li>'; };
 
 const cost = () => { const st = C.st(), all = st.cost, mo = month(day), ms = sum(mo), b = st.set.budget, ym = day.slice(0, 7), M = Array.from({ length: 6 }, (_, i) => { const x = new Date(+ym.slice(0, 4), +ym.slice(5) - 6 + i, 1); return S.iso(x).slice(0, 7); }), sw = Object.keys(st.logs).filter(k => k.slice(0, 7) === ym && st.logs[k].done && DATEK.test(k)), yr = all.filter(c => c.d.slice(0, 4) === ym.slice(0, 4)), nm = x => MO[x.slice(5) - 1] + ' ' + x.slice(0, 4);
   $('k-d').value ||= day; $('k-cur').value = st.set.cur; if (document.activeElement !== $('k-bud')) $('k-bud').value = b ? Lang.t(n0(b)) : '';
@@ -123,12 +131,14 @@ $('d-prog').addEventListener('click', e => { const a = e.target.closest('[data-s
 $('v-sleep').addEventListener('change', e => { const i = e.target, k = i.id.slice(2); if (k === 'goal') { if (i.value && i.validity.valid) { C.st().set.sleep = +i.value; C.save(); } } else if (['bed', 'wake', 'sl', 'hr'].includes(k)) { if (!i.validity.valid) return; const o = { [k]: i.value === '' ? undefined : k === 'sl' || k === 'hr' ? +i.value : i.value }, d = { ...D(), ...o }; if ((k === 'bed' || k === 'wake') && d.bed && d.wake) o.sl = T.span(d.bed, d.wake); put(o); } else return; sleep(); strip(); });
 $('s-q').onclick = e => { const q = +e.target.closest('button')?.dataset.q; if (!q) return; put({ q: D().q === q ? undefined : q }); sleep(); $('s-q').children[q - 1].focus({ preventScroll: true }); };
 const eat = i => { const d = day; put({ f: [...(D().f || []), i] }); food(); strip(); C.toast('Food added.', () => { const f = [...(D(d).f || [])], n = f.indexOf(i); if (n >= 0) f.splice(n, 1); put({ f: f.length ? f : undefined }, d); draw(); }); };
-$('e-q').onclick = e => { const k = e.target.closest('button')?.dataset.k; if (k) { eat({ k, c: T.FOODS[k][2], p: T.FOODS[k][3] }); $('e-q').querySelector(`[data-k=${k}]`).focus({ preventScroll: true }); } };
+$('v-food').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, box = b.parentElement.id; eat({ k, c: T.FOODS[k][1], p: T.FOODS[k][2] }); (box ? $(box).querySelector(`[data-k=${k}]`) : $('e-s').querySelector('button'))?.focus({ preventScroll: true }); });
 $('e-own').onclick = e => { const b = e.target.closest('button'); if (b) eat({ ...$('e-own')._l[b.dataset.own] }); };
-$('e-f').onsubmit = e => { e.preventDefault(); const n = $('e-n').value.trim(), c = $('e-c').value, p = $('e-p').value; $('e-e').textContent = !n ? 'Enter a name.' : c === '' && p === '' ? 'Enter grams of carbohydrate or protein.' : ''; if ($('e-e').textContent) return; eat({ n: n.slice(0, 60), c: +c || 0, p: +p || 0 }); e.target.reset(); };
-$('e-l').onclick = e => { const x = e.target.closest('button')?.dataset.x; if (x == null) return; const d = day, was = D().f, f = was.filter((_, i) => i !== +x); put({ f: f.length ? f : undefined }); draw(); C.toast('Deleted.', () => { put({ f: was }, d); draw(); }); };
+$('e-f').onsubmit = e => { e.preventDefault(); $('e-e').textContent = $('e-n').value.trim() ? 'Now choose what it is mostly made of.' : 'Enter a name.'; };
+$('e-f').onclick = e => { const m = e.target.closest('button')?.dataset.m; if (!m) return; e.preventDefault(); const n = $('e-n').value.trim(); $('e-e').textContent = n ? '' : 'Enter a name.'; if (!n) return $('e-n').focus(); eat({ n: n.slice(0, 60), c: T.KIND[m][0], p: T.KIND[m][1] }); $('e-f').reset(); };
+$('e-l').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = day, was = D().f, x = +b.dataset.x;
+  if (b.dataset.z) { const z = +b.dataset.z, r = T.SIZE[z] / T.SIZE[was[x].s ?? 1]; put({ f: was.map((i, n) => { if (n !== x) return i; const { s, ...o } = i; return { ...o, c: i.c * r, p: i.p * r, ...(z === 1 ? {} : { s: z }) }; }) }); draw(); return $('e-l').querySelector(`[data-x="${x}"][data-z="${z}"]`).focus({ preventScroll: true }); }
+  const f = was.filter((_, i) => i !== x); put({ f: f.length ? f : undefined }); draw(); C.toast('Deleted.', () => { put({ f: was }, d); draw(); }); };
 $('e-wa').onclick = e => { const m = +e.target.closest('button')?.dataset.ml; if (!m) return; put({ w: Math.max(0, (D().w || 0) + m) || undefined }); food(); $('e-wa').querySelector(`[data-ml="${m}"]`)?.focus({ preventScroll: true }); };
-$('e-w').onchange = e => { if (e.target.validity.valid) { C.weight(e.target.value); food(); } };
 $('k-c').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (c) { cat = c; cost(); $('k-c').querySelector(`[data-c=${c}]`).focus({ preventScroll: true }); } };
 $('k-f').onsubmit = e => { e.preventDefault(); const st = C.st(), a = T.money($('k-a').value, st.set.cur), d = $('k-d').value; $('k-e').textContent = !(a > 0) ? 'Enter an amount.' : !DATEK.test(d) ? 'Choose a date.' : ''; if ($('k-e').textContent) return; const c = { id: 'n' + Date.now(), d, a, c: cat, n: $('k-n').value.trim().slice(0, 80) }; st.cost.push(c); C.save(); $('k-a').value = $('k-n').value = ''; day = d; draw(); C.toast('Cost added.', () => { const s = C.st(); s.cost = s.cost.filter(x => x.id !== c.id); C.save(); draw(); }); };
 $('k-a').onblur = e => { const a = T.money(e.target.value, C.st().set.cur); if (a) e.target.value = C.st().set.cur === 'VND' ? Lang.t(n0(a)) : a; };

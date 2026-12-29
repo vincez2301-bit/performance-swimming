@@ -63,7 +63,6 @@ Height (cm) ¦ Chiều cao (cm)
 Arm span (cm) ¦ Sải tay (cm)
 Arms out wide, fingertip to fingertip ¦ Dang ngang hai tay, đo từ đầu ngón này đến đầu ngón kia
 Weight (kg) ¦ Cân nặng (kg)
-Only used for pull-up loads ¦ Chỉ dùng để tính tạ khi kéo xà
 Max pull-ups ¦ Kéo xà tối đa (lần)
 Schedule and focus ¦ Lịch tập và trọng tâm
 Days you can swim (up to 6) ¦ Những ngày bạn bơi được (tối đa 6)
@@ -159,8 +158,6 @@ Last 28 days ¦ 28 ngày qua
 swim ¦ buổi bơi
 swims ¦ buổi bơi
 Shoulder ¦ Vai
-Protein ¦ Chất đạm
-Carbohydrate ¦ Chất bột đường
 Note for the day ¦ Lưu ý trong ngày
 Shoulder pain was # out of 10 on ~. ¦ Vai đau $1/10 vào $2.
 Leave the paddles out and shorten the session if it hurts. ¦ Đừng dùng bàn quạt, và rút ngắn buổi tập nếu còn đau.
@@ -173,10 +170,7 @@ If the warm-up feels heavy, swim it easy instead. ¦ Nếu khởi động đã t
 Last night is not logged yet. ¦ Bạn chưa ghi giấc ngủ đêm qua.
 It takes ten seconds. ¦ Chỉ mất mười giây.
 This month is ~ over budget. ¦ Tháng này vượt ngân sách $1.
-# g of protein left to reach your range today. ¦ Hôm nay còn thiếu $1 g đạm để đạt mức khuyến nghị.
 You swim # m today. ¦ Hôm nay bạn bơi $1 m.
-Aim for # to # g of carbohydrate. ¦ Nên ăn $1 đến $2 g chất bột đường.
-Add your weight on the food page to get daily targets. ¦ Nhập cân nặng ở trang Ăn uống để có mức cần ăn mỗi ngày.
 Everything is logged. ¦ Bạn đã ghi đủ.
 Enjoy the swim. ¦ Chúc bạn bơi vui.
 Rest day. ¦ Ngày nghỉ.
@@ -184,8 +178,6 @@ You get stronger while you recover. ¦ Cơ thể khỏe lên trong lúc hồi ph
 Add ¦ Thêm
 Hours, bedtime, quality ¦ Số giờ, giờ đi ngủ, chất lượng
 7-day average # h ¦ Trung bình 7 ngày: $1 giờ
-Protein, target # to # g ¦ Chất đạm, cần $1 đến $2 g
-Carbohydrate and protein ¦ Chất bột đường và chất đạm
 Budget ~ ¦ Ngân sách $1
 Spent this month ¦ Đã chi tháng này
 Swum this week ¦ Đã bơi tuần này
@@ -239,59 +231,26 @@ You have # and #. ¦ Bạn đang có $1 và $2 buổi.
 no entry ¦ chưa ghi
 Show as table ¦ Xem dạng bảng
 Adults are advised to sleep 7 hours or more a night. Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/">AASM and SRS, 2015</a>. If poor sleep lasts for weeks, see a doctor. ¦ Người lớn nên ngủ từ 7 giờ mỗi đêm. Nguồn: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/">AASM và SRS, 2015</a>. Nếu mất ngủ kéo dài nhiều tuần, hãy đi khám.
-Against your target ¦ So với mức cần ăn
-# minutes in the water: # to # g of carbohydrate per kg. ¦ Bơi $1 phút: $2 đến $3 g chất bột đường cho mỗi kg.
-No swim: # to # g of carbohydrate per kg. ¦ Không bơi: $1 đến $2 g chất bột đường cho mỗi kg.
-Enter your weight to get targets. ¦ Nhập cân nặng để có mức cần ăn.
-# g to go. ¦ Còn thiếu $1 g.
-In range. ¦ Đã đủ.
-Above range. ¦ Trên mức khuyến nghị.
-Target # to # g ¦ Cần $1 đến $2 g
-No target yet ¦ Chưa có mức cần ăn
-Carbohydrate # g ¦ Chất bột đường $1 g
-Protein # g ¦ Chất đạm $1 g
-target # to # g ¦ cần $1 đến $2 g
 Water ¦ Nước
-Remove 250 ml ¦ Bớt 250 ml
-Add 250 ml ¦ Thêm 250 ml
-Your weight (kg) ¦ Cân nặng (kg)
+glass ¦ ly
+glasses ¦ ly
+One glass less ¦ Bớt một ly
+One glass more ¦ Thêm một ly
 Add food ¦ Thêm món
-Approximate values. ¦ Số liệu gần đúng.
-Use the label when there is one. ¦ Nếu có nhãn thì theo nhãn.
 Name ¦ Tên món
-Carbohydrate (g) ¦ Chất bột đường (g)
-Protein (g) ¦ Chất đạm (g)
 Eaten ¦ Đã ăn
-Protein, last 7 days ¦ Chất đạm, 7 ngày qua
-# g carbs, # g protein ¦ $1 g chất bột đường, $2 g đạm
 Nothing logged for this day. ¦ Ngày này chưa ghi gì.
-Log food and the chart starts here. ¦ Ghi món ăn là biểu đồ bắt đầu hiện.
 Enter a name. ¦ Nhập tên món.
-Enter grams of carbohydrate or protein. ¦ Nhập số gam chất bột đường hoặc đạm.
 Food added. ¦ Đã thêm món.
 Deleted. ¦ Đã xóa.
-Cooked rice ¦ Cơm trắng
-1 bowl, 150 g ¦ 1 bát, 150 g
 Rice noodles ¦ Bún, bánh phở
-cooked, # g ¦ đã nấu, $1 g
 Bread ¦ Bánh mì
-2 slices, 60 g ¦ 2 lát, 60 g
 Oats ¦ Yến mạch
-dry, 40 g ¦ khô, 40 g
 Sweet potato ¦ Khoai lang
 # g ¦ $1 g
 Banana ¦ Chuối
-1 medium ¦ 1 quả vừa
-Eggs ¦ Trứng gà
-2 large ¦ 2 quả to
 Chicken breast ¦ Ức gà
-Lean beef ¦ Bò nạc
 Fish ¦ Cá
-Firm tofu ¦ Đậu phụ
-Milk ¦ Sữa tươi
-1 glass, 250 ml ¦ 1 ly, 250 ml
-Targets: carbohydrate by training time from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, protein at 1.4 to 2.0 g per kg from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. The minute limits between levels are this site's choice. ¦ Mức cần ăn: chất bột đường theo thời gian tập từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a>, chất đạm 1,4 đến 2,0 g cho mỗi kg từ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. Mốc số phút giữa các mức do trang này tự đặt.
-With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
 Add a cost ¦ Thêm khoản chi
 Category ¦ Loại chi
 Amount ¦ Số tiền
@@ -605,6 +564,65 @@ Freestyle, second 100 m faster than the first ¦ Tự do, 100 m sau nhanh hơn 1
 @, in groups of 4: from 80% to 90% ¦ $1, mỗi nhóm 4 lượt: từ 80% đến 90% sức
 If your stroke breaks down, ease off. ¦ Nếu không giữ được kỹ thuật, hãy bơi nhẹ lại.
 @, fewer strokes and seconds each rep ¦ $1, mỗi lượt bớt quạt tay và bớt giây
+Tap what you ate. The site estimates one normal serving of each dish, so the answer is a rough guide. ¦ Chạm vào món bạn đã ăn. Trang ước lượng theo một suất bình thường, nên kết quả chỉ để tham khảo.
+It uses the weight in your profile, or 65 kg when that is empty, and how long you swim that day. Based on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. ¦ Trang tính theo cân nặng trong Hồ sơ (chưa nhập thì lấy 65 kg) và thời gian bơi hôm đó. Dựa trên <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a> và <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>.
+With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
+Which meals did you have? ¦ Bạn đã ăn bữa chính nào?
+Anything else? ¦ Bạn còn ăn thêm gì?
+Meals ¦ Bữa chính
+Extras ¦ Ăn thêm
+Something else ¦ Món khác
+Name of the dish ¦ Tên món
+What is it mostly? ¦ Món này chủ yếu là gì?
+Mostly rice, noodles, bread ¦ Nhiều cơm, bún, bánh
+Mostly meat, fish, eggs ¦ Nhiều thịt, cá, trứng
+Both ¦ Có cả hai
+Light, vegetables ¦ Món nhẹ, rau
+For food advice and pull-up loads ¦ Để gợi ý ăn uống và mức tạ kéo xà
+Nothing yet ¦ Chưa ghi
+Eat more ¦ Cần ăn thêm
+Almost enough ¦ Gần đủ
+Enough ¦ Đủ rồi
+Have a little more meat, fish, eggs or milk today. ¦ Hôm nay nên ăn thêm ít thịt, cá, trứng hoặc uống sữa.
+Have rice, noodles or bread before and after. ¦ Nên ăn cơm, bún hoặc bánh mì trước và sau khi bơi.
+Tap what you ate ¦ Chạm vào món đã ăn
+dish ¦ món
+dishes ¦ món
+You swim # minutes. ¦ Bơi $1 phút.
+Eat more rice and noodles than on a rest day. ¦ Nên ăn nhiều cơm, bún hơn ngày nghỉ.
+Eat as usual. ¦ Ăn như bình thường.
+No swim. ¦ Không có buổi bơi.
+Energy to swim ¦ Sức để bơi
+Rice, noodles, bread, fruit ¦ Cơm, bún, bánh mì, trái cây
+Muscle recovery ¦ Hồi phục cơ
+Meat, fish, eggs, milk ¦ Thịt, cá, trứng, sữa
+Good to add ¦ Nên ăn thêm
+You have eaten enough today. ¦ Bạn đã ăn đủ cho ngày này.
+Serving ¦ Khẩu phần
+Small ¦ Ít
+Regular ¦ Vừa
+Large ¦ Nhiều
+Now choose what it is mostly made of. ¦ Giờ chọn món này chủ yếu là gì.
+Home-cooked rice meal ¦ Cơm nhà
+Beef pho ¦ Phở bò
+Rice with grilled pork ¦ Cơm sườn
+Chicken rice ¦ Cơm gà
+Hue beef noodle soup ¦ Bún bò Huế
+Bun cha ¦ Bún chả
+Hu tieu ¦ Hủ tiếu
+Banh mi with meat ¦ Bánh mì thịt
+Fried rice ¦ Cơm rang
+Sticky rice ¦ Xôi
+Rice porridge with meat ¦ Cháo thịt
+Instant noodles with egg ¦ Mì tôm trứng
+2 eggs ¦ 2 quả trứng
+Beef ¦ Thịt bò
+Tofu ¦ Đậu phụ
+Glass of milk ¦ Ly sữa
+Yogurt ¦ Sữa chua
+Protein shake ¦ Sữa whey
+Fruit ¦ Trái cây
+Bowl of rice ¦ Bát cơm trắng
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
@@ -1361,7 +1379,7 @@ Every dryland session opens with two exercises for the rotator cuff and shoulder
 Most studies measured risk factors, not actual injuries. ¦ Phần lớn nghiên cứu đo yếu tố nguy cơ, không đo số ca chấn thương thật.
 What your arm span says about your stroke ¦ Sải tay cho biết gì về cách bạn quạt tay
 Greater height and arm span go with a longer stroke, and upper-body pulling strength is linked to sprint speed. A review of young swimmers found no clear link between body fat and results. ¦ Người cao và sải tay dài thường có bước bơi dài hơn, và sức kéo thân trên có liên quan đến tốc độ nước rút. Một bài tổng quan ở vận động viên trẻ không thấy liên hệ rõ giữa mỡ cơ thể và thành tích.
-Your arm span gives your own reference range for stroke count. Weight and pull-ups are only used to set gym loads. This site does not ask for body fat and sets no weight goals. ¦ Sải tay cho ra khoảng số quạt tay tham khảo của riêng bạn. Cân nặng và số lần kéo xà chỉ dùng để tính tạ. Trang này không hỏi mỡ cơ thể và không đặt mục tiêu cân nặng.
+Your arm span gives your own reference range for stroke count. Weight is used for food advice and gym loads, pull-ups for gym loads. This site does not ask for body fat and sets no weight goals. ¦ Sải tay cho ra khoảng số quạt tay tham khảo của riêng bạn. Cân nặng dùng để gợi ý ăn uống và tính tạ, số lần kéo xà dùng để tính tạ. Trang này không hỏi mỡ cơ thể và không đặt mục tiêu cân nặng.
 The reference range is a site convention. Stroke length and rate balance differently for everyone, so compare with yourself over time. ¦ Khoảng tham khảo là quy ước của trang này. Mỗi người có cách cân bằng riêng giữa độ dài bước bơi và tần số quạt tay, nên hãy so với chính mình theo thời gian.
 2024 sprint swimming review ¦ Tổng quan 2024 về bơi nước rút
 Review of fitness in young swimmers ¦ Tổng quan về thể lực vận động viên bơi trẻ

@@ -13,4 +13,10 @@ test('bad entries are dropped and older sleep notes are kept', () => {
   assert.equal(x.cost.length, 1); assert.deepEqual(x.set, { sleep: 8, budget: '', cur: 'VND' });
   assert.deepEqual(T.clean({}, {}), { days: {}, cost: [], set: T.SET() });
 });
-test('foods and categories have Vietnamese names', () => { for (const s of [...Object.values(T.FOODS).flatMap(f => f.slice(0, 2)), ...Object.values(T.CATS)]) assert.ok(Lang.tr(s), s); });
+test('foods and categories have Vietnamese names', () => { for (const s of [...Object.values(T.FOODS).map(f => f[0]), ...Object.values(T.CATS)]) assert.ok(Lang.tr(s), s); });
+
+test('food is judged in words, and serving size survives a reload', () => {
+  assert.deepEqual([0, 50, 80, 100, 300].map(v => T.level(v, 100)), [0, 1, 2, 3, 3]);
+  const f = [{ k: 'pho', c: 84, p: 33.6, s: 2 }, { n: 'x', c: 8, p: 30 }]; assert.deepEqual(T.clean({ days: { '2026-12-01': { f } } }, {}).days['2026-12-01'].f, f);
+  assert.ok(Object.values(T.FOODS).every(a => a.length >= 3 && a[1] >= 0 && a[2] >= 0));
+});
