@@ -236,12 +236,8 @@ glass ¦ ly
 glasses ¦ ly
 One glass less ¦ Bớt một ly
 One glass more ¦ Thêm một ly
-Add food ¦ Thêm món
 Name ¦ Tên món
-Eaten ¦ Đã ăn
-Nothing logged for this day. ¦ Ngày này chưa ghi gì.
 Enter a name. ¦ Nhập tên món.
-Food added. ¦ Đã thêm món.
 Deleted. ¦ Đã xóa.
 Rice noodles ¦ Bún, bánh phở
 Bread ¦ Bánh mì
@@ -382,7 +378,6 @@ Ready? ¦ Sẵn sàng?
 Log ¦ Nhật ký
 14 nights ¦ 14 đêm
 Averages ¦ Trung bình
-Add food ¦ Thêm món
 7 days ¦ 7 ngày
 Month ¦ Tháng
 History ¦ Lịch sử
@@ -564,14 +559,7 @@ Freestyle, second 100 m faster than the first ¦ Tự do, 100 m sau nhanh hơn 1
 @, in groups of 4: from 80% to 90% ¦ $1, mỗi nhóm 4 lượt: từ 80% đến 90% sức
 If your stroke breaks down, ease off. ¦ Nếu không giữ được kỹ thuật, hãy bơi nhẹ lại.
 @, fewer strokes and seconds each rep ¦ $1, mỗi lượt bớt quạt tay và bớt giây
-Tap what you ate. The site estimates one normal serving of each dish, so the answer is a rough guide. ¦ Chạm vào món bạn đã ăn. Trang ước lượng theo một suất bình thường, nên kết quả chỉ để tham khảo.
-It uses the weight in your profile, or 65 kg when that is empty, and how long you swim that day. Based on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>. ¦ Trang tính theo cân nặng trong Hồ sơ (chưa nhập thì lấy 65 kg) và thời gian bơi hôm đó. Dựa trên <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950062/table/nutrients-11-03017-t002">Nutrients, 2019</a> và <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">ISSN, 2017</a>.
 With diabetes, kidney disease or a past eating disorder, follow your doctor instead. ¦ Nếu bị tiểu đường, bệnh thận hoặc từng rối loạn ăn uống, hãy theo chỉ định của bác sĩ.
-Which meals did you have? ¦ Bạn đã ăn bữa chính nào?
-Anything else? ¦ Bạn còn ăn thêm gì?
-Meals ¦ Bữa chính
-Extras ¦ Ăn thêm
-Something else ¦ Món khác
 Name of the dish ¦ Tên món
 What is it mostly? ¦ Món này chủ yếu là gì?
 Mostly rice, noodles, bread ¦ Nhiều cơm, bún, bánh
@@ -583,21 +571,7 @@ Nothing yet ¦ Chưa ghi
 Eat more ¦ Cần ăn thêm
 Almost enough ¦ Gần đủ
 Enough ¦ Đủ rồi
-Have a little more meat, fish, eggs or milk today. ¦ Hôm nay nên ăn thêm ít thịt, cá, trứng hoặc uống sữa.
 Have rice, noodles or bread before and after. ¦ Nên ăn cơm, bún hoặc bánh mì trước và sau khi bơi.
-Tap what you ate ¦ Chạm vào món đã ăn
-dish ¦ món
-dishes ¦ món
-You swim # minutes. ¦ Bơi $1 phút.
-Eat more rice and noodles than on a rest day. ¦ Nên ăn nhiều cơm, bún hơn ngày nghỉ.
-Eat as usual. ¦ Ăn như bình thường.
-No swim. ¦ Không có buổi bơi.
-Energy to swim ¦ Sức để bơi
-Rice, noodles, bread, fruit ¦ Cơm, bún, bánh mì, trái cây
-Muscle recovery ¦ Hồi phục cơ
-Meat, fish, eggs, milk ¦ Thịt, cá, trứng, sữa
-Good to add ¦ Nên ăn thêm
-You have eaten enough today. ¦ Bạn đã ăn đủ cho ngày này.
 Serving ¦ Khẩu phần
 Small ¦ Ít
 Regular ¦ Vừa
@@ -623,6 +597,87 @@ Yogurt ¦ Sữa chua
 Protein shake ¦ Sữa whey
 Fruit ¦ Trái cây
 Bowl of rice ¦ Bát cơm trắng
+Swimmers are advised to match rice, noodles and bread to the day's training, and to eat protein right after key sessions and evenly through the day. Source: <a href="https://pubmed.ncbi.nlm.nih.gov/24903758/">Nutrition for swimming, 2014</a>. ¦ Người tập bơi nên ăn cơm, bún, bánh mì theo lượng tập trong ngày, ăn đạm ngay sau buổi chính và rải đều các bữa. Nguồn: <a href="https://pubmed.ncbi.nlm.nih.gov/24903758/">Nutrition for swimming, 2014</a>.
+Servings are this site's estimates, for the weight in your profile or 65 kg when that is empty. The limits for "too little" are this site's choice. Effort before and after eating shows a pattern, not a cause. ¦ Khẩu phần do trang ước lượng theo cân nặng trong Hồ sơ, chưa nhập thì lấy 65 kg. Mốc "còn thiếu" do trang tự đặt. So sánh mức gắng sức chỉ cho thấy xu hướng, chưa phải nguyên nhân.
+Swim time ¦ Giờ bơi
+Early, before breakfast ¦ Sáng sớm, trước bữa sáng
+Late morning ¦ Cuối buổi sáng
+Afternoon ¦ Buổi chiều
+Night, after dinner ¦ Tối, sau bữa tối
+Analysis ¦ Phân tích
+Last 7 days ¦ 7 ngày qua
+Around swims ¦ Quanh buổi bơi
+Enough? ¦ Đủ chưa?
+Try: ¦ Gợi ý:
+logged ¦ đã ghi
+Morning ¦ Sáng
+Midday ¦ Trưa
+Snack ¦ Ăn nhẹ
+Evening ¦ Tối
+Before your swim ¦ Trước khi bơi
+After your swim ¦ Sau khi bơi
+Swim, # minutes ¦ Bơi $1 phút
+Skipped ¦ Bỏ bữa
+Skipped this meal ¦ Tôi bỏ bữa này
+Save and close ¦ Xong
+Add a banana or bread. ¦ Thêm chuối hoặc bánh mì.
+Add meat, fish, eggs or milk. ¦ Thêm thịt, cá, trứng hoặc sữa.
+A swim day needs more rice and noodles than a rest day. ¦ Ngày bơi cần nhiều cơm, bún hơn ngày nghỉ.
+A lighter day. ¦ Hôm nay tập nhẹ hoặc nghỉ.
+Eat as usual. ¦ Ăn như bình thường.
+Rice, noodles, bread, fruit ¦ Cơm, bún, bánh mì, trái cây
+Meat, fish, eggs, milk ¦ Thịt, cá, trứng, sữa
+About 1 bowl of rice to go ¦ Còn khoảng 1 bát cơm
+About # bowls of rice to go ¦ Còn khoảng $1 bát cơm
+About 1 serving to go ¦ Còn khoảng 1 phần
+About # servings to go ¦ Còn khoảng $1 phần
+Eat more on swim days ¦ Ngày bơi cần ăn nhiều hơn
+Eat more on swim days. ¦ Ngày bơi cần ăn nhiều hơn.
+Add a bowl of rice to the meal after your swim. ¦ Thêm một bát cơm vào bữa sau khi bơi.
+Eat better after you swim ¦ Bữa sau khi bơi chưa đủ chất
+Eat better after you swim. ¦ Bữa sau khi bơi chưa đủ chất.
+That meal is often short of meat, fish, eggs or milk. ¦ Bữa đó thường thiếu thịt, cá, trứng hoặc sữa.
+You often swim on an empty stomach ¦ Bạn hay bơi khi bụng đói
+You often swim on an empty stomach. ¦ Bạn hay bơi khi bụng đói.
+Try a banana or bread about an hour before. ¦ Thử ăn chuối hoặc bánh mì trước khi bơi khoảng một giờ.
+Your meals match your training ¦ Bạn ăn hợp với lịch tập
+Keep eating like this. ¦ Cứ giữ cách ăn này.
+Log 3 days to get advice ¦ Ghi 3 ngày để có nhận xét
+Two main meals make a day count. ¦ Mỗi ngày cần ghi ít nhất hai bữa chính.
+You have #. ¦ Bạn đã ghi đủ $1 ngày.
+Morning is your weak meal ¦ Bữa sáng thường thiếu đạm nhất
+Morning is your weak meal. ¦ Bữa sáng thường thiếu đạm nhất.
+Midday is your weak meal ¦ Bữa trưa thường thiếu đạm nhất
+Midday is your weak meal. ¦ Bữa trưa thường thiếu đạm nhất.
+Evening is your weak meal ¦ Bữa tối thường thiếu đạm nhất
+Evening is your weak meal. ¦ Bữa tối thường thiếu đạm nhất.
+Add eggs, milk, meat or fish to it. ¦ Hãy thêm trứng, sữa, thịt hoặc cá.
+Ate enough on # of # swim days ¦ $1/$2 ngày bơi ăn đủ cơm, bún
+Food against training ¦ Ăn có theo kịp buổi tập
+Seven days: the outline is what the day needs, the fill is what you ate ¦ Bảy ngày: khung là lượng cần ăn, phần tô là lượng đã ăn
+Needed ¦ Cần ăn
+Eaten ¦ Đã ăn
+Too little on a swim day ¦ Thiếu trong ngày bơi
+Meals with enough meat or fish ¦ Các bữa đủ thịt, cá
+# meals a day with enough meat or fish ¦ Mỗi ngày $1 bữa đủ thịt, cá
+Too little ¦ Còn thiếu
+Not logged ¦ Chưa ghi
+Eating before you swim ¦ Ăn trước khi bơi
+effort after eating ¦ gắng sức khi đã ăn
+effort on an empty stomach ¦ gắng sức khi bụng đói
+Needs 3 rated swims of each kind. ¦ Cần mỗi loại 3 buổi có chấm mức gắng sức.
+after eating ¦ khi đã ăn
+on an empty stomach ¦ khi bụng đói
+The meal after your swim ¦ Bữa sau khi bơi
+had enough meat, fish, eggs or milk ¦ buổi có đủ thịt, cá, trứng hoặc sữa
+Finish a swim and log that day to see this. ¦ Bơi xong một buổi và ghi bữa ăn hôm đó để xem mục này.
+Before your swim: light and easy to digest. ¦ Trước khi bơi: ăn nhẹ, dễ tiêu.
+After your swim: rice or noodles with meat or fish. ¦ Sau khi bơi: cơm hoặc bún kèm thịt, cá.
+Something small is fine. ¦ Ăn một chút là được.
+Rice or noodles with meat, fish or eggs. ¦ Cơm hoặc bún kèm thịt, cá hoặc trứng.
+Good now ¦ Hợp lúc này
+Other dishes ¦ Các món khác
+Not in the list ¦ Món chưa có ở trên
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
