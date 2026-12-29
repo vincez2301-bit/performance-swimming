@@ -222,6 +222,8 @@ $('k-l').onclick = e => { const x = e.target.closest('button')?.dataset.x; if (!
 $('k-bud').onchange = e => { const s = C.st().set; s.budget = T.money(e.target.value, s.cur) || ''; C.save(); e.target.blur(); cost(); }; $('k-cur').onchange = e => { C.st().set.cur = e.target.value; C.save(); cost(); };
 $('k-cur').innerHTML = Object.keys(T.CUR).map(k => `<option translate="no">${k}</option>`).join('');
 $('d-vr').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v) { span6 = v === '1'; vols(); $('d-vr').querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); } };
-return { draw, vol, cols, ask: (k, d) => { if (d) day = d; ask(k); }, score: d => scoreOf(d), today() { day = now(); } };
+/* the few numbers the home page shows */
+const facts = () => { const t = now(), st = C.st(), Q = C.Q(), x = D(t), w = last(7, t), sl = w.map(d => D(d).sl ?? null), p = Q.p, pb = S.parse(p?.pb), mo = month(t); return { ready: scoreOf(t)?.n, trend: last(14, t).map(d => scoreOf(d)?.n ?? null), sleep: sl, avg: mean(sl.filter(v => v != null)), meals: ['m', 'n', 'a', 'e'].filter(k => x.f?.some(i => i.t === k)).length, cost: mo.length ? cash(sum(mo)) : null, gap: Q.weeks.length && pb > Q.m.tg ? pb - Q.m.tg : null, results: [...(p?.results || [])].filter(r => r.stroke === p.stroke && +r.event === +p.event).sort((a, b) => a.date < b.date ? -1 : 1).map(r => S.parse(r.time)).filter(v => v > 0) }; };
+return { facts, draw, vol, cols, ask: (k, d) => { if (d) day = d; ask(k); }, score: d => scoreOf(d), today() { day = now(); } };
 };
 if (typeof module !== 'undefined') module.exports = Track;

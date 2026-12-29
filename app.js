@@ -171,32 +171,11 @@ const name=e=>{const a=e.target.closest?.('#side nav a,#ring');if(!a||document.b
 SB.addEventListener('pointerover',name);SB.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))name(e)});SB.addEventListener('pointerleave',()=>TN.className='');SB.addEventListener('focusout',()=>TN.className='');
 SB.addEventListener('pointermove',e=>{SB.style.setProperty('--mx',e.clientX-SB.offsetLeft+'px');SB.style.setProperty('--my',e.clientY-SB.offsetTop+'px')});
 $('dong').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu')||e.target.closest('a'))$('menu').close()};
-/* four strokes */
-const AR=document.querySelector('.ar').outerHTML;
-const KB=[['free','Freestyle','anh-sang','object-position:100% 30%;--z:1.1;transform-origin:85% 40%'],['back','Backstroke','anh-sang','object-position:22% 0;--z:2.3;transform-origin:26% 0'],['breast','Breaststroke','mat-nuoc','object-position:58% 50%;--z:1.35;transform-origin:52% 50%'],['fly','Butterfly','mat-nuoc','object-position:88% 50%;--z:1.3;transform-origin:88% 90%']];
-$('kieu').innerHTML=KB.map(([k,n,f,s])=>`<a class="ca" href="#drill" data-k="${k}"><img src="${f}.webp" alt="" loading="lazy" style="${s}"><span><small>${pl(Object.values(S.DRILLS).filter(d=>d[0]===k).length,'drill')}</small><b>${n}</b></span>${AR}</a>`).join('');
-$('kieu').onclick=e=>{const a=e.target.closest('a');if(a){ui.lib=a.dataset.k;lib()}};
-/* weekly volume drawn as waves */
-const song=()=>{const has=Q.weeks.length>1,V=has?Q.weeks.map(w=>w.dist):[10.4,11.3,12.4,7.6,12.8,12.9,12.9,7.6,11.7,11.8,7.5,4.5],P=has?Q.weeks.map(w=>w.ph):['base','base','base','base','build','build','build','build','spec','spec','taper','taper'],n=V.length,m=Math.max(...V),W=1200,H=520,X=i=>(i+.5)*W/n,Y=v=>H-v/m*(H-20);
-const g=[];P.forEach(p=>{const l=g[g.length-1];l&&l[0]===p?l[1]++:g.push([p,1])});
-$('s-h').textContent=has?`${n} weeks to race day`:'Build up, then ease off';$('s-p').textContent=has?'':'12-week example';
-const pt=V.map((v,i)=>[X(i),Y(v)]);let d=`M0 ${pt[0][1]}L${pt[0]}`;for(let i=1;i<n;i++){const[a,b]=pt[i-1],[x,y]=pt[i],c=(a+x)/2;d+=`C${c} ${b} ${c} ${y} ${x} ${y}`}d+=`L${W} ${pt[n-1][1]}`;
-$('s-v').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${d}V${H}H0Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="gd">${g.map(x=>`<span style="flex:${x[1]} 1 0">${S.PH[x[0]]}</span>`).join('')}</div>`};
 /* home: the session for today, or the next thing to do */
 const near=(t=now())=>{if(!Q.weeks.length)return{k:'none'};if(t>Q.race)return{k:'over'};const L=logs();
 const all=Q.weeks.flatMap((w,i)=>[...w.sessions.map(s=>({k:'swim',date:s.date,w:i,d:s.d,s,g:w.gym.find(g=>g.d===s.d)})),...w.gym.filter(g=>!w.sessions.some(s=>s.d===g.d)).map(g=>({k:'gym',date:g.date,w:i,d:g.d,g}))]).concat({k:'race',date:Q.race,w:Q.weeks.length-1,d:Q.raceDay}).sort((a,b)=>a.date<b.date?-1:1);
 const x=all.find(a=>a.date===t)||all.find(a=>a.date>t);return{...x,today:x.date===t,done:!!L[x.k==='gym'?x.date+'g':x.date]?.done}};
-const home=()=>{song();const x=near(),has=x.k!=='none'&&x.k!=='over',when=has?FULL[x.d]+' '+dm(x.date):'',mins=s=>`${s.dist.toLocaleString('en')} m, about ${Math.round(s.secs/60)} minutes`,name=x.k==='swim'?x.s.title:x.k==='gym'?'Dryland':x.k==='race'?`Race: ${Q.p.event} m ${S.STROKES[Q.p.stroke].toLowerCase()}`:'',info=x.k==='swim'?mins(x.s)+(x.g?', plus dryland':''):x.k==='gym'?pl(x.g.items.length,'exercise'):x.k==='race'?'Goal '+S.fmt(Q.m.tg,1):'';
-const T=has?[x.today?(x.done?'Today, done':'Today'):'Rest today. Next: '+when,name,info]:x.k==='over'?['Cycle done','Enter a new race day','To build the next cycle']:['Start','Build your plan',''],to=has?'#today':'#profile';
-if(has&&!x.today&&now()<Q.p.start)T[0]='First session: '+when;
-$('quick').textContent=T[1];$('q-s').textContent=has?T[0]+(x.k==='swim'?', '+x.s.dist.toLocaleString('en')+' m':''):x.k==='over'?T[0]:'';$('quick').href=$('n-a').href=to;
-$('n-h').textContent=has?name:x.k==='over'?'This cycle is done':'The plan starts with your numbers';
-$('n-p').textContent=has?`${x.today?'Today':when}. ${info}.`:x.k==='over'?'Review your results in Progress, take a few days off, then enter a new race day.':'Enter your age, current time, goal, race day and weekly km. Your daily sessions show up here.';
-const big=x.k==='swim'?Math.max(...x.s.blocks.map(meters)):1,top=b=>b.items.reduce((a,i)=>i.z>a?i.z:a,'Z1');
-$('mau').innerHTML=x.k==='swim'?x.s.blocks.map(b=>`<div class="ln"><b>${E(b.k)}</b><span class="num">${meters(b).toLocaleString('en')} m</span><i class="${top(b)}" style="--w:${Math.round(meters(b)/big*100)}%"></i></div>`).join(''):x.k==='gym'?x.g.items.map(i=>`<div class="ln"><b>${E(i.name)}</b><span class="num">${E(i.dose)}</span></div>`).join(''):'';
-const p=cur(),tg=S.parse(p.target)>0?p.target:'',left0=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('nay').hidden=!has;
-$('n-a').textContent=has?(x.today?'Open the session':x.k==='race'?'View race day':'Open this session'):'Open profile';
-const left=has?S.dayNo(Q.race)-S.dayNo(now()):0;$('moct').textContent=has?(left?`${pl(left,'day')} to go`:'Today is race day'):'When is your race?';$('moca').textContent=has?'See the full plan':'Open profile';$('moca').href=has?'#plan':'#profile'};
+let HM;const home=()=>{HM??=Home({S,E,pl,FULL,dm,now,Q:()=>Q,parts,posts:PO.length,facts:()=>DB.facts(),lib:k=>{ui.lib=k;lib()},pick:n=>{const f=$('f-event');f.value=n;f.dispatchEvent(new Event('input',{bubbles:true}));location.hash='profile';PG.show('profile','Goal')}});HM(near())};
 const goToday=()=>{const x=near();if(x.w==null)return;ui.w=x.w;ui.d=x.d;week()};
 
 const sesOn=d=>{for(const w of Q.weeks)if(d>=w.from&&d<=w.to)return w.sessions.find(s=>s.date===d)};

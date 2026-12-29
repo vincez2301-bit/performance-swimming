@@ -741,6 +741,25 @@ days ¦ ngày
 Go back ¦ Quay lại
 hours ¦ giờ
 Change ¦ Sửa
+All pages ¦ Các trang
+Four strokes ¦ Bốn kiểu bơi
+Which event do you race? ¦ Bạn thi cự ly nào?
+Your session, every day ¦ Mỗi ngày một buổi tập
+Times, load, technique ¦ Thành tích, kỹ thuật
+Hours and quality ¦ Số giờ, chất lượng
+Tap what you ate ¦ Chạm món đã ăn
+Pool, gear, races ¦ Vé bể, dụng cụ, thi
+# training styles ¦ $1 phong cách
+# articles ¦ $1 bài viết
+day left ¦ ngày nữa thi
+days left ¦ ngày nữa thi
+to your goal ¦ nữa là đạt mục tiêu
+# weeks, # km in all ¦ $1 tuần, tổng cộng $2 km
+readiness ¦ sẵn sàng
+Readiness today ¦ Mức sẵn sàng hôm nay
+meals today ¦ bữa hôm nay
+# m, # min ¦ $1 m, $2 phút
+this month ¦ tháng này
 seconds ¦ giây
 Quick check ¦ Ghi nhanh
 Week # of # ¦ Tuần $1/$2
