@@ -302,21 +302,77 @@ const SETSRC = {
   lad: ['U.S. Masters Swimming, long distance workouts', 'https://www.usms.org/fitness-and-training/articles-and-videos/articles/pool-long-distance-workouts'],
   blk: ['Threshold Training for Development', 'https://static1.squarespace.com/static/516b1c87e4b0fdc6c2413691/t/5ab94b43562fa7a50580521a/1522092869426/Threshold+Training+for+Development+at+All+Distances.pdf'],
 };
+function maker(css, LC, back) {
+  const M = { fx: NOFX };
+  M.it = (n, d, txt, z, o = {}) => {
+    const c = o.tgt ? 'rp' : /Z[234]/.test(z) && d >= 25 && n > 1 && !(o.rest >= 45) ? 'css' : '', F = M.fx[c] || { k: 1, r: 0 }, td = LC && (d === 25 || d === 75) ? d : 0; // 25 and 75 m reps would end mid-pool: swim 25 m easy to the wall, counted in the send-off
+    const sw0 = o.tgt ?? (o.per ?? css * (o.f ?? { Z1: 1.22, Z2: 1.1, Z3: 1, Z4: .95, Z5: .88 }[z])) * d / 100, sw = sw0 * F.k, rest = o.rest ?? 15, sc = c === 'css' ? Math.sqrt(d / 100) * (z === 'Z2' ? .5 : 1) : 1, min = td ? back + 5 : 5;
+    let int = td ? Math.max(o.int ?? up5(sw + rest), up5(sw + min)) : o.int ?? (n > 1 || o.rest ? up5(sw + rest) : null);
+    const base = int; if (F.r && int) int = Math.max(up5(sw + min), Math.round((int + F.r * sc) / 5) * 5);
+    const x = { n, d: td ? d + 25 : d, txt: td ? 'First ' + d + ' m: ' + txt.charAt(0).toLowerCase() + txt.slice(1) + '; last 25 m very easy to the wall' : txt, z, tgt: o.show || o.tgt ? sw : null, int, note: o.note || '', drill: o.drill || null, mix: td ? (z === 'Z1' ? null : { [z]: d, Z1: 25 }) : o.mix || null, secs: n * (int ?? sw) };
+    if (td) x.td = d; if (c && int) x.fit = { c, sw0, k: F.k, gap: o.int ? null : td ? Math.max(rest, min) : rest, base, sc, min }; return x;
+  };
+  return M;
+}
+/* ---------- the set library ---------- */
+const LIBRARY = typeof require === 'function' && typeof module !== 'undefined' ? require('./sets.js') : Sets;
+const IM = 1.13, FALL = { 50: .76, 100: .83, 200: .9, 400: .95 };
+/* a recipe as items for this swimmer; ok(items) says if they fit. Whole rounds first, then a smaller version of one round. */
+function recipe(L, p, css, it, pace, ok) {
+  const G = stageOf(p.age) || STAGES[0], old = G.id === 'a3', LC = p.pool === '50', lvl = p.level || 1, hard = [400, 700, 1000][lvl - 1] * (G.id === 'a2' ? .8 : old ? .65 : 1), Z5 = a => a.reduce((t, x) => t + x.n * (x.mix ? x.mix.Z5 || 0 : x.z === 'Z5' ? x.d : 0), 0);
+  const line = ([n, d, x]) => {
+    const [words, z, f, , ex] = LIBRARY.CODE[x.c]; let st = x.st || (L.st === 'own' ? p.stroke : L.st), c = x.c, mix = null; const kick = /^(k|kf|u)$/.test(c);
+    if (p.pain && st === 'fly' && !kick) st = 'free'; if (kick && st === 'im') st = 'free';
+    if (LC && (c === 'bk' || d === 125)) d = c === 'bk' ? Math.max(50, d) : 150;
+    if (LC && c === 'e') d = Math.ceil(d / 50) * 50;
+    if (st === 'im') { const u = LC ? 200 : 100; if (d % u) { const e = Math.ceil(d / u) * u; n = Math.max(1, Math.round(n * d / e)); d = e; } }
+    if (z === 'Z5' && ex && typeof ex === 'object') mix = c === 'bk' ? { Z5: 15, Z1: d - 15 } : { Z5: d / 2, Z1: d / 2 };
+    const sf = st === 'im' ? IM : TOFREE[st], name = c === 'u' ? 'Dolphin kick' : kick ? { free: 'Freestyle kick', back: 'Backstroke kick', breast: 'Breaststroke kick', fly: 'Dolphin kick' }[st] : st === 'im' ? 'Medley' : STROKES[st];
+    const race = /^r\d/.test(c), rest = x.rest * (z === 'Z5' ? (G.id === 'a2' && p.age >= 50 ? 1.25 : G.rest) : 1), o = { rest };
+    const txt = name + ', ' + (p.pain && c === 'p' ? 'steady, relaxed breathing' : c === 'm' && old ? 'fast, about 90% effort' : words);
+    if (race) { o.tgt = pace && f === p.event && st === p.stroke ? pace * d : css * FALL[f] * sf * d / 100; o.note = 'Miss the target once: skip the next rep to rest, then continue. Third miss: stop the set.'; }
+    else { o.per = css * f * (kick ? (st === 'breast' ? 1.12 : 1) : sf) * (c === 'm' && old ? 1.07 : 1); o.show = /^(t|v|w|a|ds|n)$/.test(c); if (mix) o.mix = mix; if (c === 'm') o.note = 'Stop when you are 5% slower than your best.'; if (c === 'u') o.note = 'Come up whenever you need air. Never train breath-holding.'; if (c === 'w') o.note = 'The first and last rep should be within 2 s of each other.'; }
+    return it(n, d, txt, z, o);
+  };
+  const one = L.items.map(x => [x.n, x.d, x]), fits = a => Z5(a) <= hard && ok(a);
+  for (let k = L.max; k; k--) { const a = Array.from({ length: k }, () => one.map(line)).flat(); if (fits(a)) return a; }
+  let best = null; const len = a => a.reduce((t, x) => t + x.n * x.d, 0);
+  for (const q of [.8, .65, .5, .35, .25, .15]) for (const w of [0, 1]) { const a = one.map(([n, d, x]) => line([n > 1 ? Math.max(1, Math.round(n * q)) : 1, w && d >= 200 ? Math.max(100, Math.round(d * q / 100) * 100) : d, x])); if (fits(a) && (!best || len(a) > len(best))) best = a; }
+  /* shorter recipe, first lines only */
+  for (let k = one.length - 1; k; k--) { const a = one.slice(0, k).map(line); if (fits(a) && (!best || len(a) > len(best) * 1.3)) { best = a; break; } }
+  return best;
+}
+/* A full session around a library set: about `meters` long, inside the time limit for the age. */
+function library(id, p, m, meters, { F = NOFX, pace = 0 } = {}) {
+  const L = LIBRARY.get(id); if (!L) return null;
+  const css = m.css || 120, LC = p.pool === '50', G = stageOf(p.age), mk = maker(css, LC, css * 1.3 * Math.sqrt(TOFREE[p.stroke]) / 4), it = mk.it, maxS = (G?.id === 'a3' ? 90 : 150) * 60, type = LIBRARY.GOAL[L.goal][1]; mk.fx = F;
+  if (!pace && m.pb > 0) pace = racePace(m.pb, p.event, 1);
+  const len = a => a.reduce((t, x) => t + x.n * x.d, 0), sec = a => a.reduce((t, x) => t + x.secs, 0), share = { end: .74, thr: .62, im: .55, race: .5, spd: .42, tech: .6, kick: .55 }[L.goal];
+  let s = null;
+  for (let M = meters; M >= 1000; M -= 250) {
+    const warm = [it(1, M > 4000 ? 400 : M > 2400 ? 300 : 200, 'Relaxed freestyle, steady breathing', 'Z1'), it(4, 50, 'Freestyle, build speed within each rep', 'Z2', { rest: 15 })], top = M * share;
+    let main = recipe(L, p, css, it, pace, a => len(a) <= top); if (!main) continue;
+    const bl = [{ k: 'Warm-up', items: warm }, { k: 'Main set: ' + low1(L.name), items: main, lib: id }]; let left = M - len(warm) - len(main) - 100;
+    const add = (k, x) => { bl.push({ k, items: [x] }); left -= x.n * x.d; };
+    if (L.goal !== 'kick' && left >= 500) add('Kick', it(M > 3500 ? 8 : 4, 50, 'Freestyle kick, 25 m strong, 25 m easy', 'Z2', { f: 1.45, rest: 15 }));
+    if (left >= 1200 && L.goal !== 'end') { const n = Math.min(8, Math.floor(left / 2 / 100)); add('Pull', it(n, 100, 'Freestyle, keep high elbows', 'Z2', { rest: 15, show: 1 })); }
+    if (left >= 200) { const n = Math.floor(left / 200); add('Aerobic swim', n > 6 ? it(Math.floor(n / 2), 400, 'Freestyle, easy and long', 'Z2', { rest: 20, show: 1 }) : it(n, 200, 'Freestyle, easy and long', 'Z2', { rest: 15, show: 1 })); }
+    bl.push({ k: 'Cool-down', items: [it(1, 100 + Math.max(0, Math.min(300, Math.round(left / 50) * 50)), 'Easy swim, any stroke', 'Z1')] });
+    const all = bl.flatMap(b => b.items), z = {}; for (const x of all) for (const [a, b] of Object.entries(x.mix || { [x.z]: x.d })) z[a] = (z[a] || 0) + x.n * b;
+    s = { type, title: L.name, load: TYPES[type][1], blocks: bl, dist: len(all), secs: sec(all), z, c: main.find(x => x.fit)?.fit.c || '', lib: id };
+    if (s.secs <= maxS * 1.02) return s;
+  }
+  return s;
+}
+const low1 = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+
 function builder(p, m, wk, prog, A) {
   const css = m.css, st = p.stroke, S = STROKES[st].toLowerCase(), pain = p.pain, has = g => p.gear.includes(g) && !(p.age >= 60 && /chute|band/.test(g)), G = stageOf(p.age), slow = G.id === 'a2' && p.age >= 50 ? 1.25 : G.rest;
   const sf = TOFREE[st];
   const LC = p.pool === '50', back = css * 1.3 * Math.sqrt(sf) / 4; // 50 m pool: 25 m easy to reach the wall
   /* fx: the swimmer's own fit. css covers sets paced from CSS, rp covers race pace sets.
      k scales the pace, r adds seconds to the send-off: per 100 m for css, per rep for rp. */
-  let fx = NOFX;
-  const it = (n, d, txt, z, o = {}) => {
-    const c = o.tgt ? 'rp' : /Z[234]/.test(z) && d >= 25 && n > 1 && !(o.rest >= 45) ? 'css' : '', F = fx[c] || { k: 1, r: 0 }, td = LC && (d === 25 || d === 75) ? d : 0; // 25 and 75 m reps would end mid-pool: swim 25 m easy to the wall, counted in the send-off
-    const sw0 = o.tgt ?? (o.per ?? css * (o.f ?? { Z1: 1.22, Z2: 1.1, Z3: 1, Z4: .95, Z5: .88 }[z])) * d / 100, sw = sw0 * F.k, rest = o.rest ?? 15, sc = c === 'css' ? Math.sqrt(d / 100) * (z === 'Z2' ? .5 : 1) : 1, min = td ? back + 5 : 5;
-    let int = td ? Math.max(o.int ?? up5(sw + rest), up5(sw + min)) : o.int ?? (n > 1 || o.rest ? up5(sw + rest) : null);
-    const base = int; if (F.r && int) int = Math.max(up5(sw + min), Math.round((int + F.r * sc) / 5) * 5);
-    const x = { n, d: td ? d + 25 : d, txt: td ? 'First ' + d + ' m: ' + txt.charAt(0).toLowerCase() + txt.slice(1) + '; last 25 m very easy to the wall' : txt, z, tgt: o.show || o.tgt ? sw : null, int, note: o.note || '', drill: o.drill || null, mix: td ? { [z]: d, Z1: 25 } : o.mix || null, secs: n * (int ?? sw) };
-    if (td) x.td = d; if (c && int) x.fit = { c, sw0, k: F.k, gap: o.int ? null : td ? Math.max(rest, min) : rest, base, sc, min }; return x;
-  };
+  const mk = maker(css, LC, back), it = mk.it;
   const sum = b => b.items.reduce((a, x) => a + x.secs, 0);
   const cnt = (budget, one, lo, hi, step = 1) => Math.max(lo, Math.min(hi, Math.floor(budget / one / step) * step));
   const pace = racePace(m.pb + (A.end - m.pb) * prog, p.event, 1);
@@ -452,6 +508,8 @@ function builder(p, m, wk, prog, A) {
     aero: B => { const one = up5(css * 2.2 + 15), n = cnt(B, one, 1, 12); return { k: 'Aerobic swim', items: [n > 8 ? it(Math.floor(Math.min(B, 6000) / up5(css * 4.4 + 20)), 400, 'Freestyle, easy and long', 'Z2', { rest: 20, show: 1 }) : it(n, 200, 'Freestyle, easy and long', 'Z2', { rest: 15, show: 1 })] }; },
     skill: B => { const n = cnt(B, up5(css * .55 + 25), 2, 8, 2), id = wk.i % 2 || G.id === 'a3' ? 'turn' : 'uw'; return { k: 'Starts, turns, underwaters', items: [it(LC && id === 'turn' ? n / 2 : n, LC && id === 'turn' ? 100 : 50, DRILLS[id][1] + (LC ? (id === 'turn' ? ' at the 50 m wall' : ' at the start of each rep') : ' at the start of each 25 m') + ', the rest easy', 'Z1', { rest: 25, drill: id })] }; }
   };
+  /* sets from the library take their turn after this site's own */
+  for (const [t, L] of Object.entries(LIBRARY.PLAN)) if (coachOf(p) !== 'lane') for (const id of L) { const x = LIBRARY.get(id); more[t].push([low1(x.name), null, B => recipe(x, p, css, it, pace, a => one(...a) <= B * 1.05), id]); }
   const total = bl => bl.reduce((a, b) => a + sum(b), 0);
 
   const make = (type, si, f, q) => {
@@ -469,10 +527,10 @@ function builder(p, m, wk, prog, A) {
       const L2 = left - sum(dr), MB = Math.min(L2 * ({ AER: .85, THR: .8, RP: .75, SPD: .7, TECH: .6 }[type]), Math.max(45 * 60, p.byKm || B > p.minutes * 63.6 ? B * (type === 'AER' ? .62 : type === 'THR' ? .5 : 0) : 0)) * q;
       let co = own[cid]?.[type]?.(MB); if (co && one(...co[1]) > Math.max(L2, MB) * 1.02) co = null;
       /* week by week through the default set and the others; the swimmer can step to the next one with alt */
-      const X = coachOf(p) === 'lane' ? [] : more[type], N = X.length + 1, own2 = co ? 1 : 0, alt = fx.alt || 0, fixed = wk.ph === 'taper' || type === 'RP' && wk.ph === 'spec' && wk.i % 2 || type === 'TECH' && A.stroke === 'long', turn = co || fixed ? 0 : type === 'RP' ? +!(wk.i % N) : wk.i % N;
+      const X = coachOf(p) === 'lane' ? [] : more[type], N = X.length + 1, own2 = co ? 1 : 0, alt = mk.fx.alt || 0, fixed = wk.ph === 'taper' || type === 'RP' && wk.ph === 'spec' && wk.i % 2 || type === 'TECH' && A.stroke === 'long', turn = co || fixed ? 0 : type === 'RP' ? +!(wk.i % N) : wk.i % N;
       const pick = ((turn + alt) % (N + own2) + N + own2) % (N + own2); let mn = null;
       if (co && !pick) mn = { k: 'Main set: ' + co[0], items: co[1], by: COACHES[cid].name };
-      else { const j = pick - own2; if (j > 0) { const m = X[j - 1], L = m[2](MB); if (L && one(...L) <= Math.max(L2, MB) * 1.05) mn = { k: 'Main set: ' + m[0], items: L, src: m[1] }; } mn ||= main[type](MB, Math.floor(wk.i / N) + si); }
+      else { const j = pick - own2; if (j > 0) { const m = X[j - 1], L = m[2](MB); if (L && one(...L) <= Math.max(L2, MB) * 1.05) mn = { k: 'Main set: ' + m[0], items: L, ...(m[3] ? { lib: m[3] } : { src: m[1] }) }; } mn ||= main[type](MB, Math.floor(wk.i / N) + si); }
       if (N + own2 > 1) mn.alts = N + own2;
       bl = [w, dr, mn, c];
       const order = { SPD: ['skill', 'kick', 'aero'], RP: ['kick', 'aero', 'pull'], THR: ['kick', 'pull', 'aero'], AER: ['pull', 'kick', 'aero'], TECH: ['kick', 'aero', 'skill'] }[type].slice();
@@ -490,7 +548,7 @@ function builder(p, m, wk, prog, A) {
   };
   /* longer send-offs mean fewer reps, so the session keeps its length in minutes */
   return (type, si, f, F = NOFX) => {
-    fx = /TEST|ACT/.test(type) ? NOFX : F; let s = make(type, si, f, 1); const B = p.minutes * 60 * f;
+    const fx = mk.fx = /TEST|ACT/.test(type) ? NOFX : F; let s = make(type, si, f, 1); const B = p.minutes * 60 * f;
     if (fx.css?.r || fx.rp?.r || (fx.css?.k ?? 1) !== 1 || (fx.rp?.k ?? 1) !== 1) for (let q = 1, i = 0; i < 6 && s.secs > B * 1.03; i++) { q *= B / s.secs * .98; s = make(type, si, f, q); }
     return s;
   };
@@ -623,8 +681,10 @@ function plan(p0, logs = {}) {
     if (load && use.length === p.days.length) ref = Math.max(ref, Math.min(km(sessions), top));
     /* completed sessions stay as they were when marked done, even if the profile or schedule changes */
     for (let d = 0; d < 7; d++) { const l = logs[date(d)]; if (l && l.done && l.snap) { sessions = sessions.filter(s => s.d !== d).concat({ ...l.snap, d, date: date(d) }); } }
+    /* a set picked from the library for one day, also on a rest day */
+    for (let d = 0; d < 7; d++) { const t = date(d), l = logs[t]; if (!l?.lib || l.done && l.snap || +l.ez === 2 || t >= p.raceDate) continue; const was = sessions.find(s => s.d === d), x = library(l.lib, p, m, (+l.km > 0 ? +l.km * 1000 : Math.max(2000, Math.round((was?.dist || 3000) / 500) * 500)) * (+l.ez === 1 ? .85 : 1), { F: fxOn(t, l.fx), pace: racePace(m.pb + (A.end - m.pb) * prog, p.event, 1) }); if (x) sessions = sessions.filter(s => s.d !== d).concat({ ...x, d, date: t, ...(was ? { plan: was.dist, was: was.title } : { extra: true }) }); }
     /* a different length picked for one day; it does not change the weeks after it */
-    sessions = sessions.map(s => { const l = logs[s.date], i = p.days.indexOf(s.d); if (!l || !(+l.km > 0 || +l.ez > 0 || l.fx || l.alt) || l.done && l.snap || i < 0 || /TEST|ACT/.test(s.type)) return s; const ez = +l.ez || 0, F = { ...fxOn(s.date, l.fx), alt: +l.alt || 0 }; if (!(+l.km > 0 || ez)) return { d: s.d, date: s.date, ...(p.byKm ? fit(build, s.type, i, len * f, maxS, unit, F) : build(s.type, i, f, F)) }; return { d: s.d, date: s.date, ...fit(build, ez === 2 && TYPES[s.type][1] !== 'easy' ? 'TECH' : s.type, i, +l.km > 0 ? +l.km * 1000 : s.dist * (ez === 2 ? .7 : .85), maxS, unit, F), plan: s.dist, was: s.title }; });
+    sessions = sessions.map(s => { const l = logs[s.date], i = p.days.indexOf(s.d); if (!l || !(+l.km > 0 || +l.ez > 0 || l.fx || l.alt) || l.done && l.snap || s.lib || i < 0 || /TEST|ACT/.test(s.type)) return s; const ez = +l.ez || 0, F = { ...fxOn(s.date, l.fx), alt: +l.alt || 0 }; if (!(+l.km > 0 || ez)) return { d: s.d, date: s.date, ...(p.byKm ? fit(build, s.type, i, len * f, maxS, unit, F) : build(s.type, i, f, F)) }; return { d: s.d, date: s.date, ...fit(build, ez === 2 && TYPES[s.type][1] !== 'easy' ? 'TECH' : s.type, i, +l.km > 0 ? +l.km * 1000 : s.dist * (ez === 2 ? .7 : .85), maxS, unit, F), plan: s.dist, was: s.title }; });
     sessions.forEach(s => { s.ad = s.c && !logs[s.date]?.fx ? fxOn(s.date).ad[s.c] : 0; });
     sessions.sort((a, b) => a.d - b.d);
     /* race week: at most one dryland session, at least 3 days before the race */
@@ -653,6 +713,6 @@ function verdict(p, m) {
 }
 /* before a session: go, trim (fewer reps), easy (technique instead) or stop. A site rule of thumb, not a tested formula. */
 const ready = ({ sleep, sh, feel }) => { const has = x => x !== '' && x != null; if (has(sh) && +sh >= 7 || +feel === 4) return 'stop'; if (has(sh) && +sh >= 4) return 'easy'; if (!feel && !has(sleep)) return ''; const n = (+feel === 3) + (has(sleep) && +sleep < 6); return n > 1 ? 'easy' : n ? 'trim' : 'go'; };
-return { ready, stdOff, SETSRC, MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
+return { ready, stdOff, SETSRC, MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, library, LIBRARY, verdict };
 })();
 if (typeof module !== 'undefined') module.exports = Swim;

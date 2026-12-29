@@ -27,9 +27,10 @@ test('section 8 reference numbers: unchanged part', () => {
    Changed because weeks 1 and 2 are held to a 10% rise from the current 10 km; weeks 1, 3, 5 and 7 no longer swap the
    only speed session for a second threshold one; technique sits between hard sessions.
    Changed again when the main sets began to rotate week by week, so the same minutes hold other sets. */
+// weeks 3 to 10 changed again when sets from the library joined the rotation
 test('volume and session order after the section 9 fixes', () => {
   const q = S.plan(mau());
-  assert.deepEqual(q.weeks.map(w => w.dist), [10990, 11650, 12500, 7640, 13400, 13600, 12770, 8100, 12500, 11370, 7510, 4490]);
+  assert.deepEqual(q.weeks.map(w => w.dist), [10990, 11650, 12650, 8500, 13200, 12770, 13500, 8200, 12450, 12400, 7510, 4490]);
   assert.deepEqual(q.weeks[0].sessions.map(s => s.type), ['SPD', 'TECH', 'THR', 'RP']);
   assert.equal(back2back(q), 0);
   assert.ok(q.weeks.every(w => w.sessions.some(s => s.type === 'SPD')));

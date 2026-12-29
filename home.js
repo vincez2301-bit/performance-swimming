@@ -1,7 +1,7 @@
 /* The home page: a colour index of the site, the four strokes, and the season as one wave of light. */
 const Home = C => {
 const { S, E } = C, $ = i => document.getElementById(i), km = x => (x / 1000).toFixed(1), n0 = x => Math.round(x).toLocaleString('en');
-const I = { today: 'M2 17c2.500 0 2.500-1.800 5-1.800S9.500 17 12 17s2.500-1.800 5-1.800 2.500 1.800 5 1.800M4 12.500l6-4.500 5 4.500M10 8 7.500 4.500', dash: 'M3 12h4l3-7 4 14 3-7h4', progress: 'M3 18l6-7 4 3 8-9M15 5h6v6', sleep: 'M19 14.500A7.500 7.500 0 1 1 9.500 5a6 6 0 0 0 9.500 9.500z', food: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.500 1-1.500 1-3M12.500 7c0-1.500 1-1.500 1-3', cost: 'M4 7h16v11H4zM4 11h16M7.500 15h3', coaches: 'M15.500 14a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0M10 8.500h10v3.500h-4.500M10 14h.01', blog: 'M12 6.500C10 5 7 4.500 4 5v13.500c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500zM12 6.500V20' };
+const I = { sets: 'M4 5h16v5H4zM4 14h16v5H4zM8 5v5M13 14v5', today: 'M2 17c2.500 0 2.500-1.800 5-1.800S9.500 17 12 17s2.500-1.800 5-1.800 2.500 1.800 5 1.800M4 12.500l6-4.500 5 4.500M10 8 7.500 4.500', dash: 'M3 12h4l3-7 4 14 3-7h4', progress: 'M3 18l6-7 4 3 8-9M15 5h6v6', sleep: 'M19 14.500A7.500 7.500 0 1 1 9.500 5a6 6 0 0 0 9.500 9.500z', food: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.500 1-1.500 1-3M12.500 7c0-1.500 1-1.500 1-3', cost: 'M4 7h16v11H4zM4 11h16M7.500 15h3', coaches: 'M15.500 14a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0M10 8.500h10v3.500h-4.500M10 14h.01', blog: 'M12 6.500C10 5 7 4.500 4 5v13.500c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500zM12 6.500V20' };
 const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const tile = (k, t, body = '', art = '') => `<a class="ix ${art ? '' : 'bare'}" href="#${k}"><span class="it">${ic(k)}<b>${t}</b></span>${art}${body ? `<div class="ib2">${body}</div>` : ''}${ic(k).replace('<svg', '<svg class="gh"')}</a>`;
 const big = (v, u = '') => `<strong class="num">${v}<small>${u}</small></strong>`;
@@ -16,7 +16,7 @@ const index = x => { const F = C.facts(), sw = x.k === 'swim', P = sw ? C.parts(
   + tile('sleep', 'Sleep', F.avg ? `${big(F.avg.toFixed(1), 'hours')}<p>7-day average</p>` : '<p>Hours and quality</p>', F.avg ? `<div class="nt" aria-hidden="true">${F.sleep.map(v => `<i style="height:${v ? Math.max(12, Math.min(100, (v - 3) / 6 * 100)) : 4}%"></i>`).join('')}</div>` : '')
   + tile('food', 'Food', F.meals ? `${big(`${F.meals}/4`)}<p>meals today</p>` : '<p>Tap what you ate</p>', F.meals ? `<div class="ml4" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < F.meals ? 'on' : ''}"></i>`).join('')}</div>` : '')
   + tile('cost', 'Costs', F.cost ? `${big(F.cost)}<p>this month</p>` : '<p>Pool, gear, races</p>')
-  + tile('coaches', 'Coaches', `<p>${C.pl(Object.keys(S.COACHES).length, 'training style')}</p>`)
+  + tile('sets', 'Set library', `${big(C.sets)}<p>from ${C.lands} countries</p>`)
   + tile('blog', 'Science', `<p>${C.pl(C.posts, 'article')}</p>`); };
 /* the season: weekly volume, coloured by phase */
 const PC = { base: '#3fa9ff', build: '#9d7bff', spec: '#ff4d74', taper: '#ffab38' };

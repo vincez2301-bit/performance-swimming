@@ -15,13 +15,13 @@ const next = v => { const N = [...$('v-' + v).querySelectorAll('.tabs button')].
 /* sliding rows */
 const pos = c => { const a = c.children[0], w = a ? a.offsetWidth + parseFloat(getComputedStyle(c).columnGap || 0) : 1; return { w, i: Math.round(c.scrollLeft / w), n: Math.ceil(c.children.length / (+getComputedStyle(c).getPropertyValue('--k') || 1)), per: Math.max(1, Math.round(c.clientWidth / w)) }; };
 const mark = c => { const n = c.nextElementSibling; if (!n?.classList.contains('cn')) return; const { i, n: t, per } = pos(c), end = Math.max(0, t - per); n.hidden = !end; if (!end) return;
-  if (n.dataset.t !== t + '/' + per) { n.dataset.t = t + '/' + per; n.innerHTML = `<button data-go="-1" aria-label="Previous"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><span aria-hidden="true">${'<i></i>'.repeat(end + 1)}</span><button data-go="1" aria-label="Next"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>`; }
-  [...n.children[1].children].forEach((d, k) => d.className = k === Math.min(i, end) ? 'on' : ''); n.children[0].disabled = i <= 0; n.children[2].disabled = i >= end; };
+  if (n.dataset.t !== t + '/' + per) { n.dataset.t = t + '/' + per; n.innerHTML = `<button data-go="-1" aria-label="Previous"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><span aria-hidden="true">${end > 14 ? '<b class="num"></b>' : '<i></i>'.repeat(end + 1)}</span><button data-go="1" aria-label="Next"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>`; }
+  const nb = n.children[1].querySelector('b'); if (nb) nb.textContent = `${Math.ceil(Math.min(i, end) / per) + 1}/${Math.ceil(end / per) + 1}`; else [...n.children[1].children].forEach((d, k) => d.className = k === Math.min(i, end) ? 'on' : ''); n.children[0].disabled = i <= 0; n.children[2].disabled = i >= end; };
 const cars = (r = document) => r.querySelectorAll('.car').forEach(c => { if (c.offsetWidth) mark(c); });
 const to = (c, i) => c.scrollTo({ left: pos(c).w * i, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('car')) mark(e.target); }, { capture: true, passive: true });
 document.addEventListener('click', e => { const g = e.target.closest('.cn button'), t = e.target.closest('.tabs button'), l = e.target.closest('a[data-open]');
-  if (g) { const c = g.closest('.cn').previousElementSibling; to(c, pos(c).i + +g.dataset.go); } if (t) show(t.closest('section').id.slice(2), t.dataset.tab); if (l) { const v = l.hash.slice(1); on[v] = l.dataset.open; if (!$('v-' + v).hidden) show(v, on[v]); } });
+  if (g) { const c = g.closest('.cn').previousElementSibling; to(c, pos(c).i + +g.dataset.go * (c.id === 'slib' ? pos(c).per : 1)); } if (t) show(t.closest('section').id.slice(2), t.dataset.tab); if (l) { const v = l.hash.slice(1); on[v] = l.dataset.open; if (!$('v-' + v).hidden) show(v, on[v]); } });
 pc.addEventListener('change', () => document.querySelectorAll('main>section:not([hidden])').forEach(s => { tabs(s.id.slice(2)); after(s.id.slice(2), on[s.id.slice(2)]); }));
 addEventListener('resize', () => cars());
 /* notes float over the page, inside the window */

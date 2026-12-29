@@ -1541,6 +1541,252 @@ What this site made up ¦ Những gì trang này tự đặt ra
 Research does not answer every detail. ¦ Nghiên cứu không trả lời hết mọi chi tiết.
 These are rules of thumb: phase lengths, an easy week every four weeks, the 10% weekly cap, spacing of hard sessions, RPE thresholds, zone limits, stroke count ranges, how ambitious a goal is, volume changes from RPE, and conversions between strokes. ¦ Những điểm sau là quy tắc kinh nghiệm: độ dài giai đoạn, bốn tuần có một tuần nhẹ, mức tăng tối đa 10% mỗi tuần, khoảng cách giữa các buổi nặng, ngưỡng RPE, giới hạn vùng, khoảng số quạt tay, độ tham vọng của mục tiêu, mức chỉnh khối lượng theo RPE và cách quy đổi giữa các kiểu bơi.
 Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là điểm bắt đầu và điều chỉnh theo cơ thể bạn.
+30 × 100 in three steps ¦ 30 × 100, ba bậc
+30 × 100 m every 1:40, ten at each of three heart rates ¦ 30 × 100 m, xuất phát mỗi 1:40, cứ mười lượt ở một mức nhịp tim, tổng ba mức
+steady ¦ đều sức
+relaxed breathing ¦ thở thoải mái
+at threshold pace ¦ ở tốc độ ngưỡng
+hard ¦ mạnh
+just under race effort ¦ hơi dưới sức thi đấu
+30 × 100, long hold ¦ 30 × 100, giữ tốc độ lâu
+10 × 100 m every 2:00, then 20 × 100 m every 1:40 ¦ 10 × 100 m, xuất phát mỗi 2:00, rồi 20 × 100 m, xuất phát mỗi 1:40
+Long repeats ¦ Các lượt dài
+6 × 1,500 m, one every 20:00 ¦ 6 × 1.500 m, xuất phát mỗi 20:00
+Hundreds without a break ¦ 100 m liên tục
+100 × 100 m every 1:15 ¦ 100 × 100 m, xuất phát mỗi 1:15
+Pyramid from 50 up and back ¦ Kim tự tháp từ 50 m
+From 16 × 50 m up to 1,500 m and back, inside 3 hours ¦ Từ 16 × 50 m tăng dần lên 1.500 m rồi giảm trở lại, trong 3 giờ
+Three steady thousands ¦ Ba lượt 1.000 m đều sức
+3 × 1,000 m, steady ¦ 3 × 1.000 m, đều sức
+400 steady, 100 fast ¦ 400 đều, 100 nhanh
+10 rounds: 400 m every 6:00, 100 m fast every 2:00 ¦ 10 vòng: 400 m, xuất phát mỗi 6:00, rồi 100 m nhanh, xuất phát mỗi 2:00
+Negative split swim ¦ Nửa sau nhanh hơn
+25,000 m, second half faster than the first ¦ 25.000 m, nửa sau nhanh hơn nửa đầu
+second half faster than the first ¦ nửa sau nhanh hơn nửa đầu
+600, 300, 200 with 50s between ¦ 600, 300, 200 xen các lượt 50
+600 + 4 × 50 + 300 + 4 × 50 butterfly + 200 + 4 × 50 backstroke ¦ 600 + 4 × 50 + 300 + 4 × 50 bướm + 200 + 4 × 50 ngửa
+Swim 200, kick 150 ¦ Bơi 200, đập chân 150
+12 rounds of 200 m swim and 150 m kick, every 2:00 down to 1:50 ¦ 12 vòng gồm 200 m bơi và 150 m đập chân, giờ xuất phát rút từ 2:00 xuống 1:50
+fast ¦ nhanh
+Cruise 100, kick 50 ¦ Bơi thoải mái 100, đập chân 50
+20 rounds of 100 m easy cruise and 50 m fast kick ¦ 20 vòng gồm 100 m thoải mái và 50 m đập chân nhanh
+Down the ladder ¦ Bậc thang giảm dần
+400, 500, 400, 300, 200, 100 m on almost no rest ¦ 400, 500, 400, 300, 200, 100 m, gần như không nghỉ
+Three 100s and a long one ¦ Ba lượt 100 và một lượt dài
+4 rounds: 3 × 100 m getting faster, then 800 m ¦ 4 vòng: 3 × 100 m nhanh dần, rồi 800 m
+each rep faster than the last ¦ lượt sau nhanh hơn lượt trước
+800, 600, 400, 200 with descending sets ¦ 800, 600, 400, 200 xen các lượt nhanh dần
+arms only ¦ chỉ dùng tay
+high elbows ¦ giữ khuỷu tay cao
+400s on a falling clock ¦ 400 m, giờ xuất phát rút dần
+9 × 400 m, 10 s less on the clock each time in every round of three ¦ 9 × 400 m, trong mỗi vòng ba lượt, giờ xuất phát rút 10 giây sau từng lượt
+Cruise 100s, strong 300 ¦ 100 m thoải mái, 300 m mạnh
+5 rounds of 3 × 100 m cruise, 300 m strong, twice ¦ 5 vòng gồm 3 × 100 m thoải mái và 300 m mạnh, làm hai lần
+Beat your own split ¦ Nhanh hơn chính mình
+500, 400, 300, 200, 100 m, each faster than the split before, 3 to 5 rounds ¦ 500, 400, 300, 200, 100 m, lượt sau nhanh hơn thời gian chia đoạn của lượt trước, 3 đến 5 vòng
+30 × 100 m, best average ¦ 30 × 100 m, giữ thời gian trung bình tốt nhất
+Red 300s, white 100s ¦ 300 m mạnh, 100 m nhẹ
+300 m strong and 100 m easy, ending with 3 × 300 m strong ¦ 300 m mạnh và 100 m nhẹ, kết thúc bằng 3 × 300 m mạnh
+Best average at altitude ¦ Trung bình tốt nhất trên núi cao
+36 × 100 m every 1:30, best average ¦ 36 × 100 m, xuất phát mỗi 1:30, giữ thời gian trung bình tốt nhất
+White, pink, red ¦ Nhẹ, vừa, mạnh
+15 × 200 m: five easy, five moderate, five strong ¦ 15 × 200 m: năm lượt nhẹ, năm lượt vừa, năm lượt mạnh
+Descending 200s ¦ 200 m nhanh dần
+9 × 200 m with 30 s rest, each one faster ¦ 9 × 200 m, nghỉ 30 giây, lượt sau nhanh hơn lượt trước
+Pace plus one, on pace, minus one ¦ Chậm 1 giây, đúng tốc độ, nhanh 1 giây
+3 rounds of 4 × 100 m around 400 m pace ¦ 3 vòng 4 × 100 m quanh tốc độ thi 400 m
+at 400 m race pace ¦ ở tốc độ thi 400 m
+at 200 m race pace ¦ ở tốc độ thi 200 m
+at 100 m race pace ¦ ở tốc độ thi 100 m
+at 50 m race pace ¦ ở tốc độ thi 50 m
+Freestyle with a breaststroke finish ¦ Bơi tự do, kết bằng bơi ếch
+20 × 100 m: 75 m freestyle, 25 m breaststroke, every 1:25 to 1:30 ¦ 20 × 100 m: 75 m tự do, 25 m ếch, xuất phát mỗi 1:25 đến 1:30
+last 25 m breaststroke ¦ 25 m cuối bơi ếch
+Short-rest breaststroke rounds ¦ Bơi ếch nghỉ ngắn
+3 rounds: 400 m freestyle, 6 × 50 m breaststroke every 1:00, 200 m freestyle, 100 m breaststroke ¦ 3 vòng: 400 m tự do, 6 × 50 m ếch xuất phát mỗi 1:00, 200 m tự do, 100 m ếch
+the fastest pace you can repeat on every rep ¦ tốc độ nhanh nhất mà bạn giữ được ở mọi lượt
+fewest strokes you can ¦ ít quạt tay nhất có thể
+Breaststroke threshold ¦ Bơi ếch ở ngưỡng
+2,400 m of breaststroke, the last 8 × 50 m every 0:45 ¦ 2.400 m bơi ếch, 8 × 50 m cuối xuất phát mỗi 0:45
+Butterfly with a strong second half ¦ Bơi bướm, nửa sau mạnh
+8 × 400 m butterfly, second half faster ¦ 8 × 400 m bướm, nửa sau nhanh hơn
+100s and 200s with real rest ¦ 100 và 200 m, nghỉ dài
+8 × 100 m with 90 s rest, then 4 × 200 m with 3 min rest ¦ 8 × 100 m nghỉ 90 giây, rồi 4 × 200 m nghỉ 3 phút
+Short, long, short at best average ¦ Ngắn, dài, ngắn, giữ trung bình tốt nhất
+2 × 100, 4 × 75, 2 × 100 m at best average, 2 × 50 m with a fast 15 m, 8 × 100 m relaxed ¦ 2 × 100, 4 × 75, 2 × 100 m giữ thời gian trung bình tốt nhất, 2 × 50 m có 15 m nhanh, 8 × 100 m thả lỏng
+first 15 m all out ¦ 15 m đầu hết sức
+the rest very easy ¦ phần còn lại rất nhẹ
+8 × 100 on a fixed clock ¦ 8 × 100, giờ xuất phát cố định
+8 × 100 m every 1:45 for the Silver squad, every 1:30 for Gold ¦ 8 × 100 m, nhóm Bạc xuất phát mỗi 1:45, nhóm Vàng mỗi 1:30
+100s, then sprint 50s ¦ 100 m, rồi 50 m nước rút
+4 × 100 m and 8 × 50 m sprint, 3 to 4 rounds ¦ 4 × 100 m và 8 × 50 m nước rút, 3 đến 4 vòng
+on short rest ¦ nghỉ ngắn
+very easy ¦ rất nhẹ
+Ten medleys on one clock ¦ Mười lượt hỗn hợp, một giờ xuất phát
+10 × 100 m medley every 1:30, each under 1:20 ¦ 10 × 100 m hỗn hợp, xuất phát mỗi 1:30, mỗi lượt dưới 1:20
+Six-week 200 build ¦ Sáu tuần cho cự ly 200 m
+From 6 rounds of 2 × 50 m to full rounds of 4 × 50 m at 200 m pace ¦ Từ 6 vòng 2 × 50 m, tăng dần lên các vòng đủ 4 × 50 m ở tốc độ thi 200 m
+Both halves of a 100 ¦ Hai nửa của lượt 100 m
+4 rounds of 3 × 50 m, about 1 min rest ¦ 4 vòng 3 × 50 m, nghỉ khoảng 1 phút
+VO2 pyramid ¦ Kim tự tháp VO2
+100, 200, 300, 400, 500 m hard with easy swimming between, then back down ¦ 100, 200, 300, 400, 500 m mạnh, bơi nhẹ xen giữa, rồi giảm trở lại
+all out ¦ hết sức
+Four blocks of 8 × 50 ¦ Bốn khối 8 × 50
+4 rounds of 8 × 50 m every 1:20 at 200 m pace ¦ 4 vòng 8 × 50 m, xuất phát mỗi 1:20, ở tốc độ thi 200 m
+First part of a 200, longer each time ¦ Phần đầu lượt 200 m, dài dần
+50, 75, 100, 125 m at 200 m pace, easy swimming between ¦ 50, 75, 100, 125 m ở tốc độ thi 200 m, bơi nhẹ xen giữa
+Same pace, less and less rest ¦ Giữ tốc độ, nghỉ ít dần
+24 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 24 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút từ 1:00 xuống 0:45
+Aerobic ladder, then pace ¦ Bậc thang ưa khí, rồi tốc độ thi đấu
+300, 200, 100 m steady, then 2 to 4 × 50 m at 200 m pace ¦ 300, 200, 100 m đều sức, rồi 2 đến 4 × 50 m ở tốc độ thi 200 m
+More pace every round ¦ Mỗi vòng thêm lượt nhanh
+16, 12, 8 and 4 × 50 m: every 4th, 3rd, 2nd, then every one at 200 m pace ¦ 16, 12, 8 và 4 × 50 m: cứ 4 lượt, 3 lượt, 2 lượt có một lượt nhanh, cuối cùng lượt nào cũng ở tốc độ thi 200 m
+Five rounds with a rival ¦ Năm vòng với đối thủ
+5 rounds of 6 × 50 m at pace every 0:50, 3 × 100 m easy ¦ 5 vòng gồm 6 × 50 m ở tốc độ thi đấu, xuất phát mỗi 0:50, và 3 × 100 m nhẹ
+Hold your stroke count ¦ Giữ số quạt tay
+4 rounds of 4 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 4 vòng 4 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút từ 1:00 xuống 0:45
+Three gears, then race pace ¦ Ba mức sức, rồi tốc độ thi đấu
+3 to 4 rounds: 6 × 100 m up the zones, 6 × 50 m at 200 m pace ¦ 3 đến 4 vòng: 6 × 100 m tăng dần cường độ, 6 × 50 m ở tốc độ thi 200 m
+Front-end speed ¦ Tốc độ nửa đầu
+4 rounds: 3 × 50 m with longer and longer fast parts, 300 m easy ¦ 4 vòng: 3 × 50 m với đoạn nhanh dài dần, 300 m nhẹ
+25 m fast ¦ 25 m nhanh
+25 m very easy ¦ 25 m rất nhẹ
+Sprint pace into 200 pace ¦ Từ tốc độ nước rút sang tốc độ 200 m
+4 rounds: 4 × 25 m, 3 × 50 m, 2 × 25 m, 100 m easy ¦ 4 vòng: 4 × 25 m, 3 × 50 m, 2 × 25 m, 100 m nhẹ
+Max 100, strong 300 ¦ 100 m hết sức, 300 m mạnh
+6 rounds of 100 m all out and 300 m ¦ 6 vòng gồm 100 m hết sức và 300 m
+Broken 400s ¦ 400 m chia đoạn
+5 × 400 m, the fast part gets shorter each time ¦ 5 × 400 m, đoạn nhanh ngắn dần qua từng lượt
+100 fast, 100 easy ¦ 100 nhanh, 100 nhẹ
+8 to 10 × 100 m fast and 100 m easy, every 4:00 ¦ 8 đến 10 lần 100 m nhanh và 100 m nhẹ, xuất phát mỗi 4:00
+All-out 50s ¦ 50 m hết sức
+10 to 16 × 50 m all out, full rest ¦ 10 đến 16 × 50 m hết sức, nghỉ đủ
+12 × 50 off the blocks ¦ 12 × 50 từ bục xuất phát
+12 × 50 m from the block, all out every 2:30 ¦ 12 × 50 m từ bục xuất phát, hết sức, xuất phát mỗi 2:30
+8 × 50 on long rest ¦ 8 × 50, nghỉ dài
+8 × 50 m all out, from a dive and from a push in turn ¦ 8 × 50 m hết sức, lượt nhảy bục xen lượt đạp thành
+Saturday 100s ¦ 100 m ngày thứ Bảy
+6 × 100 m all out every 6:00 ¦ 6 × 100 m hết sức, xuất phát mỗi 6:00
+Sprint 25s ¦ 25 m nước rút
+20 × 25 m sprint from a dive every 0:30, no breathing. Breathe normally here ¦ 20 × 25 m nước rút từ bục, xuất phát mỗi 0:30, không thở. Ở đây bạn hãy thở bình thường
+Easy out, fast back ¦ Đi nhẹ, về nhanh
+Rounds of 3 × 50 m: easy out, back at 80, 90 and 100% ¦ Các vòng 3 × 50 m: lượt đi nhẹ, lượt về 80, 90 rồi 100% sức
+first 25 m easy ¦ 25 m đầu nhẹ
+second 25 m fast ¦ 25 m sau nhanh
+Forty points ¦ Bốn mươi điểm
+Up to 4 × 50 m against the clock, done at 40 points ¦ Tối đa 4 × 50 m bấm giờ, đủ 40 điểm thì dừng
+Two fast 50s ¦ Hai lượt 50 m nhanh
+6 to 8 rounds of 2 × 50 m fast, 3 min rest ¦ 6 đến 8 vòng 2 × 50 m nhanh, nghỉ 3 phút
+Countdown 25s ¦ 25 m đếm ngược
+16, 12 and 8 × 25 m: every 4th, 3rd, 2nd fast, each block ending with 50 m all out ¦ 16, 12 và 8 × 25 m: cứ 4, 3 rồi 2 lượt có một lượt nhanh, mỗi khối kết thúc bằng 50 m hết sức
+Easy speed ¦ Nhanh mà thả lỏng
+12 × 25 m just under top speed, as relaxed as possible ¦ 12 × 25 m hơi dưới tốc độ tối đa, thả lỏng hết mức có thể
+2, 4, 6, 8 fast 50s ¦ 2, 4, 6, 8 lượt 50 m nhanh
+2, 4, 6 and 8 × 50 m fast every 0:50, 2 × 50 m easy between ¦ 2, 4, 6 và 8 × 50 m nhanh, xuất phát mỗi 0:50, xen giữa là 2 × 50 m nhẹ
+Breakouts ¦ Trồi lên mặt nước
+Rounds of 10 × 25 m, 5 s less on the clock each round ¦ Các vòng 10 × 25 m, mỗi vòng giờ xuất phát rút 5 giây
+Kick, drill, swim ¦ Đập chân, bổ trợ, bơi
+8 rounds of 50 m kick, drill and swim, each every 1:30 ¦ 8 vòng, mỗi vòng 50 m đập chân, 50 m bổ trợ và 50 m bơi, xuất phát mỗi 1:30
+drill ¦ bài bổ trợ
+slow and clean ¦ chậm và đúng kỹ thuật
+Hundreds, then 50s in three parts ¦ 100 m, rồi 50 m, ba phần
+3 × (100 kick, 100 drill, 100 swim), 8 × (50 kick, 50 drill, 50 fast) ¦ 3 × (100 đập chân, 100 bổ trợ, 100 bơi), 8 × (50 đập chân, 50 bổ trợ, 50 nhanh)
+Fast arms, long arms ¦ Tay nhanh, tay dài
+3 rounds: 8 × 25 m quick strokes, 5 × 100 m long strokes, 300 m very slow ¦ 3 vòng: 8 × 25 m quạt tay nhanh, 5 × 100 m quạt tay dài, 300 m rất chậm
+Underwater 25s ¦ 25 m dưới nước
+16 × 25 m underwater with fins ¦ 16 × 25 m dưới nước, mang chân vịt
+Dolphin kick, underwater for as long as you are comfortable, then easy ¦ Đập chân cá heo dưới nước đến khi còn thấy thoải mái, rồi bơi nhẹ
+Dolphin kick, underwater for as long as you are comfortable ¦ Đập chân cá heo dưới nước đến khi còn thấy thoải mái
+then easy ¦ rồi bơi nhẹ
+Come up whenever you need air. ¦ Cần thở thì trồi lên ngay.
+Never train breath-holding. ¦ Không bao giờ tập nín thở.
+Eight good dolphin kicks ¦ Tám nhịp cá heo thật chuẩn
+8 × 25 m dolphin kick, smaller and quicker ¦ 8 × 25 m đập chân cá heo, biên độ nhỏ và nhanh hơn
+Kick down the distances ¦ Đập chân, cự ly giảm dần
+6 × 100, 6 × 75, 6 × 50, 6 × 25 m kick ¦ 6 × 100, 6 × 75, 6 × 50, 6 × 25 m đập chân
+Thirty kicking 50s ¦ Ba mươi lượt 50 m đập chân
+30 × 50 m kick every 0:55, every 5th all out ¦ 30 × 50 m đập chân, xuất phát mỗi 0:55, cứ lượt thứ 5 thì hết sức
+Medley on a short clock ¦ Hỗn hợp, giờ xuất phát ngắn
+12 × 400 m medley every 5:30 ¦ 12 × 400 m hỗn hợp, xuất phát mỗi 5:30
+Medleys on a falling clock ¦ Hỗn hợp, giờ xuất phát rút dần
+10 × 200 m medley, less rest every time ¦ 10 × 200 m hỗn hợp, nghỉ ít dần
+Butterfly to medley ¦ Từ bướm đến hỗn hợp
+4 rounds: 2 × 100 m butterfly, 2 × 50 m backstroke, 100 m freestyle, 400 m medley ¦ 4 vòng: 2 × 100 m bướm, 2 × 50 m ngửa, 100 m tự do, 400 m hỗn hợp
+One stroke at a time ¦ Từng kiểu bơi một
+2 × (6 × 50 m, 3 × 100 m easy) in each stroke ¦ 2 × (6 × 50 m, 3 × 100 m nhẹ) cho mỗi kiểu bơi
+Five freestyle, five butterfly ¦ Năm lượt tự do, năm lượt bướm
+30 × 50 m every 0:35, five freestyle and five butterfly in turn ¦ 30 × 50 m, xuất phát mỗi 0:35, năm lượt tự do xen năm lượt bướm
+300, 200, 100 strong ¦ 300, 200, 100 m mạnh
+300, 200, 100 m backstroke fast, easy swimming between ¦ 300, 200, 100 m ngửa nhanh, bơi nhẹ xen giữa
+about 90% effort ¦ khoảng 90% sức
+Medley ¦ Hỗn hợp
+Speed ¦ Tốc độ
+Australia ¦ Úc
+United States ¦ Mỹ
+Germany ¦ Đức
+Netherlands ¦ Hà Lan
+Great Britain ¦ Anh
+Russia ¦ Nga
+France ¦ Pháp
+Italy ¦ Ý
+Ireland ¦ Ireland
+Canada ¦ Canada
+South Africa ¦ Nam Phi
+Japan ¦ Nhật Bản
+Hungary ¦ Hungary
+Singapore ¦ Singapore
+China ¦ Trung Quốc
+Romania ¦ Romania
+Czechia ¦ Séc
+Switzerland ¦ Thụy Sĩ
+Poland ¦ Ba Lan
+Estonia ¦ Estonia
+Set library ¦ Kho bài
+All countries ¦ Mọi quốc gia
+Country ¦ Quốc gia
+Pick one for me ¦ Chọn giúp tôi
+No set matches ¦ Chưa có bài phù hợp
+Choose another goal or country. ¦ Hãy chọn mục tiêu hoặc quốc gia khác.
+from # countries ¦ từ $1 quốc gia
+Paces assume 2:00 per 100 m. ¦ Tốc độ đang tạm tính theo 2:00 mỗi 100 m.
+Add your times ¦ Nhập thành tích
+to get your own. ¦ để có tốc độ của riêng bạn.
+# rounds of ¦ $1 vòng, mỗi vòng gồm
+Original: ¦ Bài gốc:
+Source: ~ ¦ Nguồn: $1
+Only a search summary of this page was read. ¦ Trang này mới được đọc qua phần tóm tắt trên kết quả tìm kiếm.
+Reps, pace and rest are scaled for you. ¦ Số lượt, tốc độ và giờ nghỉ đã tính lại cho bạn.
+The coaches and swimmers are not involved with this site. ¦ Các huấn luyện viên và vận động viên không tham gia trang này.
+Swim this today ¦ Bơi bài này hôm nay
+I swam this ¦ Tôi đã bơi bài này
+Back to the plan. ¦ Đã về lại giáo án.
+This set is your session today. ¦ Bài này là buổi bơi hôm nay của bạn.
+Log my own swim ¦ Ghi buổi tự bơi
+My own swim ¦ Buổi tự bơi
+Two swims ¦ Hai buổi bơi
+When ¦ Ngày bơi
+How far ¦ Quãng đường
+What kind ¦ Loại buổi
+How long ¦ Thời gian
+How hard ¦ Mức gắng sức
+Another day ¦ Ngày khác
+Mixed ¦ Tổng hợp
+About # min ¦ Khoảng $1 phút
+All out ¦ Hết sức
+You already logged a swim that day. ¦ Ngày này đã có một buổi bơi.
+The two are added together. ¦ Hai buổi sẽ được cộng lại.
+Save this swim ¦ Lưu buổi bơi
+# km saved. ¦ Đã lưu $1 km.
+Your own swim, intensity estimated from the kind you chose ¦ Buổi bạn tự bơi, cường độ ước tính theo loại buổi đã chọn
+Did you swim? ¦ Hôm đó bạn có bơi không?
+Yes, log it ¦ Có, ghi lại
+I swam something else ¦ Tôi bơi bài khác
+No swim today ¦ Không bơi
+All ¦ Tất cả
+min ¦ phút
+Idea: ¦ Ý tưởng:
+Yesterday ¦ Hôm qua
+Moderate ¦ Vừa
 `;
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';

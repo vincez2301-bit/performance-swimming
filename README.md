@@ -26,4 +26,6 @@ Profile and log stay in the browser's `localStorage`. Do not commit `.json` back
 - `tune.js`: the dialog that sets pace and send-off, for one session or from now on. The numbers go into the profile (`so`, `fk`, `rk`, `rr`, `fitAt`) or the log (`logs[date].fx`).
 - After a session the swimmer says how the send-offs went (`logs[date].fit`). Kept twice in a row takes 5 s off, missed some adds 5 s, missed most adds 10 s. These steps are this site's own convention.
 - Main sets rotate week by week (`more` in `engine.js`); `logs[date].alt` steps to the next one.
+- `sets.js`: the set library: sets published by or about coaches and swimmers, each with its source and the original numbers. A `?` before a source means only a search summary of it was read. `Swim.library()` turns one into a full session for this swimmer. A few also join the weekly rotation (`Sets.PLAN`).
+- `setsui.js`: the library page, one set in detail, and logging a swim that is not in the plan. `logs[date].lib` puts a set on one day; own swims are saved like plan sessions (`logs[date].snap`), with intensity estimated from the kind of swim.
 - `dfig.js`: the moving drill diagrams, drawn in code.
