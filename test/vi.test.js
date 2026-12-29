@@ -10,7 +10,6 @@ test('every line of a plan has a Vietnamese version, with no long dashes', () =>
   assert.ok(n > 1000); assert.deepEqual([...bad], []);
 });
 test('a word keeps its own meaning by place', () => {
-  assert.equal(Lang.tr('On the surface'), 'Đoạn bơi');
   assert.notEqual(Lang.tr('Swim'), null);
   // the same English line may not be listed twice with two meanings
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../vi.js'), 'utf8'), seen = new Map(), two = [];

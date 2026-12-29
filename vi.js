@@ -3,7 +3,6 @@
 const Lang = (() => {
 const TABLE = String.raw`
 Race times ¦ Thành tích
-On the surface ¦ Đoạn bơi
 Menu ¦ Menu
 Open menu ¦ Mở menu
 Close ¦ Đóng
@@ -25,11 +24,6 @@ Play film ¦ Phát phim
 Four strokes, one plan ¦ Bốn kiểu bơi, một giáo án
 Drills by stroke ¦ Bài bổ trợ theo kiểu bơi
 Distance ¦ Cự ly
-The race lap by lap, with the start, turns and finish as thick bars ¦ Lượt đua theo từng vòng bể, đoạn xuất phát, quay vòng và về đích là vạch dày
-Start, turns, finish ¦ Xuất phát, quay vòng, về đích
-Swimming on the surface ¦ Đoạn bơi
-For a 50 m pool: first 15 m, 20 m around each turn, last 5 m. Sources: ¦ Tính cho bể 50 m: 15 m đầu, 20 m quanh mỗi lần quay vòng, 5 m cuối. Nguồn:
-# m.<br>Only <em># m</em> is swimming. ¦ $1 m.<br>Đoạn bơi chỉ <em>$2 m</em>.
 Start ¦ Xuất phát
 Turn ¦ Quay vòng
 Swim ¦ Buổi bơi
