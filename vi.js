@@ -678,6 +678,74 @@ Rice or noodles with meat, fish or eggs. ¦ Cơm hoặc bún kèm thịt, cá ho
 Good now ¦ Hợp lúc này
 Other dishes ¦ Các món khác
 Not in the list ¦ Món chưa có ở trên
+Rice and meat ¦ Cơm và thịt
+Mostly rice ¦ Nhiều cơm
+Mostly meat ¦ Nhiều thịt
+A light bite ¦ Ăn nhẹ
+Under 5 hours ¦ Dưới 5 tiếng
+5 to 6 hours ¦ 5 đến 6 tiếng
+6 to 7 hours ¦ 6 đến 7 tiếng
+7 to 8 hours ¦ 7 đến 8 tiếng
+Over 8 hours ¦ Trên 8 tiếng
+Fresh, ready to go fast ¦ Khỏe, sẵn sàng bơi nhanh
+Heavy and tired ¦ Mệt, nặng người
+Sick or feverish ¦ Đang ốm hoặc sốt
+No pain ¦ Không đau
+A little sore ¦ Hơi mỏi
+Hurts when I swim ¦ Đau khi bơi
+Hurts even at rest ¦ Đau cả khi nghỉ
+Yes, all of it ¦ Rồi, bơi đủ cả buổi
+Yes, about half ¦ Rồi, khoảng nửa buổi
+Not yet ¦ Chưa bơi
+No, I skipped it ¦ Tôi bỏ buổi này
+Easy, could do it again ¦ Nhẹ, bơi thêm được
+Moderate, a bit tired ¦ Vừa sức, hơi mệt
+Hard, had to push ¦ Nặng, phải cố
+All out, nothing left ¦ Hết sức
+How long did you sleep? ¦ Bạn ngủ mấy tiếng?
+How does your body feel? ¦ Cơ thể thấy thế nào?
+How is your shoulder? ¦ Vai bạn thế nào?
+Did you do the swim? ¦ Bạn đã bơi chưa?
+How hard was it? ¦ Buổi bơi nặng cỡ nào?
+What did you eat? ¦ Bạn đã ăn gì?
+How are you today? ¦ Hôm nay bạn thế nào?
+Choose the answers that fit. ¦ Chọn câu đúng với bạn.
+The site works out the rest. ¦ Trang sẽ tự tính phần còn lại.
+Readiness ¦ Mức sẵn sàng
+Change answers ¦ Sửa câu trả lời
+Answer three questions ¦ Trả lời ba câu
+Open session ¦ Mở buổi tập
+Tap to choose ¦ Chạm để chọn
+# of 4 meals ¦ $1/4 bữa
+Last 14 days ¦ 14 ngày qua
+Numbers ¦ Chỉ số
+Goals ¦ Mục tiêu
+Skip ¦ Bỏ qua
+See the result ¦ Xem kết quả
+of 100 ¦ trên 100
+Food yesterday ¦ Ăn hôm qua
+Two answers make a result ¦ Cần ít nhất hai câu trả lời
+Answer two of these: sleep, body, shoulder. ¦ Trả lời hai trong ba câu: giấc ngủ, cơ thể, vai.
+Come back tomorrow and the line starts here. ¦ Ngày mai ghi tiếp, biểu đồ sẽ bắt đầu ở đây.
+Rest until you feel well. ¦ Hãy nghỉ đến khi khỏe hẳn.
+See a doctor if it does not pass. ¦ Nếu không đỡ, hãy đi khám.
+The weights behind this number are this site's choice. ¦ Cách tính điểm này do trang tự đặt.
+It is a guide, not a medical test. ¦ Điểm chỉ để tham khảo, không phải kết quả y tế.
+vs 7 days ¦ so với 7 ngày
+Effort times minutes ¦ Gắng sức nhân số phút
+Energy eaten ¦ Năng lượng đã ăn
+of what training needs ¦ so với mức cần để tập
+Leave the paddles out ¦ Không dùng bàn quạt
+Fine to train ¦ Tập được
+days ¦ ngày
+Go back ¦ Quay lại
+hours ¦ giờ
+Change ¦ Sửa
+seconds ¦ giây
+Quick check ¦ Ghi nhanh
+Week # of # ¦ Tuần $1/$2
+Choose dishes ¦ Chọn món
+Enter exact times ¦ Nhập giờ chính xác
 ~: ~ ¦ $1: $2
 # h ¦ $1 giờ
 Safety: ¦ An toàn:
@@ -1480,7 +1548,7 @@ const say = s => { const t = String(s).replace(/\s+/g, ' ').trim(); if (!t) retu
 
 let lang = 'en'; try { lang = localStorage.getItem('boi.l') || (/^vi/i.test(navigator.language) ? 'vi' : 'en'); } catch {}
 const ATTR = ['aria-label', 'placeholder', 'alt'], BLOCK = 'script,style,textarea,[translate=no]';
-const dec = (n, s) => n.parentElement?.closest('[data-dc]') ? s.replace(/(^|[^\d:.])(\d+)\.(\d+)(?![\d:])/g, '$1$2,$3') : s;
+const dec = (n, s) => n.parentElement?.closest('[data-dc]') ? s.replace(/(^|[^\d:.])(\d+)\.(\d{1,2})(?![\d:]|\.\d)/g, '$1$2,$3') : s;
 const text = n => { if (!/[A-Za-z]|\d,\d{3}|\d\.\d/.test(n.data) || n._vi === n.data) return; const v = dec(n, say(n.data)); if (v !== n.data) { n._en = n.data; n._vi = n.data = v; } else n._vi = undefined; };
 const attrs = e => { for (const a of ATTR) { const x = e.getAttribute(a); if (!x || e['_v' + a] === x) continue; const v = say(x); if (v !== x) { e['_e' + a] = x; e['_v' + a] = v; e.setAttribute(a, v); } } };
 const walk = n => { if (n.nodeType === 3) { if (n.parentElement && !n.parentElement.closest(BLOCK)) text(n); return; } if (n.nodeType !== 1 || n.closest(BLOCK) && !n.matches('textarea')) return; attrs(n); if (n.matches('textarea')) return;

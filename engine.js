@@ -652,7 +652,7 @@ function verdict(p, m) {
   return g <= cap ? ['Realistic', 'You need to go ' + g.toFixed(1) + '% faster in ' + pl(p.weeks, 'week') + '.'] : g <= cap * 2 ? ['Ambitious', 'You need to go ' + g.toFixed(1) + '% faster. Set a stepping stone at about ' + fmt(m.pb * (1 - cap / 100), 1) + '.'] : ['Hard in one cycle', 'You need to go ' + g.toFixed(1) + '% faster. A more realistic mark for this cycle is ' + fmt(m.pb * (1 - cap / 100), 1) + '.'];
 }
 /* before a session: go, trim (fewer reps), easy (technique instead) or stop. A site rule of thumb, not a tested formula. */
-const ready = ({ sleep, sh, feel }) => { const has = x => x !== '' && x != null; if (has(sh) && +sh >= 7) return 'stop'; if (has(sh) && +sh >= 4) return 'easy'; if (!feel && !has(sleep)) return ''; const n = (+feel === 3) + (has(sleep) && +sleep < 6); return n > 1 ? 'easy' : n ? 'trim' : 'go'; };
+const ready = ({ sleep, sh, feel }) => { const has = x => x !== '' && x != null; if (has(sh) && +sh >= 7 || +feel === 4) return 'stop'; if (has(sh) && +sh >= 4) return 'easy'; if (!feel && !has(sleep)) return ''; const n = (+feel === 3) + (has(sleep) && +sleep < 6); return n > 1 ? 'easy' : n ? 'trim' : 'go'; };
 return { ready, stdOff, SETSRC, MAXW, STAGES, stageOf, analyse, resultsOf, dayNo, COACHES, coachOf, SRC, STROKES, DRILLS, FAULTS, COMMON, faultsFor, PH, TYPES, parse, fmt, iso, day, monday, metrics, zones, racePace, group, plan, verdict };
 })();
 if (typeof module !== 'undefined') module.exports = Swim;

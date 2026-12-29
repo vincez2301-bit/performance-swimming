@@ -37,3 +37,9 @@ test('the food analysis finds the one thing to fix', () => {
   /* half-logged days stay out */
   assert.equal(T.study(wk(() => of([meal('m', 40, 5)])), 70).days, 0);
 });
+test('readiness: two answers needed, plain rules put a ceiling on it', () => {
+  const S = require('../engine.js'), s = o => T.score({ goal: 7, ...o }, S.ready({ sleep: o.sl, sh: o.sh, feel: o.feel }));
+  assert.equal(s({ sl: 7 }), null); assert.equal(s({ sl: 7, fuel: 1 }), null); assert.equal(s({ sl: 7.5, feel: 1, sh: 0, fuel: 1 }).n, 100);
+  assert.ok(s({ sl: 8, feel: 1, sh: 5 }).n <= 49); assert.ok(s({ sl: 5.5, feel: 2, sh: 0 }).n <= 74); assert.ok(s({ sl: 8, feel: 4, sh: 0 }).n <= 25); assert.equal(S.ready({ feel: 4 }), 'stop');
+});
+test('half a swim counts half', () => { const L = require('../lab.js'), snap = { dist: 3000, secs: 3600, z: {} }, [a, b] = L.rows({ '2026-12-01': { done: true, rpe: 6, snap, part: .5 }, '2026-12-02': { done: true, rpe: 6, snap } }, () => null); assert.deepEqual([a.dist, a.load, b.dist, b.load], [1500, 180, 3000, 360]); });

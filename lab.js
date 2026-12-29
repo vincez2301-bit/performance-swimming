@@ -2,7 +2,7 @@
 const Lab = (() => {
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, num = x => x !== '' && x != null && Number.isFinite(+x);
 /* session load = effort (0 to 10) x minutes; Wallace et al. 2009 checked it in swimmers */
-const rows = (logs, ses) => Object.keys(logs).filter(k => /^\d{4}-\d\d-\d\d$/.test(k) && logs[k].done).sort().map(date => { const l = logs[date], s = l.snap || ses(date) || {}, min = (s.secs || 0) / 60, rpe = +l.rpe || 0; return { date, dist: s.dist || 0, min, rpe, load: rpe && min ? Math.round(rpe * min) : null, z: s.z || {} }; });
+const rows = (logs, ses) => Object.keys(logs).filter(k => /^\d{4}-\d\d-\d\d$/.test(k) && logs[k].done).sort().map(date => { const l = logs[date], s = l.snap || ses(date) || {}, k = +l.part > 0 && +l.part < 1 ? +l.part : 1, min = (s.secs || 0) / 60 * k, rpe = +l.rpe || 0; return { date, dist: Math.round((s.dist || 0) * k), min, rpe, load: rpe && min ? Math.round(rpe * min) : null, z: s.z || {} }; });
 /* one week from its seven dates. Monotony: average daily load over its spread (Foster); strain: load x monotony */
 const week = (R, days) => { const r = R.filter(x => days.includes(x.date)), rated = r.filter(x => x.load != null), load = rated.reduce((a, x) => a + x.load, 0), full = r.length >= 3 && rated.length === r.length;
   let mono = null; if (full) { const d = days.map(k => rated.filter(x => x.date === k).reduce((a, x) => a + x.load, 0)), m = mean(d), sd = Math.sqrt(mean(d.map(x => (x - m) ** 2))); if (sd > 0) mono = m / sd; }
