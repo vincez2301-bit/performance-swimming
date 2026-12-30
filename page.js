@@ -8,7 +8,7 @@ const tabs = v => { const s = $('v-' + v), bar = [...(s?.querySelectorAll('.tabs
   const f = bar.contains(document.activeElement), bad = new Set(P.filter(e => e.querySelector('[aria-invalid]')).map(key)); bar.hidden = N.length < 2;
   bar.innerHTML = N.map(k => `<button data-tab="${k}" aria-pressed="${k === on[v]}"${bad.has(k) ? ' class="bad"' : ''}>${k}</button>`).join('');
   const b = bar.querySelector('[aria-pressed=true]'); if (b) { if (f) b.focus({ preventScroll: true }); requestAnimationFrame(() => { bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2; }); } cars(s); };
-const show = (v, k) => { on[v] = k; tabs(v); const b = $('v-' + v).querySelector('.body'); if (b) b.scrollTop = 0; after(v, on[v]); };
+const show = (v, k) => { on[v] = k; tabs(v); const b = $('v-' + v).querySelector('.body'); if (b) b.scrollTop = 0; $('sess').scrollTop = 0; after(v, on[v]); };
 /* open the tab that holds a field, for example one with a mistake */
 const reveal = e => { const p = e.closest('[data-p]'), s = e.closest('section'); if (p && s && key(p) !== '*') show(s.id.slice(2), key(p)); };
 const next = v => { const N = [...$('v-' + v).querySelectorAll('.tabs button')].map(b => b.dataset.tab), i = N.indexOf(on[v]); if (i < N.length - 1) show(v, N[i + 1]); return i < N.length - 2; };

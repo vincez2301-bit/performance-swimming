@@ -7,7 +7,7 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 - `dash.js`: the dashboard and the sleep, food and cost pages. Food targets, food values and input checks sit in `Track`.
 - `index.html`, `style.css`, `app.js`: the interface.
 - `pool.js`: the poolside view, one set at a time with a send-off clock, rep times and a score against the target.
-- `film.js`: the opening film, four shots built from the photos and rendered live (WebGL), with a pause button.
+- `film.js`: the opening film, three shots rendered live (WebGL) with a pause button. The first is the start of a final: the stands and spectators in `arena.webp` are drawn by code around the pool photo, and `film.js` adds movement and camera flashes.
 - `vi.js`: the Vietnamese version. The app and engine speak English; this file translates the page as it is drawn and handles the EN/VI switch. When you change an English sentence, change its line here too.
 - The photos (`.webp`) are AI-generated and show no real people.
 - Run locally: `python3 -m http.server`, then open http://localhost:8000
@@ -17,7 +17,7 @@ Profile and log stay in the browser's `localStorage`. Do not commit `.json` back
 
 ## One screen per page
 
-- `page.js`: inside a page, tabs switch panels and rows of cards slide sideways, so each page fits one screen. `data-p` is the tab on computers, `data-m` the tab on phones, `*` is always shown. Long lists scroll inside their card.
+- `page.js`: inside a page, tabs switch panels and rows of cards slide sideways (the sets of a session open in place instead), so each page fits one screen. `data-p` is the tab on computers, `data-m` the tab on phones, `*` is always shown. Long lists scroll inside their card.
 - `lab.js`: training science calculations (session load, intensity split, CSS trend, stroke rate and length, 7 days against the 3 weeks before). Pure functions, tested in `test/lab.test.js`.
 - `labui.js`: draws those numbers in Progress. Sources are linked in the "i" notes. The acute to chronic load ratio is left out on purpose.
 

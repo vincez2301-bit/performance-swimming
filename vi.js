@@ -140,6 +140,7 @@ From # km to # km a session. ¦ Từ $1 km lên $2 km mỗi buổi.
 About # km a session. ¦ Khoảng $1 km mỗi buổi.
 Normal weeks stay at this length. Easy weeks and the taper are shorter. ¦ Tuần thường giữ độ dài này. Tuần nhẹ và giai đoạn giảm tải ngắn hơn.
 Each normal week adds at most 10%. ¦ Mỗi tuần thường tăng tối đa 10%.
+Up to # km a session in this plan. ¦ Trong giáo án này, mỗi buổi dài nhất $1 km.
 You reach # km in week #. ¦ Bạn đạt $1 km ở tuần $2.
 This cycle gets to about # km. ¦ Chu kỳ này lên được khoảng $1 km.
 For the full distance, start earlier or choose a smaller step. ¦ Muốn đủ cự ly, hãy bắt đầu sớm hơn hoặc chọn mức thấp hơn.
@@ -1842,12 +1843,41 @@ Its distances are read as meters. ¦ Trang tính cự ly theo mét.
 Build speed ¦ Tăng tốc dần
 Club session, 29 December 2026 ¦ Buổi tập câu lạc bộ, 29/12/2026
 total with rest ¦ cả nghỉ
+Adjust ¦ Chỉnh
+Details ¦ Chi tiết
+Make the plan fit you ¦ Chỉnh giáo án cho vừa sức
+100 m, leave every ¦ 100 m, xuất phát mỗi
+Too hard? Add time. ¦ Thấy nặng thì tăng lên.
+Each session ¦ Mỗi buổi
+Your goal length ¦ Độ dài bạn muốn đạt
+Longer or shorter ¦ Dài hơn hoặc ngắn hơn
+Swim days ¦ Ngày bơi
+This week: ¦ Tuần này:
+Goal and race day ¦ Mục tiêu và ngày thi
+Keep at least one swim day. ¦ Cần ít nhất một ngày bơi.
+Six swim days at most. ¦ Mỗi tuần bơi tối đa sáu ngày.
+Very easy ¦ Rất nhẹ
+Steady ¦ Vừa sức
+Fast ¦ Nhanh
+Shorter ¦ Ngắn hơn
+15% fewer meters ¦ Bớt 15% quãng đường
+Technique only, no fast reps ¦ Chỉ tập kỹ thuật, không bơi nhanh
+More rest ¦ Nghỉ nhiều hơn
+Choose your pace and send-off ¦ Tự chọn tốc độ và giờ xuất phát
+Another main set ¦ Đổi bài chính
+Same goal, different reps ¦ Cùng loại bài, khác số lượt
+Pick from the library ¦ Chọn trong Kho bài
+Sets from coaches worldwide ¦ Bài của nhiều huấn luyện viên
+Log distance and time ¦ Ghi quãng đường và thời gian
+Remove the library set ¦ Bỏ bài lấy từ kho
+threshold pace per 100 m ¦ tốc độ ngưỡng mỗi 100 m
+threshold pace per 100 m, estimated ¦ tốc độ ngưỡng mỗi 100 m, ước tính
 `;
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
 /* decimal comma for quantities; swim times keep the point, as on a stopwatch */
 const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every|s faster every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2').replace(/^(\d+)\.(\d)(?= \/ [\d,]+ km)/, '$1,$2');
-const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
+const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/(\d\/\d+) to (?=\d+\/\d)/, '$1 đến ').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
 const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 const exact = new Map(), rules = [];
 for (const l of TABLE.split('\n')) { const [a, b] = l.split(' ¦ '); if (!b) continue; const k = up(num(a));
