@@ -10,7 +10,7 @@ test('every library set builds for every stroke, pool, age, level and length, in
 });
 test('every line of the library has a Vietnamese version', () => {
   const bad = new Set(), ck = s => { if (!s) return; const v = Lang.tr(s); if (v == null || /[\u2013\u2014]/.test(v)) bad.add(s); };
-  for (const pool of ['25', '50']) for (const stroke of ['free', 'back', 'breast', 'fly']) for (const [age, pain] of [[30, false], [66, false], [30, true]]) for (const s of L.LIST) { const p = { ...base, pool, stroke, age, pain }; ck(s.name); ck(s.orig + '.'); for (const b of S.library(s.id, p, S.metrics(p), 4000).blocks) { ck(b.k); b.items.forEach(i => { ck(i.txt); ck(i.note); }); } }
+  for (const pool of ['25', '50']) for (const stroke of ['free', 'back', 'breast', 'fly']) for (const [age, pain] of [[30, false], [66, false], [30, true]]) for (const s of L.LIST) { const p = { ...base, pool, stroke, age, pain }; ck(s.name); ck(s.orig + '.'); if (s.full) ck(s.who); for (const b of S.library(s.id, p, S.metrics(p), 4000).blocks) { ck(b.k); b.items.forEach(i => { ck(i.txt); ck(i.note); }); } }
   Object.values(L.LAND).forEach(ck); Object.values(L.GOAL).forEach(g => ck(g[0])); assert.deepEqual([...bad], []);
 });
 test('a library set replaces or adds a session on one day only, and never a finished one or race day', () => {
@@ -20,4 +20,4 @@ test('a library set replaces or adds a session on one day only, and never a fini
   assert.deepEqual(all(b).filter(s => s.date !== d && s.date !== rest).map(s => s.dist), all(a).filter(s => s.date !== d).map(s => s.dist));
   const { d: _, date: __, ...snap } = all(a)[1]; assert.ok(!all(S.plan(base, { [d]: { lib: 'troy', done: true, snap } })).find(s => s.date === d).lib);
 });
-test('sources: every set names a page, and unread pages are marked', () => { for (const s of L.LIST) { assert.match(s.src, /^https?:\/\//); assert.ok(s.at.length && s.at.every(a => L.LAND[a])); } assert.ok(L.LIST.filter(s => s.half).length <= 3); });
+test('sources: every set names a page, and unread pages are marked', () => { for (const s of L.LIST) { if (!s.full) assert.match(s.src, /^https?:\/\//); assert.ok(s.at.length && s.at.every(a => L.LAND[a])); } assert.ok(L.LIST.filter(s => s.half).length <= 3); });

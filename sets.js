@@ -103,4 +103,18 @@ const LAND = { AUS: 'Australia', USA: 'United States', GER: 'Germany', NED: 'Net
 const PLAN = { THR: ['ledecky', 'coetze', 'wiffen300', 'cvl'], AER: ['popov', 'morini', 'guy1000', 'hackett30'], SPD: ['tribuntsov', 'kredich'], TECH: ['kds', 'rate'] };
 return { CODE, LIST, GOAL, LAND, PLAN, get: id => LIST.find(s => s.id === id) };
 })();
+/* Whole sessions, not only a main set. Each block is [name, rounds]; a round is [n, d, words, zone, pace, rest, extra].
+   {S} is the swimmer's stroke. gear: named only if the swimmer has it. When scaled, rounds are cut or repeated. */
+const UP = 'Come up whenever you need air. Never train breath-holding.', kicks = n => `${n} dolphin kicks, then `;
+Sets.LIST.unshift({ id: 'uwk29', name: 'Underwater speed', who: 'Club session, 29 December 2026', at: ['USA'], goal: 'spd', st: 'own', max: 1, half: false, src: '', web: 'the session sheet you sent', items: [],
+  orig: '3,450 in total: 1,000 warm-up, 900 kick, 600 underwater, 300 all-out efforts, 450 fast finish, 200 easy',
+  full: [
+    ['Warm-up', 1, [[[1, 300, 'Any stroke, relaxed', 'Z1', 1.22, 15], [6, 50, 'Kick, drill and swim in turn', 'Z1', 1.4, 15]]]],
+    ['Wake-up speed', 2, [[[2, 25, 'Freestyle, change speed within each rep', 'Z2', 1.1, 15], [1, 25, 'Dolphin kick, underwater for as long as you are comfortable, then easy', 'Z2', 1.3, 20, { note: UP }], [1, 25, 'Freestyle, fast', 'Z5', .9, 20]]]],
+    ['Build speed', 1, [[[4, 50, 'Freestyle, build speed within each rep', 'Z2', 1.08, 15]]]],
+    ['Kick', 3, [[[1, 150, '25 m dolphin kick, 25 m swim with 5 underwater kicks off the wall', 'Z2', 1.35, 25], [3, 50, 'Underwater kick to 12.5 m, then strong kick: one rep on your side, one on your back, one on your front', 'Z3', 1.4, 15, { note: UP }]]]],
+    ['Main set: underwater speed', 2, [[[4, 25, 'Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks', 'Z3', 1.2, 25, { gear: 'fins', note: UP }], [4, 25, 'Underwater kick all out, break out with one stroke, then easy: 9, 7, 7, 5 kicks', 'Z5', 1.1, 30, { mix: 15, note: UP }], [1, 100, 'Freestyle, long strokes', 'Z1', 1.18, 45]]]],
+    ['Power', 3, [8, 6, 4].map((k, r) => [[3, 25, kicks(k) + (4 + r) + ' stroke cycles all out, easy to the wall', 'Z5', 1, 60, { mix: 20, gear: r < 2 ? 'fins' : 'fins paddles' }], [2, 25, '{S}, all out from a push, no gear', 'Z5', .85, 30], [1, 50, 'Freestyle, very easy', 'Z1', 1.35, 25]])],
+    ['Fast finish', 2, [[[1, 75, '{S}, fast, hold your speed off every wall', 'Z5', .88, 45, { note: 'Round 2 should be faster than round 1.' }], [1, 100, 'Freestyle, moderate and even', 'Z2', 1.06, 15], [1, 50, 'Freestyle, very easy', 'Z1', 1.35, 25]]]],
+  ] });
 if (typeof module !== 'undefined') module.exports = Sets;

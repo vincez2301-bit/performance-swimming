@@ -342,6 +342,20 @@ function recipe(L, p, css, it, pace, ok) {
   for (let k = one.length - 1; k; k--) { const a = one.slice(0, k).map(line); if (fits(a) && (!best || len(a) > len(best) * 1.3)) { best = a; break; } }
   return best;
 }
+/* A whole session from the library: rounds are cut or added, send-offs follow the swimmer's own pace. */
+function whole(L, p, css, it, M, maxS) {
+  const G = stageOf(p.age) || STAGES[0], old = G.id === 'a3', cap = [400, 700, 1000][(p.level || 1) - 1] * (G.id === 'a2' ? .8 : old ? .65 : 1), name = STROKES[p.pain && p.stroke === 'fly' ? 'free' : p.stroke], gear = { fins: 'with fins', paddles: 'with paddles' };
+  const item = (n, d, txt, z, f, rest, x = {}) => { const own = txt.startsWith('{S}'), has = (x.gear || '').split(' ').filter(g => gear[g] && (p.gear || []).includes(g) && !(g === 'paddles' && p.pain)); let t = txt.replace('{S}', name); if (old) t = t.replace(/all out/, 'about 90% effort');
+    return it(n, d, t + (has.length ? ', ' + (has.length > 1 ? 'with fins and paddles' : gear[has[0]]) : ''), z, { per: css * f * (own ? TOFREE[p.stroke] : 1) * (old && z === 'Z5' ? 1.07 : 1), rest: rest * (z === 'Z5' ? G.rest : 1), note: x.note, mix: x.mix ? { Z5: x.mix, Z1: d - x.mix } : null, show: /^Z2|^Z5/.test(z) && d >= 50 && f < 1.2 }); };
+  const len = a => a.reduce((t, x) => t + x.n * x.d, 0), all = B => B.flatMap(b => b.items); let best = null;
+  for (let skip = 0; skip < 3 && !best; skip++) for (let q = 1.34; q > .1; q -= .08) {
+    const B = L.full.slice(0, L.full.length - skip).map(([k, r, rounds]) => { const warm = /^(Warm-up|Build speed)$/.test(k), R = Math.max(1, Math.round(r * q)); return { k, ...(/^Main set/.test(k) ? { lib: L.id } : {}), items: Array.from({ length: R }, (_, i) => rounds[i % rounds.length].map(([n, d, ...o]) => item(warm && n > 1 ? Math.max(2, Math.round(n * Math.min(1, q))) : n, warm && d > 100 ? Math.max(100, Math.round(d * Math.min(1, q) / 100) * 100) : d, ...o))).flat() }; });
+    const a = all(B), z5 = a.reduce((t, x) => t + x.n * (x.mix ? x.mix.Z5 || 0 : x.z === 'Z5' ? x.d : 0), 0); if (z5 > cap || len(a) + 100 > M + 100 || a.reduce((t, x) => t + x.secs, 0) > maxS * .95) continue;
+    best = B; break;
+  }
+  if (!best) return null; const left = () => M - len(all(best)); if (left() >= 500) best.push({ k: 'Aerobic swim', items: [it(Math.floor((left() - 200) / 200), 200, 'Freestyle, easy and long', 'Z2', { rest: 15, show: 1 })] });
+  best.push({ k: 'Cool-down', items: [it(1, Math.max(100, Math.min(300, Math.round(left() / 50) * 50)), 'Easy swim, any stroke', 'Z1')] }); return best;
+}
 /* A full session around a library set: about `meters` long, inside the time limit for the age. */
 function library(id, p, m, meters, { F = NOFX, pace = 0 } = {}) {
   const L = LIBRARY.get(id); if (!L) return null;
@@ -350,6 +364,7 @@ function library(id, p, m, meters, { F = NOFX, pace = 0 } = {}) {
   const len = a => a.reduce((t, x) => t + x.n * x.d, 0), sec = a => a.reduce((t, x) => t + x.secs, 0), share = { end: .74, thr: .62, im: .55, race: .5, spd: .42, tech: .6, kick: .55 }[L.goal];
   let s = null;
   for (let M = meters; M >= 1000; M -= 250) {
+    if (L.full) { const bl = whole(L, p, css, it, M, maxS); if (!bl) continue; const a = bl.flatMap(b => b.items), z = {}; for (const x of a) for (const [k, v] of Object.entries(x.mix || { [x.z]: x.d })) z[k] = (z[k] || 0) + x.n * v; s = { type, title: L.name, load: TYPES[type][1], blocks: bl, dist: len(a), secs: sec(a), z, c: '', lib: id }; if (s.secs <= maxS * 1.02) return s; continue; }
     const warm = [it(1, M > 4000 ? 400 : M > 2400 ? 300 : 200, 'Relaxed freestyle, steady breathing', 'Z1'), it(4, 50, 'Freestyle, build speed within each rep', 'Z2', { rest: 15 })], top = M * share;
     let main = recipe(L, p, css, it, pace, a => len(a) <= top); if (!main) continue;
     const bl = [{ k: 'Warm-up', items: warm }, { k: 'Main set: ' + low1(L.name), items: main, lib: id }]; let left = M - len(warm) - len(main) - 100;

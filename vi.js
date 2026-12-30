@@ -1787,6 +1787,41 @@ min ¦ phút
 Idea: ¦ Ý tưởng:
 Yesterday ¦ Hôm qua
 Moderate ¦ Vừa
+Underwater speed ¦ Tốc độ dưới nước
+Full session ¦ Trọn buổi
+Wake-up speed ¦ Đánh thức tốc độ
+Power ¦ Sức mạnh
+Fast finish ¦ Kết buổi nhanh
+Any stroke, relaxed ¦ Bơi thả lỏng, kiểu nào cũng được
+Kick, drill and swim in turn ¦ Lần lượt đập chân, bổ trợ, bơi
+Freestyle, change speed within each rep ¦ Bơi tự do, đổi tốc độ trong mỗi lượt
+25 m dolphin kick, 25 m swim with 5 underwater kicks off the wall ¦ 25 m đập chân cá heo, 25 m bơi với 5 nhịp cá heo dưới nước sau khi đạp thành
+Underwater kick to 12.5 m, then strong kick: one rep on your side, one on your back, one on your front ¦ Đập chân dưới nước đến 12,5 m, rồi đập chân mạnh: một lượt nằm nghiêng, một lượt ngửa, một lượt sấp
+Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước nhịp nhanh, rồi một bài bổ trợ tự chọn: lần lượt 9, 7, 7, 5 nhịp
+Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks, with fins ¦ Mang chân vịt, cá heo dưới nước nhịp nhanh, rồi một bài bổ trợ tự chọn: lần lượt 9, 7, 7, 5 nhịp
+Underwater kick all out, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước hết sức, trồi lên bằng một quạt tay, rồi bơi nhẹ: lần lượt 9, 7, 7, 5 nhịp
+Underwater kick about 90% effort, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước khoảng 90% sức, trồi lên bằng một quạt tay, rồi bơi nhẹ: lần lượt 9, 7, 7, 5 nhịp
+Freestyle, long strokes ¦ Bơi tự do, bước bơi dài
+# dolphin kicks, then # stroke cycles all out, easy to the wall ¦ $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall ¦ $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+all out from a push ¦ hết sức từ cú đạp thành
+about 90% effort from a push ¦ khoảng 90% sức từ cú đạp thành
+no gear ¦ không dùng dụng cụ
+hold your speed off every wall ¦ giữ tốc độ sau mỗi lần đạp thành
+Round 2 should be faster than round 1. ¦ Vòng 2 cần nhanh hơn vòng 1.
+Freestyle, moderate and even ¦ Bơi tự do, vừa sức và đều
+3,450 in total: 1,000 warm-up, 900 kick, 600 underwater, 300 all-out efforts, 450 fast finish, 200 easy ¦ Tổng 3.450: khởi động 1.000, đập chân 900, dưới nước 600, bơi hết sức 300, kết buổi nhanh 450, thả lỏng 200
+Source: the session sheet you sent. ¦ Nguồn: tờ giáo án bạn gửi.
+Its distances are read as meters. ¦ Cự ly trên đó được hiểu là mét.
+Build speed ¦ Tăng tốc dần
+Club session, 29 December 2026 ¦ Buổi tập câu lạc bộ, 29/12/2026
+total with rest ¦ cả nghỉ
 `;
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
