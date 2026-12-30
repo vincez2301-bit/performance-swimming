@@ -1141,7 +1141,7 @@ Primer ¦ Kích hoạt
 Kick ¦ Bài chân
 Pull ¦ Bài tay
 Aerobic swim ¦ Bơi ưa khí
-Starts, turns, underwaters ¦ Xuất phát, quay vòng, lướt dưới nước
+Starts, turns, underwaters ¦ Xuất phát, quay vòng, uốn sóng dưới nước
 Technique: ~ ¦ Kỹ thuật: $1
 Main set: ~ ¦ Bài chính: $1
 stroke rate ¦ tần số quạt tay
@@ -1161,7 +1161,7 @@ lactate tolerance, 100 fast, 100 easy ¦ sức chịu lactate, 100 nhanh, 100 nh
 many short reps instead of long swims ¦ nhiều lượt ngắn thay cho bơi dài
 speed endurance rounds ¦ các vòng sức bền tốc độ
 threshold and VO2 max blocks ¦ các khối ngưỡng và VO2 max
-quality sprints, low volume ¦ nước rút chất lượng, ít mét
+quality sprints, low volume ¦ nước rút đúng chất lượng, ít mét
 
 Relaxed freestyle, steady breathing ¦ Tự do thả lỏng, thở đều
 Odds freestyle, evens @ ¦ Lượt lẻ tự do, lượt chẵn $1
@@ -1169,7 +1169,7 @@ Odds freestyle, evens @ ¦ Lượt lẻ tự do, lượt chẵn $1
 25 m ~, 25 m @ keeping the feel ¦ 25 m $1, rồi 25 m $2, giữ nguyên cảm giác nước
 ~, 25 m strong, 25 m easy ¦ $1, 25 m mạnh, 25 m nhẹ
 Breaststroke kick ¦ Đạp chân ếch
-Dolphin kick ¦ Đập chân cá heo
+Dolphin kick ¦ Uốn sóng bướm
 Backstroke kick ¦ Đập chân ngửa
 Freestyle kick ¦ Đập chân tự do
 Red: freestyle at CSS ¦ Đỏ: tự do ở tốc độ CSS
@@ -1202,7 +1202,7 @@ Freestyle, even pace on every rep ¦ Tự do, mọi lượt đều nhau
 Freestyle, descend reps 1 to 3, then hold ¦ Tự do, lượt 1 đến 3 nhanh dần, rồi giữ
 Start and breakout, crisp ¦ Xuất phát và trồi lên, dứt khoát
 Push and breakout, crisp ¦ Đạp thành và trồi lên, dứt khoát
-Start, breakout and sprint ¦ Xuất phát, trồi lên và nước rút
+Start, breakout and sprint ¦ Xuất phát, trồi lên và bơi nước rút
 @ from a start or push, max effort ¦ $1, xuất phát từ bục hoặc đạp thành, hết sức
 @ from a push, fast, about 90% effort ¦ $1, đạp thành xuất phát, nhanh, khoảng 90% sức
 @ fast, about 90% effort ¦ $1 nhanh, khoảng 90% sức
@@ -1215,7 +1215,7 @@ Start, breakout and sprint ¦ Xuất phát, trồi lên và nước rút
 @ fast, from the block if allowed ¦ $1 nhanh, xuất phát từ bục nếu được phép
 @ sprint ¦ $1 nước rút
 @, building from 70% to max ¦ $1, tăng dần từ 70% đến hết sức
-@ from a float, explosive ¦ $1 từ tư thế nổi, bứt tốc
+@ from a float, explosive ¦ $1 từ tư thế nổi, nước rút
 First # m: ~; last 25 m very easy to the wall ¦ $1 m đầu: $2; 25 m cuối bơi thật nhẹ vào thành
 ~ at the start of each rep, the rest easy ¦ $1 ở đầu mỗi lượt, phần còn lại bơi nhẹ
 ~ at the start of each 25 m, the rest easy ¦ $1 ở đầu mỗi 25 m, phần còn lại bơi nhẹ
@@ -1248,7 +1248,7 @@ Swim back easy to the start. ¦ Bơi nhẹ về chỗ xuất phát.
 Time every rep. ¦ Bấm giờ từng lượt.
 Stop when you are 5% slower than your best. ¦ Dừng khi chậm hơn lượt tốt nhất 5%.
 Keep your stroke length when tired. ¦ Giữ độ dài bước bơi khi đã mệt.
-Go easier than feels like training. ¦ Bơi nhẹ hơn mức bạn nghĩ là đang tập.
+Go easier than feels like training. ¦ Bơi thật nhẹ, nhẹ đến mức tưởng như không tập.
 Second half equal to or faster than the first. ¦ Nửa sau bằng hoặc nhanh hơn nửa đầu.
 Stop the set if you miss the target by 0.5 s twice in a row. ¦ Dừng bài nếu hai lượt liền chậm hơn mục tiêu 0,5 s.
 Rep 1 about 6 s slower than target, rep 3 on target, then hold. ¦ Lượt 1 chậm hơn mục tiêu khoảng 6 s, lượt 3 đúng mục tiêu, rồi giữ.
@@ -1278,11 +1278,11 @@ Single-leg stand next to a wall ¦ Đứng một chân cạnh tường
 Keep a hand ready to hold on ¦ Luôn sẵn một tay để vịn
 Dead bug ¦ Dead bug (nằm ngửa duỗi tay chân đối bên)
 Lower back pressed to the floor ¦ Ép lưng dưới xuống sàn
-Moderate, 3 reps in reserve, do not hold your breath ¦ Vừa sức, còn dư 3 lần, không nín thở
-60-70% 1RM, stop with 3 reps in reserve ¦ 60-70% 1RM, dừng khi còn dư 3 lần
-70-75% 1RM, 2 to 3 reps in reserve ¦ 70-75% 1RM, còn dư 2 đến 3 lần
-75-80% 1RM, 2 reps in reserve ¦ 75-80% 1RM, còn dư 2 lần
-80-85% 1RM, 2 reps in reserve ¦ 80-85% 1RM, còn dư 2 lần
+Moderate, 3 reps in reserve, do not hold your breath ¦ Vừa sức, dừng khi vẫn làm thêm được 3 lần, không nín thở
+60-70% 1RM, stop with 3 reps in reserve ¦ 60-70% 1RM, dừng khi vẫn làm thêm được 3 lần
+70-75% 1RM, 2 to 3 reps in reserve ¦ 70-75% 1RM, dừng khi vẫn làm thêm được 2 đến 3 lần
+75-80% 1RM, 2 reps in reserve ¦ 75-80% 1RM, dừng khi vẫn làm thêm được 2 lần
+80-85% 1RM, 2 reps in reserve ¦ 80-85% 1RM, dừng khi vẫn làm thêm được 2 lần
 85-90% 1RM, lift as fast as you can ¦ 85-90% 1RM, nâng nhanh hết mức có thể
 Moderate weight, very fast, no fatigue ¦ Tạ vừa, thật nhanh, không để mỏi
 Fast, no fatigue ¦ Nhanh, không để mỏi
@@ -1294,9 +1294,9 @@ Pull-ups or band swim pulls ¦ Kéo xà hoặc kéo dây mô phỏng quạt tay
 Pull-ups ¦ Kéo xà
 Weighted pull-ups, # kg ¦ Kéo xà đeo tạ, $1 kg
 Band-assisted pull-ups ¦ Kéo xà có dây trợ lực
-Pick a band that leaves 2 reps in reserve ¦ Chọn dây sao cho còn dư 2 lần
-Bodyweight, a few reps in reserve ¦ Trọng lượng cơ thể, còn dư vài lần
-2 reps in reserve; drop weight if form breaks ¦ Còn dư 2 lần; bớt tạ nếu sai động tác
+Pick a band that leaves 2 reps in reserve ¦ Chọn dây sao cho khi dừng vẫn làm thêm được 2 lần
+Bodyweight, a few reps in reserve ¦ Dùng trọng lượng cơ thể, dừng khi vẫn làm thêm được vài lần
+2 reps in reserve; drop weight if form breaks ¦ Dừng khi vẫn làm thêm được 2 lần; bớt tạ nếu sai động tác
 Squat ¦ Squat
 Bench press ¦ Đẩy ngực nằm
 Romanian deadlift ¦ Romanian deadlift
@@ -1333,13 +1333,13 @@ Kick six beats on your side, take one stroke and roll to the other side. Repeat.
 The roll starts from the hips, not the shoulders. ¦ Xoay thân bắt đầu từ hông, không phải từ vai.
 One-arm free ¦ Tự do một tay
 Hold one arm at your hip, swim with the other and breathe toward the stroking arm. Switch every 25 m. ¦ Một tay áp hông, bơi bằng tay kia và thở về phía tay đang quạt. Đổi tay sau mỗi 25 m.
-A full roll on the resting side too. ¦ Bên tay nghỉ cũng xoay thân đủ.
+A full roll on the resting side too. ¦ Bên tay nghỉ cũng phải xoay thân hết biên độ.
 Finger trail ¦ Lướt ngón tay trên mặt nước
 As the arm recovers, let your fingertips skim the surface close to your body. ¦ Khi vung tay về trước, để đầu ngón tay lướt trên mặt nước, sát thân.
 High elbow, loose hand, entry in line with the shoulder. ¦ Khuỷu cao, bàn tay thả lỏng, vào nước thẳng hàng với vai.
-Free with dolphin kick ¦ Tự do với chân cá heo
-Swim freestyle arms with one dolphin kick at each hand entry. ¦ Tay bơi tự do, mỗi lần tay vào nước đập một nhịp chân cá heo.
-Quick stroke rate and an early catch. ¦ Tần số quạt tay nhanh, ôm nước sớm.
+Free with dolphin kick ¦ Tay tự do, chân uốn sóng bướm
+Swim freestyle arms with one dolphin kick at each hand entry. ¦ Quạt tay tự do, mỗi lần tay vào nước thì uốn sóng một nhịp.
+Quick stroke rate and an early catch. ¦ Tần số quạt tay cao, ôm nước sớm.
 Vertical kick ¦ Đập chân tư thế đứng
 Stay upright in deep water with arms crossed. Kick small and fast for 20 seconds, rest 20 seconds. Have someone next to you. ¦ Đứng thẳng ở chỗ nước sâu, khoanh tay. Đập chân nhỏ và nhanh 20 giây, nghỉ 20 giây. Phải có người ở cạnh.
 Power from the hips, loose ankles, equal effort both ways. ¦ Lực từ hông, cổ chân mềm, hai chiều đập đều nhau.
@@ -1380,7 +1380,7 @@ Pressure on the forearms, and the hands never pull past the shoulders. ¦ Cẳng
 One arm cycle, two kicks. Stay straight under the surface for the second kick. ¦ Một chu kỳ tay, hai lần đạp chân. Ở lần đạp thứ hai, giữ người thẳng dưới mặt nước.
 Finish the kick before the hands separate. ¦ Đạp chân xong rồi mới tách tay.
 Pullout ¦ Quạt tay dài dưới nước
-Push off, glide, pull down to your thighs with one dolphin kick, recover the hands close to your body, kick and surface. ¦ Đạp thành, lướt, quạt tay xuống đùi kèm một nhịp chân cá heo, đưa tay về trước sát thân, đạp chân và trồi lên.
+Push off, glide, pull down to your thighs with one dolphin kick, recover the hands close to your body, kick and surface. ¦ Đạp thành, lướt, quạt tay xuống sát đùi kèm một nhịp uốn sóng bướm, thu tay về trước sát thân, đạp chân ếch rồi trồi lên.
 You surface while you still have speed. ¦ Trồi lên khi vẫn còn tốc độ.
 Surface dolphin kick ¦ Uốn sóng trên mặt nước
 Arms at your sides, legs together. Undulate from the chest down with nearly straight knees. ¦ Tay áp thân, hai chân khép. Uốn sóng từ ngực xuống, gối gần như thẳng.
@@ -1402,8 +1402,8 @@ Pick the width that gives the quickest catch. ¦ Chọn độ rộng giúp ôm n
 Streamline push ¦ Đạp thành lướt nước
 One hand over the other, upper arms against your ears, chin tucked. Push off, glide and start stroking only once you surface. ¦ Hai bàn tay chồng lên nhau, bắp tay ép sát tai, thu cằm. Đạp thành, lướt, chỉ quạt tay khi đã trồi lên.
 No bubbles around your head and shoulders. ¦ Không có bọt quanh đầu và vai.
-Underwater dolphin ¦ Đập chân cá heo dưới nước
-After the push, take 4 to 6 small fast kicks and surface. Never strain to hold your breath, and always have someone watching. ¦ Sau khi đạp thành, đập 4 đến 6 nhịp nhỏ và nhanh rồi trồi lên. Không cố nín thở, và luôn có người trông.
+Underwater dolphin ¦ Uốn sóng bướm dưới nước
+After the push, take 4 to 6 small fast kicks and surface. Never strain to hold your breath, and always have someone watching. ¦ Sau khi đạp thành, uốn sóng 4 đến 6 nhịp nhỏ và nhanh rồi trồi lên. Không cố nín thở, và luôn có người trông.
 Equal force on the up-kick and the down-kick. ¦ Lực đập lên và đập xuống bằng nhau.
 Fast turns ¦ Quay vòng nhanh
 Swim into the wall from 7 to 10 m out at race pace, turn, surface and swim another 5 m. ¦ Bơi vào thành từ 7 đến 10 m ở tốc độ thi đấu, quay vòng, trồi lên và bơi thêm 5 m.
@@ -1430,8 +1430,8 @@ Missing second kick ¦ Thiếu nhịp chân thứ hai
 Diving too deep, too much bounce ¦ Chúi quá sâu, nhấp nhô nhiều
 Lifting high to breathe, hips drop ¦ Nhô cao để thở, hông tụt
 Slow turns ¦ Quay vòng chậm
-Short underwaters ¦ Đoạn lướt dưới nước ngắn
-Rhythm breaks when tired ¦ Vỡ nhịp khi mệt
+Short underwaters ¦ Đoạn uốn sóng dưới nước ngắn
+Rhythm breaks when tired ¦ Mất nhịp khi mệt
 
 Coach of Michael Phelps and Léon Marchand, now leading the University of Texas ¦ Huấn luyện viên của Michael Phelps và Léon Marchand, hiện dẫn dắt đội Đại học Texas
 Set the energy systems for the week first, then fit strokes and skills around them. ¦ Xếp hệ năng lượng của cả tuần trước, rồi mới đưa kiểu bơi và kỹ năng vào.
@@ -1541,181 +1541,181 @@ What this site made up ¦ Những gì trang này tự đặt ra
 Research does not answer every detail. ¦ Nghiên cứu không trả lời hết mọi chi tiết.
 These are rules of thumb: phase lengths, an easy week every four weeks, the 10% weekly cap, spacing of hard sessions, RPE thresholds, zone limits, stroke count ranges, how ambitious a goal is, volume changes from RPE, and conversions between strokes. ¦ Những điểm sau là quy tắc kinh nghiệm: độ dài giai đoạn, bốn tuần có một tuần nhẹ, mức tăng tối đa 10% mỗi tuần, khoảng cách giữa các buổi nặng, ngưỡng RPE, giới hạn vùng, khoảng số quạt tay, độ tham vọng của mục tiêu, mức chỉnh khối lượng theo RPE và cách quy đổi giữa các kiểu bơi.
 Treat them as a starting point and adjust to your body. ¦ Hãy coi đó là điểm bắt đầu và điều chỉnh theo cơ thể bạn.
-30 × 100 in three steps ¦ 30 × 100, ba bậc
-30 × 100 m every 1:40, ten at each of three heart rates ¦ 30 × 100 m, xuất phát mỗi 1:40, cứ mười lượt ở một mức nhịp tim, tổng ba mức
+30 × 100 in three steps ¦ 30 × 100, tăng dần ba mức
+30 × 100 m every 1:40, ten at each of three heart rates ¦ 30 × 100 m, xuất phát mỗi 1:40, chia ba mức nhịp tim, mỗi mức 10 lượt
 steady ¦ đều sức
-relaxed breathing ¦ thở thoải mái
+relaxed breathing ¦ thở đều
 at threshold pace ¦ ở tốc độ ngưỡng
 hard ¦ mạnh
-just under race effort ¦ hơi dưới sức thi đấu
-30 × 100, long hold ¦ 30 × 100, giữ tốc độ lâu
+just under race effort ¦ gần bằng sức thi đấu
+30 × 100, long hold ¦ 30 × 100, giữ đều đến cuối
 10 × 100 m every 2:00, then 20 × 100 m every 1:40 ¦ 10 × 100 m, xuất phát mỗi 2:00, rồi 20 × 100 m, xuất phát mỗi 1:40
-Long repeats ¦ Các lượt dài
+Long repeats ¦ Lượt dài 1.500 m
 6 × 1,500 m, one every 20:00 ¦ 6 × 1.500 m, xuất phát mỗi 20:00
-Hundreds without a break ¦ 100 m liên tục
+Hundreds without a break ¦ 100 m, nghỉ rất ngắn
 100 × 100 m every 1:15 ¦ 100 × 100 m, xuất phát mỗi 1:15
-Pyramid from 50 up and back ¦ Kim tự tháp từ 50 m
+Pyramid from 50 up and back ¦ Tăng dần từ 50 m rồi giảm dần
 From 16 × 50 m up to 1,500 m and back, inside 3 hours ¦ Từ 16 × 50 m tăng dần lên 1.500 m rồi giảm trở lại, trong 3 giờ
-Three steady thousands ¦ Ba lượt 1.000 m đều sức
-3 × 1,000 m, steady ¦ 3 × 1.000 m, đều sức
-400 steady, 100 fast ¦ 400 đều, 100 nhanh
+Three steady thousands ¦ Ba lượt 1.000 m bơi đều
+3 × 1,000 m, steady ¦ 3 × 1.000 m, bơi đều
+400 steady, 100 fast ¦ 400 m bơi đều, 100 m nhanh
 10 rounds: 400 m every 6:00, 100 m fast every 2:00 ¦ 10 vòng: 400 m, xuất phát mỗi 6:00, rồi 100 m nhanh, xuất phát mỗi 2:00
-Negative split swim ¦ Nửa sau nhanh hơn
+Negative split swim ¦ Nửa sau nhanh hơn nửa đầu
 25,000 m, second half faster than the first ¦ 25.000 m, nửa sau nhanh hơn nửa đầu
 second half faster than the first ¦ nửa sau nhanh hơn nửa đầu
-600, 300, 200 with 50s between ¦ 600, 300, 200 xen các lượt 50
+600, 300, 200 with 50s between ¦ 600, 300, 200 m xen các lượt 50 m
 600 + 4 × 50 + 300 + 4 × 50 butterfly + 200 + 4 × 50 backstroke ¦ 600 + 4 × 50 + 300 + 4 × 50 bướm + 200 + 4 × 50 ngửa
-Swim 200, kick 150 ¦ Bơi 200, đập chân 150
-12 rounds of 200 m swim and 150 m kick, every 2:00 down to 1:50 ¦ 12 vòng gồm 200 m bơi và 150 m đập chân, giờ xuất phát rút từ 2:00 xuống 1:50
+Swim 200, kick 150 ¦ Bơi 200 m, đập chân 150 m
+12 rounds of 200 m swim and 150 m kick, every 2:00 down to 1:50 ¦ 12 vòng: 200 m bơi, 150 m đập chân; giờ xuất phát rút ngắn dần từ 2:00 xuống 1:50
 fast ¦ nhanh
-Cruise 100, kick 50 ¦ Bơi thoải mái 100, đập chân 50
-20 rounds of 100 m easy cruise and 50 m fast kick ¦ 20 vòng gồm 100 m thoải mái và 50 m đập chân nhanh
-Down the ladder ¦ Bậc thang giảm dần
-400, 500, 400, 300, 200, 100 m on almost no rest ¦ 400, 500, 400, 300, 200, 100 m, gần như không nghỉ
-Three 100s and a long one ¦ Ba lượt 100 và một lượt dài
+Cruise 100, kick 50 ¦ Bơi nhẹ 100 m, đập chân 50 m
+20 rounds of 100 m easy cruise and 50 m fast kick ¦ 20 vòng: 100 m bơi nhẹ, 50 m đập chân nhanh
+Down the ladder ¦ Cự ly giảm dần
+400, 500, 400, 300, 200, 100 m on almost no rest ¦ 400, 500, 400, 300, 200, 100 m, hầu như không nghỉ
+Three 100s and a long one ¦ Ba lượt 100 m rồi một lượt dài
 4 rounds: 3 × 100 m getting faster, then 800 m ¦ 4 vòng: 3 × 100 m nhanh dần, rồi 800 m
-each rep faster than the last ¦ lượt sau nhanh hơn lượt trước
-800, 600, 400, 200 with descending sets ¦ 800, 600, 400, 200 xen các lượt nhanh dần
+each rep faster than the last ¦ càng về sau càng nhanh
+800, 600, 400, 200 with descending sets ¦ 800, 600, 400, 200 m xen các lượt nhanh dần
 arms only ¦ chỉ dùng tay
 high elbows ¦ giữ khuỷu tay cao
-400s on a falling clock ¦ 400 m, giờ xuất phát rút dần
-9 × 400 m, 10 s less on the clock each time in every round of three ¦ 9 × 400 m, trong mỗi vòng ba lượt, giờ xuất phát rút 10 giây sau từng lượt
-Cruise 100s, strong 300 ¦ 100 m thoải mái, 300 m mạnh
-5 rounds of 3 × 100 m cruise, 300 m strong, twice ¦ 5 vòng gồm 3 × 100 m thoải mái và 300 m mạnh, làm hai lần
-Beat your own split ¦ Nhanh hơn chính mình
-500, 400, 300, 200, 100 m, each faster than the split before, 3 to 5 rounds ¦ 500, 400, 300, 200, 100 m, lượt sau nhanh hơn thời gian chia đoạn của lượt trước, 3 đến 5 vòng
-30 × 100 m, best average ¦ 30 × 100 m, giữ thời gian trung bình tốt nhất
+400s on a falling clock ¦ 400 m, thời gian nghỉ giảm dần
+9 × 400 m, 10 s less on the clock each time in every round of three ¦ 9 × 400 m, chia 3 vòng; trong mỗi vòng, lượt sau xuất phát sớm hơn lượt trước 10 giây
+Cruise 100s, strong 300 ¦ 100 m nhẹ, 300 m mạnh
+5 rounds of 3 × 100 m cruise, 300 m strong, twice ¦ 5 vòng: 3 × 100 m nhẹ, 300 m mạnh; làm hai lần
+Beat your own split ¦ Lượt sau nhanh hơn lượt trước
+500, 400, 300, 200, 100 m, each faster than the split before, 3 to 5 rounds ¦ 500, 400, 300, 200, 100 m, 3 đến 5 vòng; lượt sau phải nhanh hơn thời gian qua cùng cự ly ở lượt trước
+30 × 100 m, best average ¦ 30 × 100 m, mọi lượt nhanh đều nhau
 Red 300s, white 100s ¦ 300 m mạnh, 100 m nhẹ
 300 m strong and 100 m easy, ending with 3 × 300 m strong ¦ 300 m mạnh và 100 m nhẹ, kết thúc bằng 3 × 300 m mạnh
-Best average at altitude ¦ Trung bình tốt nhất trên núi cao
-36 × 100 m every 1:30, best average ¦ 36 × 100 m, xuất phát mỗi 1:30, giữ thời gian trung bình tốt nhất
+Best average at altitude ¦ Giữ đều trên núi cao
+36 × 100 m every 1:30, best average ¦ 36 × 100 m, xuất phát mỗi 1:30, mọi lượt nhanh đều nhau
 White, pink, red ¦ Nhẹ, vừa, mạnh
 15 × 200 m: five easy, five moderate, five strong ¦ 15 × 200 m: năm lượt nhẹ, năm lượt vừa, năm lượt mạnh
-Descending 200s ¦ 200 m nhanh dần
-9 × 200 m with 30 s rest, each one faster ¦ 9 × 200 m, nghỉ 30 giây, lượt sau nhanh hơn lượt trước
-Pace plus one, on pace, minus one ¦ Chậm 1 giây, đúng tốc độ, nhanh 1 giây
-3 rounds of 4 × 100 m around 400 m pace ¦ 3 vòng 4 × 100 m quanh tốc độ thi 400 m
+Descending 200s ¦ 200 m, nhanh dần từng lượt
+9 × 200 m with 30 s rest, each one faster ¦ 9 × 200 m, nghỉ 30 giây, nhanh dần từng lượt
+Pace plus one, on pace, minus one ¦ Bám sát tốc độ thi 400 m
+3 rounds of 4 × 100 m around 400 m pace ¦ 3 vòng 4 × 100 m, chậm hơn 1 giây, đúng bằng, rồi nhanh hơn 1 giây so với tốc độ thi 400 m
 at 400 m race pace ¦ ở tốc độ thi 400 m
 at 200 m race pace ¦ ở tốc độ thi 200 m
 at 100 m race pace ¦ ở tốc độ thi 100 m
 at 50 m race pace ¦ ở tốc độ thi 50 m
-Freestyle with a breaststroke finish ¦ Bơi tự do, kết bằng bơi ếch
+Freestyle with a breaststroke finish ¦ Bơi tự do, 25 m cuối bơi ếch
 20 × 100 m: 75 m freestyle, 25 m breaststroke, every 1:25 to 1:30 ¦ 20 × 100 m: 75 m tự do, 25 m ếch, xuất phát mỗi 1:25 đến 1:30
 last 25 m breaststroke ¦ 25 m cuối bơi ếch
-Short-rest breaststroke rounds ¦ Bơi ếch nghỉ ngắn
+Short-rest breaststroke rounds ¦ Bơi ếch, nghỉ ngắn
 3 rounds: 400 m freestyle, 6 × 50 m breaststroke every 1:00, 200 m freestyle, 100 m breaststroke ¦ 3 vòng: 400 m tự do, 6 × 50 m ếch xuất phát mỗi 1:00, 200 m tự do, 100 m ếch
-the fastest pace you can repeat on every rep ¦ tốc độ nhanh nhất mà bạn giữ được ở mọi lượt
-fewest strokes you can ¦ ít quạt tay nhất có thể
-Breaststroke threshold ¦ Bơi ếch ở ngưỡng
+the fastest pace you can repeat on every rep ¦ nhanh nhất có thể nhưng mọi lượt phải đều nhau
+fewest strokes you can ¦ quạt tay càng ít càng tốt
+Breaststroke threshold ¦ Bơi ếch ở tốc độ ngưỡng
 2,400 m of breaststroke, the last 8 × 50 m every 0:45 ¦ 2.400 m bơi ếch, 8 × 50 m cuối xuất phát mỗi 0:45
-Butterfly with a strong second half ¦ Bơi bướm, nửa sau mạnh
+Butterfly with a strong second half ¦ Bơi bướm, mạnh ở nửa sau
 8 × 400 m butterfly, second half faster ¦ 8 × 400 m bướm, nửa sau nhanh hơn
 100s and 200s with real rest ¦ 100 và 200 m, nghỉ dài
 8 × 100 m with 90 s rest, then 4 × 200 m with 3 min rest ¦ 8 × 100 m nghỉ 90 giây, rồi 4 × 200 m nghỉ 3 phút
-Short, long, short at best average ¦ Ngắn, dài, ngắn, giữ trung bình tốt nhất
-2 × 100, 4 × 75, 2 × 100 m at best average, 2 × 50 m with a fast 15 m, 8 × 100 m relaxed ¦ 2 × 100, 4 × 75, 2 × 100 m giữ thời gian trung bình tốt nhất, 2 × 50 m có 15 m nhanh, 8 × 100 m thả lỏng
+Short, long, short at best average ¦ Cự ly ngắn, dài, ngắn, giữ đều
+2 × 100, 4 × 75, 2 × 100 m at best average, 2 × 50 m with a fast 15 m, 8 × 100 m relaxed ¦ 2 × 100, 4 × 75, 2 × 100 m, mọi lượt nhanh đều nhau; 2 × 50 m có 15 m nhanh; 8 × 100 m thả lỏng
 first 15 m all out ¦ 15 m đầu hết sức
 the rest very easy ¦ phần còn lại rất nhẹ
-8 × 100 on a fixed clock ¦ 8 × 100, giờ xuất phát cố định
+8 × 100 on a fixed clock ¦ 8 × 100 m, giữ nguyên giờ xuất phát
 8 × 100 m every 1:45 for the Silver squad, every 1:30 for Gold ¦ 8 × 100 m, nhóm Bạc xuất phát mỗi 1:45, nhóm Vàng mỗi 1:30
 100s, then sprint 50s ¦ 100 m, rồi 50 m nước rút
 4 × 100 m and 8 × 50 m sprint, 3 to 4 rounds ¦ 4 × 100 m và 8 × 50 m nước rút, 3 đến 4 vòng
 on short rest ¦ nghỉ ngắn
 very easy ¦ rất nhẹ
-Ten medleys on one clock ¦ Mười lượt hỗn hợp, một giờ xuất phát
+Ten medleys on one clock ¦ Mười lượt 100 m hỗn hợp
 10 × 100 m medley every 1:30, each under 1:20 ¦ 10 × 100 m hỗn hợp, xuất phát mỗi 1:30, mỗi lượt dưới 1:20
-Six-week 200 build ¦ Sáu tuần cho cự ly 200 m
-From 6 rounds of 2 × 50 m to full rounds of 4 × 50 m at 200 m pace ¦ Từ 6 vòng 2 × 50 m, tăng dần lên các vòng đủ 4 × 50 m ở tốc độ thi 200 m
-Both halves of a 100 ¦ Hai nửa của lượt 100 m
+Six-week 200 build ¦ Sáu tuần chuẩn bị cho 200 m
+From 6 rounds of 2 × 50 m to full rounds of 4 × 50 m at 200 m pace ¦ Từ 6 vòng 2 × 50 m, sau sáu tuần tăng lên 4 × 50 m mỗi vòng, đều ở tốc độ thi 200 m
+Both halves of a 100 ¦ Tập cả hai nửa của 100 m
 4 rounds of 3 × 50 m, about 1 min rest ¦ 4 vòng 3 × 50 m, nghỉ khoảng 1 phút
-VO2 pyramid ¦ Kim tự tháp VO2
-100, 200, 300, 400, 500 m hard with easy swimming between, then back down ¦ 100, 200, 300, 400, 500 m mạnh, bơi nhẹ xen giữa, rồi giảm trở lại
+VO2 pyramid ¦ VO2, cự ly tăng rồi giảm
+100, 200, 300, 400, 500 m hard with easy swimming between, then back down ¦ 100, 200, 300, 400, 500 m mạnh rồi giảm dần trở lại, xen giữa là bơi nhẹ
 all out ¦ hết sức
-Four blocks of 8 × 50 ¦ Bốn khối 8 × 50
+Four blocks of 8 × 50 ¦ Bốn vòng 8 × 50 m
 4 rounds of 8 × 50 m every 1:20 at 200 m pace ¦ 4 vòng 8 × 50 m, xuất phát mỗi 1:20, ở tốc độ thi 200 m
-First part of a 200, longer each time ¦ Phần đầu lượt 200 m, dài dần
+First part of a 200, longer each time ¦ Phần đầu của 200 m, mỗi lượt một dài hơn
 50, 75, 100, 125 m at 200 m pace, easy swimming between ¦ 50, 75, 100, 125 m ở tốc độ thi 200 m, bơi nhẹ xen giữa
-Same pace, less and less rest ¦ Giữ tốc độ, nghỉ ít dần
-24 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 24 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút từ 1:00 xuống 0:45
-Aerobic ladder, then pace ¦ Bậc thang ưa khí, rồi tốc độ thi đấu
-300, 200, 100 m steady, then 2 to 4 × 50 m at 200 m pace ¦ 300, 200, 100 m đều sức, rồi 2 đến 4 × 50 m ở tốc độ thi 200 m
-More pace every round ¦ Mỗi vòng thêm lượt nhanh
-16, 12, 8 and 4 × 50 m: every 4th, 3rd, 2nd, then every one at 200 m pace ¦ 16, 12, 8 và 4 × 50 m: cứ 4 lượt, 3 lượt, 2 lượt có một lượt nhanh, cuối cùng lượt nào cũng ở tốc độ thi 200 m
-Five rounds with a rival ¦ Năm vòng với đối thủ
+Same pace, less and less rest ¦ Cùng tốc độ, nghỉ ngắn dần
+24 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 24 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút ngắn dần từ 1:00 xuống 0:45
+Aerobic ladder, then pace ¦ Bơi đều, rồi tốc độ thi đấu
+300, 200, 100 m steady, then 2 to 4 × 50 m at 200 m pace ¦ 300, 200, 100 m bơi đều, rồi 2 đến 4 × 50 m ở tốc độ thi 200 m
+More pace every round ¦ Lượt nhanh tăng dần qua từng vòng
+16, 12, 8 and 4 × 50 m: every 4th, 3rd, 2nd, then every one at 200 m pace ¦ 16, 12, 8 và 4 × 50 m; vòng đầu cứ 4 lượt có 1 lượt ở tốc độ thi 200 m, rồi 3 lượt có 1, 2 lượt có 1, vòng cuối là tất cả
+Five rounds with a rival ¦ Năm vòng bơi đua
 5 rounds of 6 × 50 m at pace every 0:50, 3 × 100 m easy ¦ 5 vòng gồm 6 × 50 m ở tốc độ thi đấu, xuất phát mỗi 0:50, và 3 × 100 m nhẹ
-Hold your stroke count ¦ Giữ số quạt tay
-4 rounds of 4 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 4 vòng 4 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút từ 1:00 xuống 0:45
-Three gears, then race pace ¦ Ba mức sức, rồi tốc độ thi đấu
+Hold your stroke count ¦ Giữ nguyên số quạt tay
+4 rounds of 4 × 50 m at 200 m pace, every 1:00 down to 0:45 ¦ 4 vòng 4 × 50 m ở tốc độ thi 200 m, giờ xuất phát rút ngắn dần từ 1:00 xuống 0:45
+Three gears, then race pace ¦ Tăng dần ba mức, rồi tốc độ thi đấu
 3 to 4 rounds: 6 × 100 m up the zones, 6 × 50 m at 200 m pace ¦ 3 đến 4 vòng: 6 × 100 m tăng dần cường độ, 6 × 50 m ở tốc độ thi 200 m
-Front-end speed ¦ Tốc độ nửa đầu
-4 rounds: 3 × 50 m with longer and longer fast parts, 300 m easy ¦ 4 vòng: 3 × 50 m với đoạn nhanh dài dần, 300 m nhẹ
+Front-end speed ¦ Tốc độ nửa đầu cự ly
+4 rounds: 3 × 50 m with longer and longer fast parts, 300 m easy ¦ 4 vòng: 3 × 50 m, đoạn bơi nhanh dài dần; 300 m nhẹ
 25 m fast ¦ 25 m nhanh
 25 m very easy ¦ 25 m rất nhẹ
 Sprint pace into 200 pace ¦ Từ tốc độ nước rút sang tốc độ 200 m
 4 rounds: 4 × 25 m, 3 × 50 m, 2 × 25 m, 100 m easy ¦ 4 vòng: 4 × 25 m, 3 × 50 m, 2 × 25 m, 100 m nhẹ
 Max 100, strong 300 ¦ 100 m hết sức, 300 m mạnh
 6 rounds of 100 m all out and 300 m ¦ 6 vòng gồm 100 m hết sức và 300 m
-Broken 400s ¦ 400 m chia đoạn
-5 × 400 m, the fast part gets shorter each time ¦ 5 × 400 m, đoạn nhanh ngắn dần qua từng lượt
-100 fast, 100 easy ¦ 100 nhanh, 100 nhẹ
-8 to 10 × 100 m fast and 100 m easy, every 4:00 ¦ 8 đến 10 lần 100 m nhanh và 100 m nhẹ, xuất phát mỗi 4:00
+Broken 400s ¦ 400 m, có đoạn bơi nhanh
+5 × 400 m, the fast part gets shorter each time ¦ 5 × 400 m, đoạn bơi nhanh ngắn dần qua từng lượt
+100 fast, 100 easy ¦ 100 m nhanh, 100 m nhẹ
+8 to 10 × 100 m fast and 100 m easy, every 4:00 ¦ 8 đến 10 vòng: 100 m nhanh, 100 m nhẹ, xuất phát mỗi 4:00
 All-out 50s ¦ 50 m hết sức
 10 to 16 × 50 m all out, full rest ¦ 10 đến 16 × 50 m hết sức, nghỉ đủ
-12 × 50 off the blocks ¦ 12 × 50 từ bục xuất phát
-12 × 50 m from the block, all out every 2:30 ¦ 12 × 50 m từ bục xuất phát, hết sức, xuất phát mỗi 2:30
-8 × 50 on long rest ¦ 8 × 50, nghỉ dài
-8 × 50 m all out, from a dive and from a push in turn ¦ 8 × 50 m hết sức, lượt nhảy bục xen lượt đạp thành
-Saturday 100s ¦ 100 m ngày thứ Bảy
+12 × 50 off the blocks ¦ 12 × 50 m, nhảy bục
+12 × 50 m from the block, all out every 2:30 ¦ 12 × 50 m nhảy bục, bơi hết sức, xuất phát mỗi 2:30
+8 × 50 on long rest ¦ 8 × 50 m, nghỉ dài
+8 × 50 m all out, from a dive and from a push in turn ¦ 8 × 50 m hết sức, một lượt nhảy bục, một lượt đạp thành
+Saturday 100s ¦ 100 m sáng thứ Bảy
 6 × 100 m all out every 6:00 ¦ 6 × 100 m hết sức, xuất phát mỗi 6:00
 Sprint 25s ¦ 25 m nước rút
-20 × 25 m sprint from a dive every 0:30, no breathing. Breathe normally here ¦ 20 × 25 m nước rút từ bục, xuất phát mỗi 0:30, không thở. Ở đây bạn hãy thở bình thường
-Easy out, fast back ¦ Đi nhẹ, về nhanh
-Rounds of 3 × 50 m: easy out, back at 80, 90 and 100% ¦ Các vòng 3 × 50 m: lượt đi nhẹ, lượt về 80, 90 rồi 100% sức
+20 × 25 m sprint from a dive every 0:30, no breathing. Breathe normally here ¦ 20 × 25 m nhảy bục bơi nước rút, xuất phát mỗi 0:30, không thở. Khi tập theo trang này, bạn cứ thở bình thường
+Easy out, fast back ¦ Lượt đi nhẹ, lượt về nhanh
+Rounds of 3 × 50 m: easy out, back at 80, 90 and 100% ¦ Mỗi vòng 3 × 50 m: 25 m đi nhẹ, 25 m về lần lượt 80, 90 và 100% sức
 first 25 m easy ¦ 25 m đầu nhẹ
 second 25 m fast ¦ 25 m sau nhanh
-Forty points ¦ Bốn mươi điểm
-Up to 4 × 50 m against the clock, done at 40 points ¦ Tối đa 4 × 50 m bấm giờ, đủ 40 điểm thì dừng
+Forty points ¦ Gom đủ 40 điểm
+Up to 4 × 50 m against the clock, done at 40 points ¦ Tối đa 4 × 50 m tính điểm theo thời gian, đủ 40 điểm thì dừng
 Two fast 50s ¦ Hai lượt 50 m nhanh
 6 to 8 rounds of 2 × 50 m fast, 3 min rest ¦ 6 đến 8 vòng 2 × 50 m nhanh, nghỉ 3 phút
-Countdown 25s ¦ 25 m đếm ngược
-16, 12 and 8 × 25 m: every 4th, 3rd, 2nd fast, each block ending with 50 m all out ¦ 16, 12 và 8 × 25 m: cứ 4, 3 rồi 2 lượt có một lượt nhanh, mỗi khối kết thúc bằng 50 m hết sức
-Easy speed ¦ Nhanh mà thả lỏng
-12 × 25 m just under top speed, as relaxed as possible ¦ 12 × 25 m hơi dưới tốc độ tối đa, thả lỏng hết mức có thể
+Countdown 25s ¦ 25 m, lượt nhanh dày dần
+16, 12 and 8 × 25 m: every 4th, 3rd, 2nd fast, each block ending with 50 m all out ¦ 16, 12 và 8 × 25 m; lần lượt cứ 4, 3 rồi 2 lượt có 1 lượt nhanh, cuối mỗi phần là 50 m hết sức
+Easy speed ¦ Bơi nhanh nhưng thả lỏng
+12 × 25 m just under top speed, as relaxed as possible ¦ 12 × 25 m gần tốc độ tối đa, thả lỏng nhất có thể
 2, 4, 6, 8 fast 50s ¦ 2, 4, 6, 8 lượt 50 m nhanh
 2, 4, 6 and 8 × 50 m fast every 0:50, 2 × 50 m easy between ¦ 2, 4, 6 và 8 × 50 m nhanh, xuất phát mỗi 0:50, xen giữa là 2 × 50 m nhẹ
-Breakouts ¦ Trồi lên mặt nước
-Rounds of 10 × 25 m, 5 s less on the clock each round ¦ Các vòng 10 × 25 m, mỗi vòng giờ xuất phát rút 5 giây
+Breakouts ¦ Đạp thành và trồi lên
+Rounds of 10 × 25 m, 5 s less on the clock each round ¦ Mỗi vòng 10 × 25 m, vòng sau rút giờ xuất phát 5 giây
 Kick, drill, swim ¦ Đập chân, bổ trợ, bơi
 8 rounds of 50 m kick, drill and swim, each every 1:30 ¦ 8 vòng, mỗi vòng 50 m đập chân, 50 m bổ trợ và 50 m bơi, xuất phát mỗi 1:30
 drill ¦ bài bổ trợ
 slow and clean ¦ chậm và đúng kỹ thuật
-Hundreds, then 50s in three parts ¦ 100 m, rồi 50 m, ba phần
+Hundreds, then 50s in three parts ¦ Đập chân, bổ trợ, bơi: 100 m rồi 50 m
 3 × (100 kick, 100 drill, 100 swim), 8 × (50 kick, 50 drill, 50 fast) ¦ 3 × (100 đập chân, 100 bổ trợ, 100 bơi), 8 × (50 đập chân, 50 bổ trợ, 50 nhanh)
-Fast arms, long arms ¦ Tay nhanh, tay dài
+Fast arms, long arms ¦ Quạt tay nhanh, quạt tay dài
 3 rounds: 8 × 25 m quick strokes, 5 × 100 m long strokes, 300 m very slow ¦ 3 vòng: 8 × 25 m quạt tay nhanh, 5 × 100 m quạt tay dài, 300 m rất chậm
-Underwater 25s ¦ 25 m dưới nước
-16 × 25 m underwater with fins ¦ 16 × 25 m dưới nước, mang chân vịt
-Dolphin kick, underwater for as long as you are comfortable, then easy ¦ Đập chân cá heo dưới nước đến khi còn thấy thoải mái, rồi bơi nhẹ
-Dolphin kick, underwater for as long as you are comfortable ¦ Đập chân cá heo dưới nước đến khi còn thấy thoải mái
-then easy ¦ rồi bơi nhẹ
+Underwater 25s ¦ 25 m uốn sóng bướm
+16 × 25 m underwater with fins ¦ 16 × 25 m uốn sóng bướm dưới nước, mang chân vịt
+Dolphin kick, underwater for as long as you are comfortable, then easy ¦ Uốn sóng bướm dưới nước, còn thoải mái thì giữ, rồi trồi lên bơi nhẹ
+Dolphin kick, underwater for as long as you are comfortable ¦ Uốn sóng bướm dưới nước, còn thoải mái thì giữ
+then easy ¦ rồi trồi lên bơi nhẹ
 Come up whenever you need air. ¦ Cần thở thì trồi lên ngay.
 Never train breath-holding. ¦ Không bao giờ tập nín thở.
-Eight good dolphin kicks ¦ Tám nhịp cá heo thật chuẩn
-8 × 25 m dolphin kick, smaller and quicker ¦ 8 × 25 m đập chân cá heo, biên độ nhỏ và nhanh hơn
+Eight good dolphin kicks ¦ Tám nhịp uốn sóng thật chuẩn
+8 × 25 m dolphin kick, smaller and quicker ¦ 8 × 25 m uốn sóng bướm, biên độ nhỏ hơn, nhịp nhanh hơn
 Kick down the distances ¦ Đập chân, cự ly giảm dần
 6 × 100, 6 × 75, 6 × 50, 6 × 25 m kick ¦ 6 × 100, 6 × 75, 6 × 50, 6 × 25 m đập chân
 Thirty kicking 50s ¦ Ba mươi lượt 50 m đập chân
-30 × 50 m kick every 0:55, every 5th all out ¦ 30 × 50 m đập chân, xuất phát mỗi 0:55, cứ lượt thứ 5 thì hết sức
-Medley on a short clock ¦ Hỗn hợp, giờ xuất phát ngắn
+30 × 50 m kick every 0:55, every 5th all out ¦ 30 × 50 m đập chân, xuất phát mỗi 0:55, cứ 5 lượt có 1 lượt hết sức
+Medley on a short clock ¦ Hỗn hợp, nghỉ ngắn
 12 × 400 m medley every 5:30 ¦ 12 × 400 m hỗn hợp, xuất phát mỗi 5:30
-Medleys on a falling clock ¦ Hỗn hợp, giờ xuất phát rút dần
-10 × 200 m medley, less rest every time ¦ 10 × 200 m hỗn hợp, nghỉ ít dần
+Medleys on a falling clock ¦ Hỗn hợp, nghỉ ngắn dần
+10 × 200 m medley, less rest every time ¦ 10 × 200 m hỗn hợp, nghỉ ngắn dần
 Butterfly to medley ¦ Từ bướm đến hỗn hợp
 4 rounds: 2 × 100 m butterfly, 2 × 50 m backstroke, 100 m freestyle, 400 m medley ¦ 4 vòng: 2 × 100 m bướm, 2 × 50 m ngửa, 100 m tự do, 400 m hỗn hợp
-One stroke at a time ¦ Từng kiểu bơi một
+One stroke at a time ¦ Tập từng kiểu bơi
 2 × (6 × 50 m, 3 × 100 m easy) in each stroke ¦ 2 × (6 × 50 m, 3 × 100 m nhẹ) cho mỗi kiểu bơi
-Five freestyle, five butterfly ¦ Năm lượt tự do, năm lượt bướm
-30 × 50 m every 0:35, five freestyle and five butterfly in turn ¦ 30 × 50 m, xuất phát mỗi 0:35, năm lượt tự do xen năm lượt bướm
+Five freestyle, five butterfly ¦ 5 lượt tự do, 5 lượt bướm
+30 × 50 m every 0:35, five freestyle and five butterfly in turn ¦ 30 × 50 m, xuất phát mỗi 0:35, cứ 5 lượt tự do rồi 5 lượt bướm
 300, 200, 100 strong ¦ 300, 200, 100 m mạnh
 300, 200, 100 m backstroke fast, easy swimming between ¦ 300, 200, 100 m ngửa nhanh, bơi nhẹ xen giữa
 about 90% effort ¦ khoảng 90% sức
@@ -1748,18 +1748,18 @@ Pick one for me ¦ Chọn giúp tôi
 No set matches ¦ Chưa có bài phù hợp
 Choose another goal or country. ¦ Hãy chọn mục tiêu hoặc quốc gia khác.
 from # countries ¦ từ $1 quốc gia
-Paces assume 2:00 per 100 m. ¦ Tốc độ đang tạm tính theo 2:00 mỗi 100 m.
+Paces assume 2:00 per 100 m. ¦ Trang đang tạm lấy tốc độ 2:00 mỗi 100 m.
 Add your times ¦ Nhập thành tích
-to get your own. ¦ để có tốc độ của riêng bạn.
-# rounds of ¦ $1 vòng, mỗi vòng gồm
+to get your own. ¦ để tính theo sức của bạn.
+# rounds of ¦ $1 vòng, mỗi vòng:
 Original: ¦ Bài gốc:
 Source: ~ ¦ Nguồn: $1
-Only a search summary of this page was read. ¦ Trang này mới được đọc qua phần tóm tắt trên kết quả tìm kiếm.
+Only a search summary of this page was read. ¦ Bài này mới được đối chiếu qua phần tóm tắt trên trang tìm kiếm.
 Reps, pace and rest are scaled for you. ¦ Số lượt, tốc độ và giờ nghỉ đã tính lại cho bạn.
-The coaches and swimmers are not involved with this site. ¦ Các huấn luyện viên và vận động viên không tham gia trang này.
+The coaches and swimmers are not involved with this site. ¦ Trang này không liên quan đến các huấn luyện viên và vận động viên được nêu tên.
 Swim this today ¦ Bơi bài này hôm nay
 I swam this ¦ Tôi đã bơi bài này
-Back to the plan. ¦ Đã về lại giáo án.
+Back to the plan. ¦ Đã trở lại giáo án.
 This set is your session today. ¦ Bài này là buổi bơi hôm nay của bạn.
 Log my own swim ¦ Ghi buổi tự bơi
 My own swim ¦ Buổi tự bơi
@@ -1770,14 +1770,14 @@ What kind ¦ Loại buổi
 How long ¦ Thời gian
 How hard ¦ Mức gắng sức
 Another day ¦ Ngày khác
-Mixed ¦ Tổng hợp
+Mixed ¦ Nhiều loại
 About # min ¦ Khoảng $1 phút
 All out ¦ Hết sức
-You already logged a swim that day. ¦ Ngày này đã có một buổi bơi.
+You already logged a swim that day. ¦ Bạn đã ghi một buổi trong ngày này.
 The two are added together. ¦ Hai buổi sẽ được cộng lại.
 Save this swim ¦ Lưu buổi bơi
 # km saved. ¦ Đã lưu $1 km.
-Your own swim, intensity estimated from the kind you chose ¦ Buổi bạn tự bơi, cường độ ước tính theo loại buổi đã chọn
+Your own swim, intensity estimated from the kind you chose ¦ Buổi tự bơi, cường độ ước tính theo loại buổi bạn chọn
 Did you swim? ¦ Hôm đó bạn có bơi không?
 Yes, log it ¦ Có, ghi lại
 I swam something else ¦ Tôi bơi bài khác
@@ -1787,38 +1787,38 @@ min ¦ phút
 Idea: ¦ Ý tưởng:
 Yesterday ¦ Hôm qua
 Moderate ¦ Vừa
-Underwater speed ¦ Tốc độ dưới nước
+Underwater speed ¦ Tốc độ uốn sóng bướm
 Full session ¦ Trọn buổi
-Wake-up speed ¦ Đánh thức tốc độ
+Wake-up speed ¦ Khởi động tốc độ
 Power ¦ Sức mạnh
-Fast finish ¦ Kết buổi nhanh
-Any stroke, relaxed ¦ Bơi thả lỏng, kiểu nào cũng được
-Kick, drill and swim in turn ¦ Lần lượt đập chân, bổ trợ, bơi
-Freestyle, change speed within each rep ¦ Bơi tự do, đổi tốc độ trong mỗi lượt
-25 m dolphin kick, 25 m swim with 5 underwater kicks off the wall ¦ 25 m đập chân cá heo, 25 m bơi với 5 nhịp cá heo dưới nước sau khi đạp thành
-Underwater kick to 12.5 m, then strong kick: one rep on your side, one on your back, one on your front ¦ Đập chân dưới nước đến 12,5 m, rồi đập chân mạnh: một lượt nằm nghiêng, một lượt ngửa, một lượt sấp
-Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước nhịp nhanh, rồi một bài bổ trợ tự chọn: lần lượt 9, 7, 7, 5 nhịp
-Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks, with fins ¦ Mang chân vịt, cá heo dưới nước nhịp nhanh, rồi một bài bổ trợ tự chọn: lần lượt 9, 7, 7, 5 nhịp
-Underwater kick all out, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước hết sức, trồi lên bằng một quạt tay, rồi bơi nhẹ: lần lượt 9, 7, 7, 5 nhịp
-Underwater kick about 90% effort, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Cá heo dưới nước khoảng 90% sức, trồi lên bằng một quạt tay, rồi bơi nhẹ: lần lượt 9, 7, 7, 5 nhịp
-Freestyle, long strokes ¦ Bơi tự do, bước bơi dài
-# dolphin kicks, then # stroke cycles all out, easy to the wall ¦ $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall ¦ $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles all out, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
-# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp cá heo, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
-all out from a push ¦ hết sức từ cú đạp thành
-about 90% effort from a push ¦ khoảng 90% sức từ cú đạp thành
-no gear ¦ không dùng dụng cụ
-hold your speed off every wall ¦ giữ tốc độ sau mỗi lần đạp thành
-Round 2 should be faster than round 1. ¦ Vòng 2 cần nhanh hơn vòng 1.
-Freestyle, moderate and even ¦ Bơi tự do, vừa sức và đều
-3,450 in total: 1,000 warm-up, 900 kick, 600 underwater, 300 all-out efforts, 450 fast finish, 200 easy ¦ Tổng 3.450: khởi động 1.000, đập chân 900, dưới nước 600, bơi hết sức 300, kết buổi nhanh 450, thả lỏng 200
-Source: the session sheet you sent. ¦ Nguồn: tờ giáo án bạn gửi.
-Its distances are read as meters. ¦ Cự ly trên đó được hiểu là mét.
+Fast finish ¦ Bơi nhanh cuối buổi
+Any stroke, relaxed ¦ Bơi thả lỏng, chọn kiểu nào cũng được
+Kick, drill and swim in turn ¦ Cứ 50 m đập chân, 50 m bổ trợ, 50 m bơi
+Freestyle, change speed within each rep ¦ Bơi tự do, lúc nhanh lúc chậm trong từng lượt
+25 m dolphin kick, 25 m swim with 5 underwater kicks off the wall ¦ 25 m uốn sóng bướm, 25 m bơi; sau mỗi lần đạp thành, uốn sóng dưới nước 5 nhịp
+Underwater kick to 12.5 m, then strong kick: one rep on your side, one on your back, one on your front ¦ Mỗi 25 m: uốn sóng bướm dưới nước đến giữa bể, rồi đập chân mạnh. Lượt 1 nằm nghiêng, lượt 2 nằm ngửa, lượt 3 nằm sấp
+Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks ¦ Uốn sóng bướm dưới nước nhịp nhanh, phần còn lại bơi bổ trợ tự chọn. Số nhịp từng lượt: 9, 7, 7, 5
+Quick underwater kicks, then a drill you choose: 9, 7, 7, 5 kicks, with fins ¦ Mang chân vịt, uốn sóng bướm dưới nước nhịp nhanh, phần còn lại bơi bổ trợ tự chọn. Số nhịp từng lượt: 9, 7, 7, 5
+Underwater kick all out, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Uốn sóng bướm dưới nước hết sức, trồi lên bằng một lần quạt tay, rồi bơi nhẹ. Số nhịp từng lượt: 9, 7, 7, 5
+Underwater kick about 90% effort, break out with one stroke, then easy: 9, 7, 7, 5 kicks ¦ Uốn sóng bướm dưới nước khoảng 90% sức, trồi lên bằng một lần quạt tay, rồi bơi nhẹ. Số nhịp từng lượt: 9, 7, 7, 5
+Freestyle, long strokes ¦ Bơi tự do, vươn dài, lướt xa sau mỗi lần quạt tay
+# dolphin kicks, then # stroke cycles all out, easy to the wall ¦ $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall ¦ $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins ¦ Mang chân vịt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with paddles ¦ Mang bàn quạt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles all out, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay hết sức, bơi nhẹ vào thành
+# dolphin kicks, then # stroke cycles about 90% effort, easy to the wall, with fins and paddles ¦ Mang chân vịt và bàn quạt: $1 nhịp uốn sóng bướm, rồi $2 chu kỳ tay khoảng 90% sức, bơi nhẹ vào thành
+all out from a push ¦ đạp thành rồi bơi hết sức
+about 90% effort from a push ¦ đạp thành rồi bơi khoảng 90% sức
+no gear ¦ không mang dụng cụ
+hold your speed off every wall ¦ giữ tốc độ sau mỗi lần quay vòng
+Round 2 should be faster than round 1. ¦ Vòng 2 phải nhanh hơn vòng 1.
+Freestyle, moderate and even ¦ Bơi tự do, sức vừa phải, giữ đều
+3,450 in total: 1,000 warm-up, 900 kick, 600 underwater, 300 all-out efforts, 450 fast finish, 200 easy ¦ Tổng 3.450: khởi động 1.000, bài chân 900, uốn sóng bướm 600, sức mạnh 300, bơi nhanh cuối buổi 450, thả lỏng 200
+Source: the session sheet you sent. ¦ Nguồn: giáo án bạn gửi.
+Its distances are read as meters. ¦ Trang tính cự ly theo mét.
 Build speed ¦ Tăng tốc dần
 Club session, 29 December 2026 ¦ Buổi tập câu lạc bộ, 29/12/2026
 total with rest ¦ cả nghỉ

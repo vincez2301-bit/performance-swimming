@@ -16,5 +16,6 @@ test('a word keeps its own meaning by place', () => {
   for (const l of src.split('\n')) { const i = l.indexOf(' ¦ '); if (i < 1) continue; const a = l.slice(0, i), b = l.slice(i + 3); if (seen.has(a) && seen.get(a) !== b) two.push(a); seen.set(a, b); }
   assert.deepEqual(two, []);
   // retired wording: "target" is one word everywhere
+  assert.deepEqual([...seen.values()].filter(v => /cá heo/i.test(v)), []);
   assert.deepEqual([...seen.values()].filter(v => /đích/i.test(v) && !/về đích/i.test(v)), []);
 });
