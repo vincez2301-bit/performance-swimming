@@ -1872,6 +1872,81 @@ Log distance and time ¦ Ghi quãng đường và thời gian
 Remove the library set ¦ Bỏ bài lấy từ kho
 threshold pace per 100 m ¦ tốc độ ngưỡng mỗi 100 m
 threshold pace per 100 m, estimated ¦ tốc độ ngưỡng mỗi 100 m, ước tính
+Journey ¦ Hành trình
+Route ¦ Chặng
+Weeks ¦ Tuần
+Medals ¦ Huy chương
+Medals ~ ¦ Huy chương $1
+Strait of Gibraltar ¦ Eo biển Gibraltar
+Tsugaru Strait ¦ Eo biển Tsugaru
+Cook Strait ¦ Eo biển Cook
+Catalina Channel ¦ Eo biển Catalina
+English Channel ¦ Eo biển Manche
+North Channel ¦ Eo biển Bắc
+Molokai Channel ¦ Eo biển Molokai
+# km to finish the ~ ¦ Còn $1 km là qua $2
+Lap # ¦ Vòng $1
+week in a row ¦ tuần liên tiếp
+weeks in a row ¦ tuần liên tiếp
+# week(s) in a row ¦ $1 tuần liên tiếp
+Best run: # week(s) ¦ Dài nhất: $1 tuần
+Now ¦ Tuần này
+Kept ¦ Đạt
+Missed ¦ Bỏ lỡ
+Rest, sick or injured ¦ Nghỉ vì ốm hoặc đau
+Before you started ¦ Trước khi bắt đầu
+# of # swims ¦ $1/$2 buổi
+This week counts. ¦ Tuần này đã đạt.
+# more swim(s) and this week counts. ¦ Bơi thêm $1 buổi là tuần này đạt.
+A week counts when you swim at least half of the planned sessions, or two swims without a plan. ¦ Tuần đạt khi bạn bơi ít nhất một nửa số buổi trong giáo án, hoặc hai buổi nếu chưa có giáo án.
+Rest days do not matter. ¦ Ngày nghỉ không bị trừ.
+Weeks when you log being sick or strong shoulder pain are skipped, so the run goes on. ¦ Tuần nào bạn ghi là bị ốm hoặc đau vai nhiều thì được bỏ qua, chuỗi tuần không bị ngắt.
+First swim ¦ Buổi đầu tiên
+# swims ¦ $1 buổi bơi
+# km in one session ¦ $1 km trong một buổi
+# weeks in a row ¦ $1 tuần liên tiếp
+# technique sessions ¦ $1 buổi kỹ thuật
+8 of 10 reps on target ¦ 8/10 lượt đạt mục tiêu
+Faster than your first time ¦ Nhanh hơn thành tích đầu tiên
+Earned ¦ Đã đạt
+You finished the ~ ¦ Bạn đã qua $1
+Rate the effort ¦ Chấm mức gắng sức
+See the journey ¦ Xem hành trình
+Swim the seven channels ¦ Bơi qua bảy eo biển
+Set up step by step ¦ Lập lại từng bước
+What do you race? ¦ Bạn thi nội dung nào?
+Your # m time now ¦ Thành tích $1 m hiện tại
+Time now ¦ Thành tích hiện tại
+A guess is fine. You can change it later. ¦ Chưa đo thì ước chừng cũng được. Sửa lại lúc nào cũng được.
+About you ¦ Về bạn
+I swim regularly ¦ Tôi bơi đều đặn
+Never raced ¦ Chưa từng thi
+I have raced ¦ Tôi từng thi đấu
+Amateur or masters ¦ Giải phong trào hoặc giải theo nhóm tuổi
+I train with a team ¦ Tôi tập với đội
+Competitive swimmer ¦ Vận động viên thi đấu
+Which days can you swim? ¦ Bạn bơi được những ngày nào?
+# swim(s) a week ¦ $1 buổi mỗi tuần
+Choose 1 to 6 days. ¦ Chọn từ 1 đến 6 ngày.
+How much do you swim now? ¦ Hiện bạn bơi bao nhiêu?
+Swims a week ¦ Số buổi mỗi tuần
+100 m freestyle: how often can you leave? ¦ 100 m tự do: bạn xuất phát được mỗi bao lâu?
+Not sure ¦ Chưa biết
+Pick a time you could hold for 8 in a row, rest included. ¦ Chọn mức bạn giữ được 8 lượt liền, tính cả thời gian nghỉ.
+In # weeks ¦ Sau $1 tuần
+Pick a date ¦ Chọn ngày
+No race yet? Take 12 weeks. ¦ Chưa có giải nào thì chọn 12 tuần.
+Choose your goal ¦ Chọn mục tiêu
+Now: ~. You can type another goal in Profile. ¦ Hiện tại: $1. Muốn số khác thì nhập trong Hồ sơ.
+Your plan is ready ¦ Giáo án đã xong
+Build my plan ¦ Lập giáo án
+New plan made. ¦ Đã lập giáo án mới.
+Within reach ¦ Dễ đạt
+Gibraltar ¦ Gibraltar
+Tsugaru ¦ Tsugaru
+Cook ¦ Cook
+Catalina ¦ Catalina
+Molokai ¦ Molokai
 `;
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';

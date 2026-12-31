@@ -17,6 +17,8 @@ Profile and log stay in the browser's `localStorage`. Do not commit `.json` back
 
 ## One screen per page
 
+- `start.js`: sets up a plan by tapping, eight questions, one a screen. It fills the same fields as the profile.
+- `trip.js`: the journey page (total distance along the seven channels of the Oceans Seven, weeks in a row, medals) and the screen shown after a session is saved. `test/trip.test.js` covers the counting.
 - `page.js`: inside a page, tabs switch panels and rows of cards slide sideways (the sets of a session open in place instead), so each page fits one screen. `data-p` is the tab on computers, `data-m` the tab on phones, `*` is always shown. Long lists scroll inside their card.
 - `lab.js`: training science calculations (session load, intensity split, CSS trend, stroke rate and length, 7 days against the 3 weeks before). Pure functions, tested in `test/lab.test.js`.
 - `labui.js`: draws those numbers in Progress. Sources are linked in the "i" notes. The acute to chronic load ratio is left out on purpose.
