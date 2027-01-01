@@ -9,7 +9,7 @@ const SRC = {
   tri: ['TRI247', 'https://www.tri247.com/guides/front-crawl-swim-drills'],
   misca: ['MISCA, 2026 butterfly lecture', 'https://www.gomotionapp.com/misca/UserFiles/File/Clinic/butterfly-lecture-misca-2026_095015.pdf']
 };
-const STROKES = { free: 'Freestyle', back: 'Backstroke', breast: 'Breaststroke', fly: 'Butterfly' };
+const STROKES = { fly: 'Butterfly', back: 'Backstroke', breast: 'Breaststroke', free: 'Freestyle' };
 /* id: [stroke, name, how to, right feel, source (empty = common coaching practice)] */
 const DRILLS = {
   scull: ['free', 'Front scull', 'Lie face down, arms forward, elbows high, fingers pointing down. Sweep the forearms out and in with a light kick.', 'Steady water pressure on your palms and forearms.', 'usms'],

@@ -8,7 +8,7 @@ Real-looking photos for the four-stroke section of the home page, in the same qu
 |---|---|---|---|---|
 | Free | Woman, deep brown skin | One arm fully extended, the other just leaving the water | Knee-length suit, closed back, deep red with a thin white side line | White |
 | Back | Man, fair skin | Face up, one straight arm overhead, dark goggles | Knee-length jammers, graphite with a silver side panel | Silver |
-| Breast | Southeast Asian woman, light warm skin | Long glide after the kick, hands together | Knee-length suit, open back, navy fading to white | Deep red |
+| Breast | Southeast Asian woman, light warm skin | Whip kick, legs spread wide, arms forward | Knee-length suit, open back, navy with pale blue sides | Deep red |
 | Fly | South Asian man, medium brown skin | Both arms sweeping wide, splash on both sides | Knee-length jammers, black with a fine deep red pattern | Black |
 
 All are adults with real athletic builds and resemble no real person. Suits are original designs with no logos and no flags.
@@ -63,6 +63,12 @@ Per-image prompts:
 - **Back:** adult man, fair skin, elite backstroke swimmer lying face up, one straight arm reaching overhead, dark goggles, graphite knee-length jammers with a silver side panel, silver cap.
 - **Breast:** adult Southeast Asian woman, light warm skin, elite breaststroke swimmer in the long glide after the kick, both arms together forward, legs closed, navy to white open-back knee-length racing suit, deep red cap.
 - **Fly:** adult South Asian man, medium brown skin, elite butterfly swimmer, both arms sweeping wide over the water, splash on both sides, black knee-length jammers with a fine deep red pattern, black cap.
+
+## Owner feedback, January 1
+
+- Swimmers must be in the water, not floating on it: water, caustics and teal tint cover the back, hips and legs.
+- Breaststroke: legs spread.
+- Order everywhere: butterfly, backstroke, breaststroke, freestyle.
 
 ## Steps
 
