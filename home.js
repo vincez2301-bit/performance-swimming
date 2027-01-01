@@ -21,7 +21,7 @@ const index = x => { const F = C.facts(), sw = x.k === 'swim', P = sw ? C.parts(
   + tile('sets', 'Set library', `${big(C.sets)}<p>from ${C.lands} countries</p>`)
   + tile('journey', 'Journey', F.trip.n ? `${big(km(F.trip.m), 'km')}<p>${C.pl(F.trip.run, 'week')} in a row</p>` : '<p>Swim the seven channels</p>'); };
 /* the season: weekly volume, coloured by phase */
-const PC = { base: '#3fa9ff', build: '#9d7bff', spec: '#ff4d74', taper: '#ffab38' };
+const PC = { base: '#2f7fc4', build: '#6abcff', spec: '#ef4565', taper: '#dcb56c' };
 const song = x => { const Q = C.Q(), has = Q.weeks.length > 1, V = has ? Q.weeks.map(w => w.dist) : [10.4, 11.3, 12.4, 7.6, 12.8, 12.9, 12.9, 7.6, 11.7, 11.8, 7.5, 4.5], P = has ? Q.weeks.map(w => w.ph) : ['base', 'base', 'base', 'base', 'build', 'build', 'build', 'build', 'spec', 'spec', 'taper', 'taper'], n = V.length, m = Math.max(...V), W = 1200, H = 400, X = i => (i + .5) * W / n, Y = v => H - 6 - v / m * (H - 40), g = [];
   P.forEach(p => { const l = g.at(-1); l && l[0] === p ? l[1]++ : g.push([p, 1]); });
   const pt = V.map((v, i) => [X(i), Y(v)]); let d = `M0 ${pt[0][1]}L${pt[0]}`; for (let i = 1; i < n; i++) { const [a, b] = pt[i - 1], [p, q] = pt[i], c = (a + p) / 2; d += `C${c} ${b} ${c} ${q} ${p} ${q}`; } d += `L${W} ${pt[n - 1][1]}`;
@@ -31,7 +31,7 @@ const song = x => { const Q = C.Q(), has = Q.weeks.length > 1, V = has ? Q.weeks
   $('s-a').textContent = has && !over ? 'See the full plan' : over ? 'Enter a new race day' : 'Build your plan'; $('s-a').href = has && !over ? '#plan' : '#profile'; $('s-p').textContent = has ? `${n} weeks, ${n0(V.reduce((a, b) => a + b, 0) / 1000)} km in all` : '12-week example';
   $('s-v').innerHTML = `<div class="sv"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${stops}</linearGradient><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient><mask id="sm"><path d="M0 0H${W}V${H}H0Z" fill="url(#sf)"/></mask></defs><path class="a" d="${d}V${H}H0Z" fill="url(#sg)" mask="url(#sm)"/><path class="b" d="${d}" stroke="url(#sg)"/><path class="c" d="${d}"/></svg>${wi >= 0 ? `<i class="me2" style="left:${(X(wi) / W * 100).toFixed(2)}%;top:${(pt[wi][1] / H * 100).toFixed(2)}%"><span>Week ${wi + 1}</span></i>` : ''}</div><div class="gd">${g.map(p => `<span style="flex:${p[1]} 1 0;--c:${PC[p[0]] || PC.base}">${S.PH[p[0]]}</span>`).join('')}</div>`; };
 /* four strokes, one colour each */
-const KB = [['fly', 'Butterfly', '#ff9a1f'], ['back', 'Backstroke', '#8a5cff'], ['breast', 'Breaststroke', '#ff2f63'], ['free', 'Freestyle', '#1f8bff']];
+const KB = [['fly', 'Butterfly', '#4aa8f5'], ['back', 'Backstroke', '#4aa8f5'], ['breast', 'Breaststroke', '#4aa8f5'], ['free', 'Freestyle', '#4aa8f5']];
 $('kieu').innerHTML = KB.map(([k, n, c]) => `<a class="st" href="#drill" data-k="${k}" style="--c:${c}"><img src="k-${k}.webp" alt="" width="1500" height="1000" loading="lazy"><span><small>${C.pl(Object.values(S.DRILLS).filter(d => d[0] === k).length, 'drill')}</small><b>${n}</b></span></a>`).join('');
 $('kieu').onclick = e => { const a = e.target.closest('a'); if (a) C.lib(a.dataset.k); };
 $('hc').onclick = e => { const b = e.target.closest('[data-ev]'); if (b) C.pick(+b.dataset.ev); };

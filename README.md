@@ -11,6 +11,7 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 - `vi.js`: the Vietnamese version. The app and engine speak English; this file translates the page as it is drawn and handles the EN/VI switch. When you change an English sentence, change its line here too.
 - `k-fly/back/breast/free.webp`: the four strokes on the home page. `uon-song.webp`: the underwater dolphin kick (film, last section of the home page). `dong-ho.webp`: the coach's stopwatch on the Coaches page; `dong-ho-phim.webp` is the same photo with an empty screen, and `film.js` draws the running digits.
 - `a-*.webp`: photos on the home page cards (`PH` in `home.js`). The same photo sits faintly behind the top of each page (`--ph` in `style.css`); `a-bien.webp` is also the background of the Journey map.
+- Colour: one palette, set at the end of `style.css`. Blue for water and training, gold for daily life and medals, red for effort and the one thing that matters now, ice blue for learning, navy for the rest. Zones 1 to 5 run grey, blue, gold, coral, red. Do not add a colour per page.
 - The photos (`.webp`) are AI-generated and show no real people.
 - Run locally: `python3 -m http.server`, then open http://localhost:8000
 - Test the engine: `node --test`
