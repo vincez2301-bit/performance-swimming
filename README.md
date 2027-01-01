@@ -10,6 +10,7 @@ A race training plan for one swimmer. Plain HTML, CSS and JS with no install and
 - `film.js`: the opening film, four shots rendered live (WebGL) with a pause button. The first is the start of a final: the stands and spectators in `arena.webp` are drawn by code around the pool photo, and `film.js` adds movement and camera flashes.
 - `vi.js`: the Vietnamese version. The app and engine speak English; this file translates the page as it is drawn and handles the EN/VI switch. When you change an English sentence, change its line here too.
 - `k-fly/back/breast/free.webp`: the four strokes on the home page. `uon-song.webp`: the underwater dolphin kick (film, last section of the home page). `dong-ho.webp`: the coach's stopwatch on the Coaches page; `dong-ho-phim.webp` is the same photo with an empty screen, and `film.js` draws the running digits.
+- `a-*.webp`: photos on the home page cards (`PH` in `home.js`). The same photo sits faintly behind the top of each page (`--ph` in `style.css`); `a-bien.webp` is also the background of the Journey map.
 - The photos (`.webp`) are AI-generated and show no real people.
 - Run locally: `python3 -m http.server`, then open http://localhost:8000
 - Test the engine: `node --test`
