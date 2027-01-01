@@ -70,6 +70,12 @@ Per-image prompts:
 - Breaststroke: legs spread.
 - Order everywhere: butterfly, backstroke, breaststroke, freestyle.
 
+Second round, from the owner's reference pictures. This replaces the overhead view:
+
+- Four strokes: telephoto at water level from the front, face visible, body low in the water, splash, race arena behind. Backstroke arm straight, freestyle cheek in the water.
+- Underwater kick: the body forms one S-shaped wave. Upper back is the crest, knees are the lowest point, feet high behind, legs together.
+- Cards keep the real photo colors; the stroke color only tints the bottom.
+
 ## Steps
 
 1. Check the current race suit rules.
