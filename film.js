@@ -1,5 +1,5 @@
 /* The opening film: four shots made from the photos and rendered live with WebGL.
-   The start block in front of full stands, lane rope at speed, the water under the surface. The still photo stays if WebGL is missing. */
+   The start block in front of full stands, lane rope at speed, the underwater kick, the coach's stopwatch. The still photo stays if WebGL is missing. */
 const Film = (() => {
 const still = matchMedia('(prefers-reduced-motion:reduce)'), hero = document.getElementById('hero'), cv = document.getElementById('film'), bt = document.getElementById('pp');
 const HEAD = `precision highp float;uniform sampler2D A,B,C;uniform float t,R,O,K;varying vec2 v;
@@ -31,13 +31,31 @@ look(o,1.04);}` },
 float c=w(u*vec2(16.,9.));u+=(c-.8)*.006;vec3 o=vec3(0);float s=0.;
 for(int i=0;i<14;i++){float f=(float(i)+h(v*771.))/14.-.5,g=1.-abs(f);vec2 p=u+vec2(-.17,1.)*f*.026;p.y=1.-abs(1.-abs(p.y));o+=texture2D(A,p).rgb*g;s+=g;}
 o=o/s*1.35;float l=dot(o,vec3(.33));o=o*vec3(.85,1.08,1.14)*1.15+max(0.,l-.45)*.6;word(o,v,.96);look(o,1.1);}` },
-{ im: ['anh-sang.webp'], d: 4.2, fs: `float dots(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.5;f*=vec2(1.5,.42);float z=sz*(.25+.75*h(i+11.));return r>.8?smoothstep(z,z*.2,length(f)):0.;}
-void main(){float k=t/4.5,beat=sin(t*8.);vec2 u=cover(1.,vec2(.5+.05*k,R>1.?.36:.46),1.16+.16*k)+vec2(.0012*sin(t*1.3),.0035*beat);
-vec2 q=u;q+=(vec2(w(u*vec2(5.,16.)+vec2(0.,t*1.4)),w(u*vec2(6.,18.)+vec2(7.,t*1.6)))-.8)*.03*smoothstep(.42,.0,u.y);vec3 o=texture2D(A,clamp(q,.002,.998)).rgb;
-vec2 g=u-vec2(.56,-.22);float an=atan(g.x,g.y);o*=.82+.5*n(vec2(an*22.+t*.45,t*.4))*smoothstep(.95,.1,u.y);
-vec2 c=(v-vec2(.52,.56))*vec2(R,1.);float r=length(c),a=atan(c.y,c.x),fade=smoothstep(.1,.45,r);
-o+=dots(vec2(a*15.,log(r+.02)*5.-t*3.4),.13)*fade*.24;o+=dots(vec2(a*31.+4.,log(r+.02)*8.-t*4.6),.12)*fade*.16;
-float l=dot(o,vec3(.33));o=o*vec3(.8,1.05,1.15)+l*l*.3;word(o,v+(vec2(w(v*vec2(5.,9.)+t*.3),w(v*vec2(6.,8.)+9.+t*.3))-.8)*.012,.96);look(o*.95,1.1);}` }];
+{ im: ['uon-song.webp'], d: 5, fs: `float dots(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.5;f*=vec2(1.5,.42);float z=sz*(.25+.75*h(i+11.));return r>.84?smoothstep(z,z*.2,length(f)):0.;}
+void main(){/* tall screens follow the swimmer from the hands to the feet; wide ones see the whole body */
+float k=t/5.5;vec2 u=cover(1.,vec2(R<1.?mix(.79,.27,smoothstep(.05,.95,k)):.5,R<1.?.5:.55),R<1.?1.:1.+.05*k);
+/* the kick: a wave that runs from the chest to the feet and grows on the way */
+float a=.0035+.03*pow(clamp(1.-u.x/.72,0.,1.),1.6),band=smoothstep(.27,.4,u.y)*(1.-smoothstep(.62,.76,u.y));vec2 q=u;q.y+=a*sin(t*7.5+u.x*6.5)*band;
+q+=(vec2(w(u*vec2(5.,16.)+vec2(t*1.2,0.)),w(u*vec2(6.,18.)+vec2(t*1.2,7.)))-.8)*.022*(smoothstep(.3,.0,u.y)+.5*smoothstep(.76,.95,u.y));
+vec3 o=texture2D(A,clamp(q,.002,.998)).rgb;o*=.86+.34*n(vec2(u.x*9.+t*.9,u.y*2.-t*.2))*smoothstep(.8,.15,u.y);
+float away=1.-smoothstep(.1,.5,u.x);o+=vec3(.8,.95,1.)*(dots(vec2(u.x*16.+t*5.,u.y*46.),.14)*.22+dots(vec2(u.x*30.+t*8.+4.,u.y*80.),.12)*.16)*(.25+.75*away);
+word(o,v+(vec2(w(v*vec2(5.,9.)+t*.3),w(v*vec2(6.,8.)+9.+t*.3))-.8)*.008,.96);look(o*1.12,1.08);}` },
+{ im: ['dong-ho-phim.webp'], d: 4, fs: `/* seven-segment digits drawn on the empty screen, so the time runs and then stops */
+float on(float m,float b){return mod(floor(m/b),2.);}
+float hs(vec2 p,float l,float th){p=abs(p);return max(p.x+p.y-l,p.y-th);}
+float dg(vec2 p,vec2 o,vec2 s,float d){p-=o;p.x+=(p.y/s.y-.5)*s.y*.075;float m=d<.5?63.:d<1.5?6.:d<2.5?91.:d<3.5?79.:d<4.5?102.:d<5.5?109.:d<6.5?125.:d<7.5?7.:d<8.5?127.:111.;
+float th=s.y*.06,X=s.x*.5-th,Y=s.y*.25-th*.5,g=s.y*.012,e=1e3;vec2 c=p-s*.5;float yy=s.y*.5-th;
+if(on(m,1.)>.5)e=min(e,hs(c+vec2(0.,yy),X-g,th));if(on(m,64.)>.5)e=min(e,hs(c,X-g,th));if(on(m,8.)>.5)e=min(e,hs(c-vec2(0.,yy),X-g,th));
+if(on(m,2.)>.5)e=min(e,hs((c-vec2(X,-Y)).yx,Y-g,th));if(on(m,4.)>.5)e=min(e,hs((c-vec2(X,Y)).yx,Y-g,th));
+if(on(m,32.)>.5)e=min(e,hs((c-vec2(-X,-Y)).yx,Y-g,th));if(on(m,16.)>.5)e=min(e,hs((c-vec2(-X,Y)).yx,Y-g,th));return e;}
+float row(vec2 p,float y,float T){if(p.y<y-10.||p.y>y+296.)return 0.;float c=floor(T*100.+.5);
+float e=dg(p,vec2(490.,y),vec2(150.,285.),0.);e=min(e,dg(p,vec2(780.,y),vec2(150.,285.),floor(c/1000.)));e=min(e,dg(p,vec2(972.,y),vec2(150.,285.),mod(floor(c/100.),10.)));
+e=min(e,dg(p,vec2(1200.,y+75.),vec2(112.,210.),mod(floor(c/10.),10.)));e=min(e,dg(p,vec2(1345.,y+75.),vec2(112.,210.),mod(c,10.)));
+e=min(e,length(p-vec2(711.,y+80.))-19.);e=min(e,length(p-vec2(703.,y+205.))-19.);vec2 d=abs(p-vec2(1152.,y+272.))-14.;e=min(e,max(d.x,d.y));return smoothstep(2.5,-2.5,e);}
+void main(){float k=t/4.5;vec2 u=cover(.75,vec2(.49,.47),(R<1.?1.04:1.)+.07*k)+vec2(sin(t*1.1),cos(t*.9))*.0012;
+vec2 q=u;float out_=smoothstep(.2,.3,distance(u,vec2(.55,.45)));q+=(vec2(n(u*vec2(9.,26.)+vec2(t*.5,0.)),n(u*vec2(8.,24.)+vec2(3.,t*.6)))-.5)*.006*out_*(1.-smoothstep(.28,.42,u.x));
+vec3 o=texture2D(A,q).rgb;vec2 p=(u*vec2(1536.,2048.)-vec2(540.,690.))*4.;if(p.x>140.&&p.x<1520.&&p.y>110.&&p.y<1255.){float T=min(30.16,27.45+t),m=row(p,189.,28.41)+row(p,566.,T)+row(p,933.,T+28.41);o=mix(o,vec3(.035,.085,.09),m*.94);}
+word(o,v,.96);look(o*1.16,1.06);}` }];
 const FADE = .55; let gl, cur = 0, st = 0, prev = -1, pt = 0, on = !still.matches, clock = 0, last = 0, raf = 0, seen = true, k = 1, ms = 0;
 /* the h1 is drawn into the film, so the swimmer can stand in front of it */
 let wt = null; const h1 = document.getElementById('h1'), big = matchMedia('(min-width:1000px)');

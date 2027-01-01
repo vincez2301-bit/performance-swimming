@@ -76,7 +76,12 @@ Second round, from the owner's reference pictures. This replaces the overhead vi
 - Underwater kick: the body forms one S-shaped wave. Upper back is the crest, knees are the lowest point, feet high behind, legs together.
 - Cards keep the real photo colors; the stroke color only tints the bottom.
 
-## Steps
+Third round, the version that was approved and is now live:
+
+- Butterfly from the front at water level, lane ropes on both sides. Backstroke and freestyle from below and the side, under water. Breaststroke from the side while breathing, hands together, arms level at the water surface.
+- Poses come from a measured 1.84 m figure and from the owner's reference pictures. Lane ropes run parallel to the swimmer and never cross the body.
+
+## Steps (all done)
 
 1. Check the current race suit rules.
 2. Generate one image per stroke plus the underwater kick and the stopwatch, six in total. Inspect hands, feet, finger count, technique, suit and stopwatch. Redo only failed images, at most four extra tries.
