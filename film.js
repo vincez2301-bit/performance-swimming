@@ -31,15 +31,20 @@ look(o,1.04);}` },
 float c=w(u*vec2(16.,9.));u+=(c-.8)*.006;vec3 o=vec3(0);float s=0.;
 for(int i=0;i<14;i++){float f=(float(i)+h(v*771.))/14.-.5,g=1.-abs(f);vec2 p=u+vec2(-.17,1.)*f*.026;p.y=1.-abs(1.-abs(p.y));o+=texture2D(A,p).rgb*g;s+=g;}
 o=o/s*1.35;float l=dot(o,vec3(.33));o=o*vec3(.85,1.08,1.14)*1.15+max(0.,l-.45)*.6;word(o,v,.96);look(o,1.1);}` },
-{ im: ['uon-song.webp'], d: 5, fs: `float dots(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.5;f*=vec2(1.5,.42);float z=sz*(.25+.75*h(i+11.));return r>.84?smoothstep(z,z*.2,length(f)):0.;}
-void main(){/* tall screens follow the swimmer from the hands to the feet; wide ones see the whole body */
-float k=t/5.5;vec2 u=cover(1.,vec2(R<1.?mix(.79,.27,smoothstep(.05,.95,k)):.5,R<1.?.5:.55),R<1.?1.:1.+.05*k);
-/* the kick: a wave that runs from the chest to the feet and grows on the way */
-float a=.0035+.03*pow(clamp(1.-u.x/.72,0.,1.),1.6),band=smoothstep(.27,.4,u.y)*(1.-smoothstep(.62,.76,u.y));vec2 q=u;q.y+=a*sin(t*7.5+u.x*6.5)*band;
-q+=(vec2(w(u*vec2(5.,16.)+vec2(t*1.2,0.)),w(u*vec2(6.,18.)+vec2(t*1.2,7.)))-.8)*.022*(smoothstep(.3,.0,u.y)+.5*smoothstep(.76,.95,u.y));
-vec3 o=texture2D(A,clamp(q,.002,.998)).rgb;o*=.86+.34*n(vec2(u.x*9.+t*.9,u.y*2.-t*.2))*smoothstep(.8,.15,u.y);
-float away=1.-smoothstep(.1,.5,u.x);o+=vec3(.8,.95,1.)*(dots(vec2(u.x*16.+t*5.,u.y*46.),.14)*.22+dots(vec2(u.x*30.+t*8.+4.,u.y*80.),.12)*.16)*(.25+.75*away);
-word(o,v+(vec2(w(v*vec2(5.,9.)+t*.3),w(v*vec2(6.,8.)+9.+t*.3))-.8)*.008,.96);look(o*1.12,1.08);}` },
+{ im: ['uon-song.webp'], d: 4.6, fs: `/* a camera gliding beside the swimmer in slow motion. The body is never bent: only the surface, the floor, the light and the bubbles move past it */
+float bub(vec2 p,float sz){vec2 i=floor(p),f=fract(p)-.5;float r=h(i);f+=vec2(h(i+3.)-.5,h(i+7.)-.5)*.6;float z=sz*(.3+.7*h(i+11.)),d=length(f);return r>.8?smoothstep(z,z*.55,d)*(.35+.65*smoothstep(z*.25,z*.9,d)):0.;}
+void main(){/* tall screens travel from the hands to the feet; wide ones see the whole body, above the word */
+float k=min(1.,t/5.2),e=k*k*(3.-2.*k);vec2 u=cover(1.,vec2(R<1.?mix(.79,.3,e):.53,R<1.?.5:.6),R<1.?1.02+.05*k:1.+.035*k)+vec2(0.,.0035*sin(t*.9));
+float fl=smoothstep(.66,.95,u.y),up=smoothstep(.36,.08,u.y);vec2 q=u;q.x+=t*(.05*fl+.022*up);
+q+=(vec2(w(u*vec2(5.,15.)+vec2(t*.5,0.)),w(u*vec2(6.,17.)+vec2(t*.5,7.)))-.8)*(.012*up+.006*fl);q.x=1.-abs(1.-q.x);
+vec3 o=texture2D(A,clamp(q,.002,.998)).rgb;
+/* light: soft shafts from the surface, a shimmer on the back and the floor */
+float x=u.x+(u.y-.1)*.28,ray=n(vec2(x*9.-t*.10,t*.16))*n(vec2(x*23.-t*.16,4.+t*.12));o+=vec3(.55,.85,1.)*ray*.2*smoothstep(.95,.12,u.y);
+float skin=smoothstep(.0,.12,o.r-o.b),ca=pow(1.-abs(2.*n(u*vec2(15.,24.)+vec2(t*.5,-t*.3)+n(u*9.+t*.2))-1.),4.);o*=1.+ca*.16*skin;
+/* bubbles leave the feet and drift back and up */
+float away=smoothstep(.46,.02,u.x)*smoothstep(.16,.3,u.y)*smoothstep(.72,.55,u.y);vec2 b=u+vec2(t*.085,t*.022);
+o+=vec3(.75,.93,1.)*(bub(b*26.,.2)*.34+bub(b*vec2(47.)+5.+vec2(t*.9,0.),.2)*.26)*away;
+word(o,v,.96);look(o*1.16,1.06);}` },
 { im: ['dong-ho-phim.webp'], d: 4, fs: `/* seven-segment digits drawn on the empty screen, so the time runs and then stops */
 float on(float m,float b){return mod(floor(m/b),2.);}
 float hs(vec2 p,float l,float th){p=abs(p);return max(p.x+p.y-l,p.y-th);}
