@@ -1947,11 +1947,104 @@ Tsugaru ¦ Tsugaru
 Cook ¦ Cook
 Catalina ¦ Catalina
 Molokai ¦ Molokai
+Start analysis ¦ Phân tích xuất phát
+Model ¦ Mẫu
+Charts ¦ Biểu đồ
+My video ¦ Video của tôi
+My starts ¦ Các lần đo
+Phase ¦ Giai đoạn
+Ready ¦ Sẵn sàng
+Push ¦ Đạp bục
+Flight ¦ Bay
+Entry ¦ Vào nước
+Underwater ¦ Dưới nước
+A model start from the block into the water ¦ Mẫu một lần xuất phát, từ bục xuống nước
+Move through the start ¦ Kéo để xem từng thời điểm
+Hips high, weight on the front foot. ¦ Hông cao, trọng tâm dồn lên chân trước.
+Hands and back leg go first, then the front leg drives you forward. ¦ Tay và chân sau đẩy trước, rồi chân trước đạp mạnh để lao tới.
+Look down and lock your arms over your ears. ¦ Cúi đầu, hai tay duỗi thẳng ép sát tai.
+Hands, head, hips and feet go through the same hole. ¦ Tay, đầu, hông và chân cùng vào nước tại một điểm.
+Hold the line, level out, then kick. ¦ Giữ thân thẳng, chuyển sang nằm ngang, rồi uốn sóng bướm.
+Body angle ¦ Góc thân người
+Hip ¦ Hông
+Hips ¦ Hông
+Knee ¦ Gối
+Elbow ¦ Khuỷu tay
+Forward speed ¦ Tốc độ lao tới
+Falling speed ¦ Tốc độ rơi
+Height ¦ Độ cao
+Centre of mass ¦ Trọng tâm
+Forward ¦ Lao tới
+Falling ¦ Rơi xuống
+Joint angles ¦ Góc các khớp
+Measure your own start ¦ Đo lần xuất phát của bạn
+Film from the side, level with the water, phone held still. Then tap a few points. ¦ Quay từ bên hông, máy ngang mặt nước và giữ yên. Sau đó chạm vài điểm trên hình.
+Your height ¦ Chiều cao của bạn
+Lower height ¦ Giảm chiều cao
+More height ¦ Tăng chiều cao
+# cm ¦ $1 cm
+Video speed ¦ Tốc độ video
+Slow 4× ¦ Chậm 4×
+Slow 8× ¦ Chậm 8×
+Go back ¦ Quay lại
+Save this start ¦ Lưu lần này
+Choose a video or photo ¦ Chọn video hoặc ảnh
+The video stays on your device. ¦ Video chỉ nằm trên máy của bạn.
+This file could not be opened. Try another one. ¦ Không mở được tệp này. Bạn thử tệp khác nhé.
+Find the frame where the feet leave the block ¦ Tìm lúc bàn chân vừa rời bục
+Find the frame where the fingers touch the water ¦ Tìm lúc ngón tay vừa chạm nước
+Move through the video ¦ Kéo để xem video
+Back 10 frames ¦ Lùi 10 khung hình
+Back 1 frame ¦ Lùi 1 khung hình
+Forward 1 frame ¦ Tới 1 khung hình
+Forward 10 frames ¦ Tới 10 khung hình
+This frame ¦ Chọn khung này
+Another video ¦ Video khác
+Choose a later frame. ¦ Chọn khung hình sau lúc rời bục.
+Tap the front edge of the block ¦ Chạm vào mép trước của bục
+Tap the hip ¦ Chạm vào hông
+Tap the fingertips ¦ Chạm vào đầu ngón tay
+Tap the elbow ¦ Chạm vào khuỷu tay
+Tap the shoulder ¦ Chạm vào vai
+Tap the knee ¦ Chạm vào đầu gối
+Tap the ankle ¦ Chạm vào cổ chân
+Press and hold to see it larger. ¦ Nhấn giữ để phóng to.
+Result ¦ Kết quả
+Fix first ¦ Sửa trước
+You enter too steeply ¦ Bạn vào nước quá dốc
+Push forward more than up, and aim your hands further out. ¦ Đạp về trước nhiều hơn lên cao, và đưa tay ra xa hơn.
+You enter too flat ¦ Bạn vào nước quá ngang
+Let your hips rise higher, then follow your hands down. ¦ Nâng hông cao hơn, rồi để thân đi theo tay xuống nước.
+Your hips are bent ¦ Hông còn gập
+Squeeze your stomach and glutes before your hands touch the water. ¦ Siết bụng và mông trước khi tay chạm nước.
+Your arms are not in line ¦ Tay chưa thẳng với thân
+Put one hand on the other and press your arms to your ears. ¦ Đặt hai bàn tay chồng lên nhau, ép bắp tay sát tai.
+Your knees are bent ¦ Gối còn gập
+Push until the legs are straight, then point your toes. ¦ Đạp đến khi chân thẳng hẳn, rồi duỗi mũi chân.
+Your elbows are bent ¦ Khuỷu tay còn gập
+Lock your elbows as soon as you leave the block. ¦ Duỗi thẳng khuỷu tay ngay khi rời bục.
+A clean entry ¦ Vào nước gọn
+Keep this line and work on your underwater kick. ¦ Giữ dáng này và tập thêm uốn sóng bướm.
+In range ¦ Tốt
+Pause ¦ Tạm dừng
+Play ¦ Phát
+Steep ¦ Dốc
+Flat ¦ Ngang
+Bent ¦ Còn gập
+Entry distance ¦ Khoảng cách vào nước
+Flight time ¦ Thời gian bay
+Distances come from your height, so they are estimates. The camera must be side on, level and still. ¦ Khoảng cách được tính từ chiều cao của bạn nên chỉ là ước lượng. Máy quay phải ở bên hông, ngang bằng và đứng yên.
+Body angle of 30 to 45° is the range given by ¦ Góc thân người từ 30 đến 45° là mức do
+. The limits for the joints are this site's own. ¦ đưa ra. Mức cho các khớp do trang tự đặt.
+Start saved. ¦ Đã lưu lần xuất phát.
+No starts yet ¦ Chưa đo lần nào
+Measure one, and the next ones will show if you improve. ¦ Đo một lần trước, các lần sau sẽ cho thấy bạn có tiến bộ không.
+Your last start, against the model ¦ Lần gần nhất, so với mẫu
 `;
 const DAY = { Monday: 'thứ Hai', Tuesday: 'thứ Ba', Wednesday: 'thứ Tư', Thursday: 'thứ Năm', Friday: 'thứ Sáu', Saturday: 'thứ Bảy', Sunday: 'Chủ nhật', Mon: 'T2', Tue: 'T3', Wed: 'T4', Thu: 'T5', Fri: 'T6', Sat: 'T7', Sun: 'CN' };
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', STR = 'freestyle|backstroke|breaststroke|butterfly';
 /* decimal comma for quantities; swim times keep the point, as on a stopwatch */
-const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every|s faster every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2').replace(/^(\d+)\.(\d)(?= \/ [\d,]+ km)/, '$1,$2');
+const num = s => s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, x => x.replace(/,/g, '.')).replace(/(^|[^\d:.])(\d+)\.(\d+)(?= ?(?:km|kg|%|h\b|°C|L\b|s to find|m to find|m behind|s for every|s faster every))/g, '$1$2,$3').replace(/^(\d)\.(\d)$/, '$1,$2').replace(/^(\d)\.(\d\d?)(?= (?:m|m\/s|s)$)/, '$1,$2').replace(/(km \/ \d+)\.(\d)/, '$1,$2').replace(/^(\d+)\.(\d)(?= \/ [\d,]+ km)/, '$1,$2');
 const date = s => s.replace(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/, (_, m, y) => (y ? 'Tháng ' : 'Th') + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?: (\d{4}))?/g, (_, d, m, y) => d + '/' + (MON.indexOf(m) / 3 + 1) + (y ? '/' + y : '')).replace(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g, d => DAY[d]).replace(/(\d\/\d+) to (?=\d+\/\d)/, '$1 đến ').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?= \d)/, d => DAY[d]);
 const up = s => s && s[0].toUpperCase() + s.slice(1), low = s => /^[A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ][^A-Z\d]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 const exact = new Map(), rules = [];

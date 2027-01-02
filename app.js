@@ -13,7 +13,7 @@ const okSnap=x=>obj(x)&&typeof x.title==='string'&&x.dist>=0&&x.secs>=0&&obj(x.z
 const clean=x=>{if(!obj(x)||!obj(x.p)||!obj(x.logs))return null;const p=blank();for(const k in p)if(k in x.p&&(Array.isArray(p[k])?Array.isArray(x.p[k]):!obj(x.p[k])&&!Array.isArray(x.p[k])))p[k]=x.p[k]??p[k];
 if(!S.STROKES[p.stroke])p.stroke='free';p.event=+p.event;if(!(p.stroke==='free'?[50,100,200,400,800,1500]:[50,100,200]).includes(p.event))p.event=100;p.pool=String(p.pool);p.days=[...new Set(p.days.map(Number))].filter(d=>d>=0&&d<7&&d%1===0).slice(0,6);p.minutes=+p.minutes||60;p.gymDays=+p.gymDays||0;
 p.results=p.results.filter(r=>obj(r)&&DATE.test(r.date)&&S.parse(r.time)>0);p.tests=p.tests.filter(t=>obj(t)&&DATE.test(t.date)&&t.css>0);p.strk=p.strk.filter(t=>Lab.okStrk(t)&&S.STROKES[t.st]);
-const logs={};for(const k in x.logs)if(/^\d{4}-\d\d-\d\dg?$/.test(k)&&obj(x.logs[k])){const l={...x.logs[k]};if(l.snap&&!okSnap(l.snap))delete l.snap;logs[k]=l}return{p,logs,bk:DATE.test(x.bk)?x.bk:'',...Track.clean(x,logs)}};
+const logs={};for(const k in x.logs)if(/^\d{4}-\d\d-\d\dg?$/.test(k)&&obj(x.logs[k])){const l={...x.logs[k]};if(l.snap&&!okSnap(l.snap))delete l.snap;logs[k]=l}return{p,logs,dives:(Array.isArray(x.dives)?x.dives:[]).filter(Dive.ok),bk:DATE.test(x.bk)?x.bk:'',...Track.clean(x,logs)}};
 /* data from the previous version (several profiles): take the active adult one, skip the untouched sample */
 const old1=()=>{const x=JSON.parse(localStorage.getItem('boi.v1'));if(!Array.isArray(x?.ps))return null;const P=x.ps.filter(p=>obj(p)&&!(p.id==='mau'&&!p.u)&&p.age>=18),p=P.find(p=>p.id===x.on)||P.sort((a,b)=>(b.u||0)-(a.u||0))[0];if(!p)return null;
 const logs={},pre=p.id+'|';for(const k in x.logs)if(k.startsWith(pre))logs[k.slice(pre.length)]=x.logs[k];const raceDate=DATE.test(p.start)&&p.weeks>0?S.iso(S.day(S.monday(p.start),p.weeks*7-1)):'';return clean({p:{...p,raceDate},logs})};
@@ -202,12 +202,13 @@ const DB=Dash({S,E,st:()=>st,Q:()=>Q,ses:sesOn,save:local,toast,swim:(d,o)=>{con
 
 /* the journey, and the set-up by tapping */
 const TRP=Trip({S,E,pl,dm,now,st:()=>st,Q:()=>Q,ses:sesOn,next:d=>{const s=Q.weeks.flatMap(w=>w.sessions).find(x=>x.date>d&&x.date>=now()&&!logs()[x.date]?.done);return s?`${FULL[s.d]} ${dm(s.date)}, ${low(s.title)}`:''}});
+const DV=DiveUI({E,dm,now,p:cur,st:()=>st,save:local,toast,tab:k=>PG.show('dive',k)});
 const GO=Start({S,E,pl,dm,now,first:firstDay,p:cur,Q:()=>Q,apply:o=>{const p=cur(),was={...p},had=Q.weeks.length;Object.assign(p,o);ui.w=ui.d=null;saveP();fill();calc();DB.draw();if(had)toast('New plan made.',()=>{Object.assign(p,was);ui.w=ui.d=null;saveP();fill();calc();DB.draw()})}});
 $('wiz').onclick=()=>GO.open();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#profile"]');if(a&&!Q.weeks.length&&!a.closest('nav,#bkn')){e.preventDefault();GO.open()}});
 
 /* tabs, sliding rows and the science charts */
-PG=Page((v,k)=>{if(v==='progress')charts();if(v==='plan'&&k==='Distance')matrix()});
+PG=Page((v,k)=>{if(v==='dive')DV.draw();if(v==='progress')charts();if(v==='plan'&&k==='Distance')matrix()});
 SU=SetsUI({S,E,p:cur,Q:()=>Q,logs,now,set:setHtml,fig:e=>DFig.start(e),cars:()=>PG?.cars(),wd:d=>FULL[(S.dayNo(d)-S.dayNo(S.monday(d))+7)%7],ready:d=>S.ready({sleep:st.days[d]?.sl??'',sh:logs()[d]?.sh,feel:logs()[d]?.feel}),inPlan:d=>Q.weeks.some(w=>d>=w.from&&d<=w.to)&&d<Q.race,pool:s=>pool(s),use:useLib,
 save:(d,o,t)=>{const w=st.logs[d],was=w&&{...w};saveL(d,o);calc();DB.draw();toast(t,()=>{if(was)st.logs[d]=was;else delete st.logs[d];local();calc();DB.draw()})}});
 const LU=LabUI({S,E,st:()=>st,Q:()=>Q,ses:sesOn,cols:DB.cols,tab:()=>PG.tab('progress')});
@@ -215,9 +216,9 @@ $('q-f').onsubmit=e=>{e.preventDefault();const p=cur(),t={date:now(),st:p.stroke
 $('q-h').onclick=e=>{const i=e.target.closest('button')?.dataset.q;if(i==null)return;const p=cur(),was=p.strk;p.strk=was.filter((_,k)=>k!==+i);saveP(p);charts();undo('Deleted.',()=>{p.strk=was;saveP(p);charts()})};
 $('nxt').onclick=()=>PG.next('profile');
 /* events */
-const V=['home','dash','sleep','food','cost','session','plan','sets','profile','progress','journey','drill','coaches','blog'],NV=$('bar'),solid=()=>NV.classList.toggle('solid',scrollY>innerHeight*.6);
+const V=['home','dash','sleep','food','cost','session','plan','sets','profile','progress','journey','drill','dive','coaches','blog'],NV=$('bar'),solid=()=>NV.classList.toggle('solid',scrollY>innerHeight*.6);
 const route=first=>{const h=location.hash.slice(1),blog=/^blog/.test(h),today=h==='today';ui.v=blog?'blog':today?'session':V.includes(h)?h:'home';document.body.dataset.v=ui.v;V.forEach(v=>$('v-'+v).hidden=v!==ui.v);if(blog)post(h.slice(5));if(today&&Q.weeks.length)goToday();
-const at='#'+(today?h:ui.v==='session'?'plan':ui.v);document.querySelector('#bar .brand').textContent=ui.v==='home'?'Performance Swimming':{dash:'Dashboard',today:'Today',plan:'Plan',progress:'Progress',journey:'Journey',sleep:'Sleep',food:'Food',cost:'Costs',sets:'Set library',drill:'Drills',coaches:'Coaches',blog:'Science',profile:'Profile'}[at.slice(1)];document.querySelectorAll('#side nav a,#menu nav a').forEach(a=>a.hash===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(first!==1)scrollTo({top:0,behavior:'instant'});PG.tabs(ui.v);if(ui.v==='progress')charts();if(ui.v==='profile')fill();if(ui.v==='session'&&!blog)week();if(ui.v==='plan')matrix();if(ui.v==='sets')SU.draw();if(ui.v==='journey')TRP.draw();DB.draw();solid()};addEventListener('scroll',solid,{passive:true});
+const at='#'+(today?h:ui.v==='session'?'plan':ui.v);document.querySelector('#bar .brand').textContent=ui.v==='home'?'Performance Swimming':{dash:'Dashboard',today:'Today',plan:'Plan',progress:'Progress',journey:'Journey',sleep:'Sleep',food:'Food',cost:'Costs',sets:'Set library',drill:'Drills',dive:'Start analysis',coaches:'Coaches',blog:'Science',profile:'Profile'}[at.slice(1)];document.querySelectorAll('#side nav a,#menu nav a').forEach(a=>a.hash===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(first!==1)scrollTo({top:0,behavior:'instant'});PG.tabs(ui.v);if(ui.v==='progress')charts();if(ui.v==='profile')fill();if(ui.v==='session'&&!blog)week();if(ui.v==='plan')matrix();if(ui.v==='sets')SU.draw();if(ui.v==='journey')TRP.draw();DV.draw();DB.draw();solid()};addEventListener('scroll',solid,{passive:true});
 addEventListener('hashchange',route);$('see').onclick=()=>{if(Q.m.err.length){const k=Object.keys(showErr('',true))[0]||(!cur().pb?'pb':!cur().target?'target':'');const f=$(k?'f-'+k:'c-days');PG.reveal(f);PG.tabs('profile');(k?f:f.querySelector('input')).focus();return}location.hash='plan'};
 $('season').onclick=e=>{const b=e.target.closest('button');if(b){ui.w=+b.dataset.w;ui.d=null;week();if(innerWidth<1000)PG.show('plan','Week')}};
 $('wl').onclick=e=>{const b=e.target.closest('button');if(b){ui.d=+b.dataset.d;week();location.hash='session'}};

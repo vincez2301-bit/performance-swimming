@@ -33,4 +33,6 @@ Profile and log stay in the browser's `localStorage`. Do not commit `.json` back
 - Main sets rotate week by week (`more` in `engine.js`); `logs[date].alt` steps to the next one.
 - `sets.js`: the set library: sets published by or about coaches and swimmers, each with its source and the original numbers. A `?` before a source means only a search summary of it was read. `Swim.library()` turns one into a full session for this swimmer. An entry with `full` is a whole session, block by block, not only a main set. A few also join the weekly rotation (`Sets.PLAN`).
 - `setsui.js`: the library page, one set in detail, and logging a swim that is not in the plan. `logs[date].lib` puts a set on one day; own swims are saved like plan sessions (`logs[date].snap`), with intensity estimated from the kind of swim.
+- `dive.js`: the swim start as numbers: a simulated model start (posed joints, centre of mass in free flight), the measuring of a real start from tapped points, and the advice. Tested in `test/dive.test.js`.
+- `diveui.js`: the Start analysis page. A chosen video or photo is read in the browser only and never stored; the results go to `dives` in the saved data. Its CSS classes start with `x-` because short names are already taken.
 - `dfig.js`: the moving drill diagrams, drawn in code.
